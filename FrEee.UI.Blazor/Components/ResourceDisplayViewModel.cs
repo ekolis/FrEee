@@ -1,11 +1,12 @@
 ﻿using System.ComponentModel;
 using System.Drawing;
 using FrEee.Extensions;
+using FrEee.UI.Blazor.Models;
 using FrEee.Utility;
 
 namespace FrEee.UI.Blazor.Components
 {
-	public class ResourceDisplayViewModel : INotifyPropertyChanged
+	public class ResourceDisplayViewModel : ViewModelBase
 	{
 		public event PropertyChangedEventHandler PropertyChanged;
 
