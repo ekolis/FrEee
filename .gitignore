@@ -37,3 +37,6 @@ publish
 
 # not sure why this exists...
 */wwwroot/wwwroot
+
+# backups of Blender models
+*.blend1
