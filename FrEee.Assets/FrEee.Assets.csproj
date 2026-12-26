@@ -13,7 +13,6 @@
         <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
     </PropertyGroup>
     <ItemGroup>
-        <Assets Include="$(SolutionDir)/FrEee.Assets/**/*" />
         <Data Include="$(SolutionDir)/FrEee.Assets/Data/**/*" />
         <Docs Include="$(SolutionDir)/FrEee.Assets/Docs/**/*" />
         <Dsgnname Include="$(SolutionDir)/FrEee.Assets/Dsgnname/**/*" />
