@@ -376,8 +376,14 @@ public class Game
 	/// Loads a savegame from the Savegame folder.
 	/// Note that if it was renamed, it might have different game name, turn number, player number, etc. than the filename indicates.
 	/// </summary>
-	/// <param name="filename"></param>
+	/// <param name="gameID"></param>
 	/// <param name="includeGuiPlugins">Whether to load GUI plugins alongside the standard game plugins.</param>
+	public static void Load(GameID gameID, bool includeGuiPlugins = true)
+	{
+		Load(gameID.GameStateFilename, includeGuiPlugins);
+	}
+	
+	[Obsolete("Use Load(GameID, bool) instead.")]
 	public static void Load(string filename, bool includeGuiPlugins = true)
 	{
 		Current = Services.Persistence.Game.LoadFromFile(filename);

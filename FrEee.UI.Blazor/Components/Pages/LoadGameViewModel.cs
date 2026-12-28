@@ -1,11 +1,11 @@
-using FrEee.UI.Blazor.Models;
+using FrEee.Persistence;
 
 namespace FrEee.UI.Blazor.Components.Pages;
 
 public class LoadGameViewModel
 	: PageViewModelBase
 {
-	public ILookup<string, LoadableTurn> GameTurns { get; }
+	public ILookup<string, GameID> GameTurns { get; }
 	
 	public string? SelectedGameName { get; private set; }
 
@@ -19,17 +19,17 @@ public class LoadGameViewModel
 		SelectedGameName = gameName;
 	}
 
-	public async Task LoadTurn(LoadableTurn turn)
+	public async Task LoadTurn(GameID turn)
 	{
 		await Session.SetCurrentTurn(turn);
 		Navigation.NavigateTo(PagePaths.MainGame);
 	}
 
-	private ILookup<string, LoadableTurn> FindGameTurns()
+	private ILookup<string, GameID> FindGameTurns()
 	{
 		// find all turns in the Savegame directory
 		// TODO: since this is a web app, we'll need to filter by player for online play, which will require user accounts
-		var turns = new List<LoadableTurn>();
+		var turns = new List<GameID>();
 		foreach (var gamFile in Directory.GetFiles("wwwroot/" + FrEeeConstants.SaveGameDirectory,
 			         "*" + FrEeeConstants.SaveGameExtension))
 		{
@@ -40,7 +40,7 @@ public class LoadGameViewModel
 			if (!int.TryParse(splitFileName[1].TrimStart("0"), out var turnNumber)) continue;
 			if (!int.TryParse(splitFileName[2].TrimStart("0"), out var playerNumber)) continue;
 
-			var turn = new LoadableTurn(splitFileName[0], turnNumber, playerNumber);
+			var turn = new GameID(splitFileName[0], turnNumber, playerNumber);
 			turns.Add(turn);
 		}
 
