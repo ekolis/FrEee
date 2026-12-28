@@ -1,31 +1,16 @@
-using FrEee.UI.Blazor.Components;
-using Microsoft.AspNetCore.Hosting.StaticWebAssets;
+using FrEee.UI;
+using FrEee.UI.Blazor;
 
-var builder = WebApplication.CreateBuilder(args);
-
-// Add services to the container.
-builder.Services.AddRazorComponents()
-	.AddInteractiveServerComponents();
-
-StaticWebAssetsLoader.UseStaticWebAssets(builder.Environment, builder.Configuration);
-
-var app = builder.Build();
-
-// Configure the HTTP request pipeline.
-if (!app.Environment.IsDevelopment())
+BlazorCommandLine commandLine = new();
+	
+try
 {
-	app.UseExceptionHandler("/Error", createScopeForErrors: true);
-	// The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
-	app.UseHsts();
+	return (int)commandLine.Run(args, true);
 }
-
-app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
-app.UseHttpsRedirection();
-
-app.UseAntiforgery();
-
-app.MapStaticAssets();
-app.MapRazorComponents<App>()
-	.AddInteractiveServerRenderMode();
-
-app.Run();
+catch (Exception ex)
+{
+	commandLine.Log(ex);
+	
+	// TODO: restart the web app? will this affect any logged in users or cause an infinite loop?
+	return (int)CommandLine.ReturnValue.Crash;
+}

@@ -24,6 +24,7 @@
         <ProjectReference Include="..\FrEee.Core.Domain\FrEee.Core.Domain.csproj"/>
         <ProjectReference Include="..\FrEee.Core.Utility\FrEee.Core.Utility.csproj"/>
         <ProjectReference Include="..\FrEee.Plugins\FrEee.Plugins.csproj"/>
+        <ProjectReference Include="..\FrEee.UI\FrEee.UI.csproj" />
     </ItemGroup>
 
     <ItemGroup>
