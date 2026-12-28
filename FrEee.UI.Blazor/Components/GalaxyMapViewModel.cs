@@ -9,6 +9,11 @@ namespace FrEee.UI.Blazor.Components
 {
 	public class GalaxyMapViewModel : ViewModelBase
 	{
+		public GalaxyMapViewModel(Galaxy galaxy)
+		{
+			Galaxy = galaxy;
+		}
+		
 		public event PropertyChangedEventHandler PropertyChanged;
 
 		/// <summary>
@@ -24,7 +29,7 @@ namespace FrEee.UI.Blazor.Components
 		/// <summary>
 		/// The current galaxy.
 		/// </summary>
-		private Galaxy Galaxy => Galaxy.Current;
+		public Galaxy Galaxy { get; }
 
 		/// <summary>
 		/// Any star systems in the galaxy, along with their locations.
