@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using System.Drawing;
+using FrEee.Objects.GameState;
 using FrEee.Objects.Space;
 using FrEee.UI.Blazor.Components.GalaxyMapModes;
 using FrEee.UI.Blazor.Models;
@@ -7,14 +8,13 @@ using FrEee.Utility;
 
 namespace FrEee.UI.Blazor.Components
 {
-	public class GalaxyMapViewModel : ViewModelBase
+	public class GalaxyMapViewModel(Galaxy galaxy)
+		: ViewModelBase
 	{
-		public GalaxyMapViewModel(Galaxy galaxy)
+		public GalaxyMapViewModel()
+			: this(Game.Current.Galaxy)
 		{
-			Galaxy = galaxy;
 		}
-		
-		public event PropertyChangedEventHandler PropertyChanged;
 
 		/// <summary>
 		/// A star system has been clicked.
@@ -29,7 +29,7 @@ namespace FrEee.UI.Blazor.Components
 		/// <summary>
 		/// The current galaxy.
 		/// </summary>
-		public Galaxy Galaxy { get; }
+		public Galaxy Galaxy { get; } = galaxy;
 
 		/// <summary>
 		/// Any star systems in the galaxy, along with their locations.
