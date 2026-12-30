@@ -1,16 +1,17 @@
-﻿using FrEee.Objects.Civilization;
-using FrEee.Objects.Space;
-using FrEee.Utility;
-using FrEee.Extensions;
-using FrEee.UI.WinForms.DataGridView;
-using FrEee.UI.WinForms.Interfaces;
-using FrEee.UI.WinForms.Utility.Extensions;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using FrEee.Extensions;
+using FrEee.Objects.Civilization;
+using FrEee.Objects.Space;
 using FrEee.Processes.Combat;
+using FrEee.UI.WinForms.DataGridView;
+using FrEee.UI.WinForms.Interfaces;
+using FrEee.UI.WinForms.Properties;
+using FrEee.UI.WinForms.Utility.Extensions;
+using FrEee.Utility;
 using FrEee.Vehicles;
 using SkiaSharp;
 
@@ -24,7 +25,7 @@ public partial class BattleResultsForm : GameForm, IBindable<IBattle>
 
 		try
 		{
-			this.Icon = new Icon(FrEee.UI.WinForms.Properties.Resources.FrEeeIcon);
+			this.Icon = new Icon(Resources.FrEeeIcon);
 		}
 		catch { }
 	}

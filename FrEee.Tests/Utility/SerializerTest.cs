@@ -1,18 +1,15 @@
-﻿using FrEee.Objects.Civilization;
-using FrEee.Modding;
-using FrEee.Serialization;
-using FrEee.Extensions;
-using NUnit.Framework;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
-using FrEee.Objects.Civilization.Orders;
+using FrEee.Extensions;
+using FrEee.Modding;
 using FrEee.Modding.Abilities;
-using FrEee.Modding.Templates;
-using FrEee.Modding.Scripts;
 using FrEee.Modding.Loaders;
-using FrEee.Vehicles;
-using FrEee.Vehicles.Types;
+using FrEee.Modding.Scripts;
+using FrEee.Modding.Templates;
+using FrEee.Objects.Civilization;
 using FrEee.Plugins.Default.Persistence;
+using NUnit.Framework;
 
 namespace FrEee.Utility;
 
@@ -42,7 +39,7 @@ public class SerializerTest
 	[Test]
 	public void MagicTypes()
 	{
-		var p = new System.Drawing.Point(6, 9);
+		var p = new Point(6, 9);
 		var s = Serializer.SerializeToString(p);
 		var p2 = Serializer.DeserializeFromString(s);
 		Assert.AreEqual(p, p2);

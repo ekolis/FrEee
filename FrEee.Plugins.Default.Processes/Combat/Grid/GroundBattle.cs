@@ -1,14 +1,13 @@
-﻿using FrEee.Objects.Civilization;
-using FrEee.Objects.Space;
-using FrEee.Modding;
-using FrEee.Utility;
-using FrEee.Extensions;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using FrEee.Extensions;
+using FrEee.Modding;
+using FrEee.Objects.Civilization;
 using FrEee.Objects.GameState;
-using FrEee.Vehicles;
+using FrEee.Objects.Space;
 using FrEee.Processes.Combat;
+using FrEee.Utility;
 
 namespace FrEee.Plugins.Default.Processes.Combat.Grid;
 

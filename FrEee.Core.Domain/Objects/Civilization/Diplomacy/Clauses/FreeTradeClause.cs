@@ -1,7 +1,7 @@
-﻿using FrEee.Modding;
-using FrEee.Utility;
+﻿using System;
 using FrEee.Extensions;
-using System;
+using FrEee.Modding;
+using FrEee.Utility;
 
 namespace FrEee.Objects.Civilization.Diplomacy.Clauses;
 

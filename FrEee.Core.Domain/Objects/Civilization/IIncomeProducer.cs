@@ -1,6 +1,7 @@
 ﻿using FrEee.Modding.Abilities;
 using FrEee.Objects.Space;
 using FrEee.Utility;
+
 namespace FrEee.Objects.Civilization;
 
 /// <summary>

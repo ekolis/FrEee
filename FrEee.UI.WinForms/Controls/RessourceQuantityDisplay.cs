@@ -1,6 +1,6 @@
-using FrEee.Utility;
-using FrEee.UI.WinForms.Interfaces;
 using System.Windows.Forms;
+using FrEee.UI.WinForms.Interfaces;
+using FrEee.Utility;
 
 namespace FrEee.UI.WinForms.Controls;
 

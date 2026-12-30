@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Drawing;
 using FrEee.Objects.Civilization;
-using FrEee.Objects.Civilization.Orders;
 using FrEee.Objects.GameState;
 using FrEee.Serialization;
 using FrEee.Utility;

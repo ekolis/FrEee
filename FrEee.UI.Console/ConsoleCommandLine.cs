@@ -1,10 +1,3 @@
-using System.Net.Mime;
-using System.Reflection;
-using System.Text.RegularExpressions;
-using FrEee.Objects.Civilization;
-using FrEee.Objects.GameState;
-using FrEee.Plugins;
-
 namespace FrEee.UI.Console;
 
 // this needs to come after the namespace declaration to properly reference the system console inside the namespace

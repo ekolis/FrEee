@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
-using FrEee.Objects.Space;
-using FrEee.Utility;
 using FrEee.Extensions;
 using FrEee.Objects.GameState;
+using FrEee.Objects.Space;
 using FrEee.Processes.Setup;
 using FrEee.Processes.Setup.StarSystemPlacementStrategies;
+using FrEee.Utility;
 
 namespace FrEee.Modding.Templates;
 

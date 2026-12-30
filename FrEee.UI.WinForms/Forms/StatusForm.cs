@@ -1,12 +1,12 @@
-﻿using FrEee.Utility;
-using FrEee.Extensions;
-using System;
+﻿using System;
 using System.Threading;
 using System.Windows.Forms;
+using FrEee.Extensions;
+using FrEee.Utility;
 
 namespace FrEee.UI.WinForms.Forms;
 
-using Console = System.Console;
+using Console = Console;
 
 public partial class StatusForm : GameForm
 {

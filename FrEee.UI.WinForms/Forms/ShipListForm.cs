@@ -1,10 +1,3 @@
-
-using FrEee.Objects.Civilization;
-using FrEee.Objects.Space;
-using FrEee.Utility;
-using FrEee.Extensions;
-using FrEee.UI.WinForms.DataGridView;
-using FrEee.UI.WinForms.Objects;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -12,7 +5,13 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Windows.Forms;
+using FrEee.Objects.Civilization;
 using FrEee.Objects.GameState;
+using FrEee.Objects.Space;
+using FrEee.UI.WinForms.DataGridView;
+using FrEee.UI.WinForms.Objects;
+using FrEee.UI.WinForms.Properties;
+using FrEee.Utility;
 using FrEee.Vehicles.Types;
 using SkiaSharp.Views.Desktop;
 
@@ -23,7 +22,7 @@ public partial class ShipListForm : GameForm
 	public ShipListForm()
 	{
 		InitializeComponent();
-		try { this.Icon = new Icon(FrEee.UI.WinForms.Properties.Resources.FrEeeIcon); } catch { }
+		try { this.Icon = new Icon(Resources.FrEeeIcon); } catch { }
 	}
 
 	private IEnumerable<IMobileSpaceObject> sobjs;

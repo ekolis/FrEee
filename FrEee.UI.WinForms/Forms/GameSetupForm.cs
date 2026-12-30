@@ -1,25 +1,25 @@
-using FrEee.Objects.Space;
-using FrEee.Objects.Technology;
-using FrEee.Objects.VictoryConditions;
-using FrEee.Modding;
-using FrEee.Modding.Templates;
-using FrEee.Utility;
-using FrEee.Extensions;
-using FrEee.UI.WinForms.Utility.Extensions;
 using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Threading;
 using System.Windows.Forms;
-using FrEee.Objects.GameState;
+using FrEee.Extensions;
+using FrEee.Modding;
+using FrEee.Modding.Loaders;
+using FrEee.Modding.Templates;
 using FrEee.Objects.Civilization.Diplomacy;
+using FrEee.Objects.GameState;
+using FrEee.Objects.Space;
+using FrEee.Objects.Technology;
+using FrEee.Objects.VictoryConditions;
 using FrEee.Processes.Setup;
 using FrEee.Processes.Setup.WarpPointPlacementStrategies;
-using FrEee.Modding.Loaders;
+using FrEee.UI.WinForms.Properties;
+using FrEee.UI.WinForms.Utility.Extensions;
+using FrEee.Utility;
 
 namespace FrEee.UI.WinForms.Forms;
 
@@ -88,7 +88,7 @@ public partial class GameSetupForm : GameForm
 		ddlTechUniqueness.Items.Add(new { Name = "Very Hard (+2)", Value = 2 });
 		ddlTechUniqueness.SelectedIndex = 2; // zero, normal cost 
 
-		try { this.Icon = new Icon(FrEee.UI.WinForms.Properties.Resources.FrEeeIcon); } catch { }
+		try { this.Icon = new Icon(Resources.FrEeeIcon); } catch { }
     }
 
 	public bool IsBusy

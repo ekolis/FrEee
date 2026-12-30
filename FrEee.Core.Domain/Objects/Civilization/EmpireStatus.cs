@@ -1,6 +1,5 @@
-﻿using FrEee.Objects.GameState;
-using System.Drawing;
-using System.IO;
+﻿using System.IO;
+using FrEee.Objects.GameState;
 using SkiaSharp;
 
 namespace FrEee.Objects.Civilization;

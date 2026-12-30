@@ -1,16 +1,17 @@
-using FrEee.Objects.Civilization;
-using FrEee.Objects.Space;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
-using FrEee.Objects.Civilization.Orders;
-using FrEee.Objects.Technology;
-using FrEee.Objects.GameState;
-using FrEee.Processes.Combat;
-using FrEee.Modding.Abilities;
 using FrEee.Gameplay.Commands.Orders;
+using FrEee.Modding.Abilities;
+using FrEee.Objects.Civilization;
+using FrEee.Objects.Civilization.Orders;
+using FrEee.Objects.GameState;
+using FrEee.Objects.Space;
+using FrEee.Objects.Technology;
+using FrEee.Processes.Combat;
+
 namespace FrEee.Extensions;
 
 public static class ChecksExtensions

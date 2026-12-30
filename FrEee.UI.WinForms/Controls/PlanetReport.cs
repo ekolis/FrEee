@@ -1,17 +1,17 @@
-using FrEee.Objects.Civilization;
-using FrEee.Objects.Space;
-using FrEee.Utility;
-using FrEee.Extensions;
-using FrEee.UI.WinForms.Interfaces;
-using FrEee.UI.WinForms.Utility.Extensions;
 using System;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
-using FrEee.Objects.GameState;
-using FrEee.Modding.Templates;
-using FrEee.Modding.Abilities;
+using FrEee.Extensions;
 using FrEee.Gameplay.Commands.Orders;
+using FrEee.Modding.Abilities;
+using FrEee.Modding.Templates;
+using FrEee.Objects.Civilization;
+using FrEee.Objects.GameState;
+using FrEee.Objects.Space;
+using FrEee.UI.WinForms.Interfaces;
+using FrEee.UI.WinForms.Utility.Extensions;
+using FrEee.Utility;
 using SkiaSharp.Views.Desktop;
 
 namespace FrEee.UI.WinForms.Controls;
@@ -236,7 +236,7 @@ public partial class PlanetReport : UserControl, IBindable<Planet>
 		}
 	}
 
-	private void picPortrait_Click(object sender, System.EventArgs e)
+	private void picPortrait_Click(object sender, EventArgs e)
 	{
 		picPortrait.ShowFullSize(Planet.Name);
 	}

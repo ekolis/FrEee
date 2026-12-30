@@ -1,8 +1,8 @@
+using System;
+using System.Globalization;
 using FrEee.Extensions;
 using FrEee.Utility;
 using Newtonsoft.Json;
-using System;
-using System.Globalization;
 
 namespace FrEee.Serialization;
 

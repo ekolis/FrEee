@@ -1,12 +1,11 @@
-﻿using FrEee.Gameplay.Commands.Messages;
-using FrEee.Gameplay.Commands.Ministers;
-using FrEee.Objects.Civilization;
-using FrEee.Utility;
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Drawing;
 using System.Linq;
+using FrEee.Gameplay.Commands.Ministers;
+using FrEee.Objects.Civilization;
+using FrEee.UI.WinForms.Properties;
+using FrEee.Utility;
 
 namespace FrEee.UI.WinForms.Forms;
 
@@ -15,7 +14,7 @@ public partial class MinistersForm : GameForm
 	public MinistersForm()
 	{
 		InitializeComponent();
-		try { base.Icon = new Icon(FrEee.UI.WinForms.Properties.Resources.FrEeeIcon); }
+		try { base.Icon = new Icon(Resources.FrEeeIcon); }
 		catch { }
 	}
 

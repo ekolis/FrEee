@@ -1,17 +1,15 @@
-﻿using FrEee.Objects.Civilization;
-using FrEee.Objects.Space;
-using FrEee.Extensions;
-using FrEee.UI.WinForms.Utility.Extensions;
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Linq;
 using System.Windows.Forms;
-using FrEee.Objects.GameState;
-using FrEee.Objects.Civilization.Orders;
+using FrEee.Extensions;
 using FrEee.Modding.Abilities;
+using FrEee.Objects.Civilization;
+using FrEee.Objects.Civilization.Orders;
+using FrEee.Objects.GameState;
+using FrEee.Objects.Space;
+using FrEee.UI.WinForms.Utility.Extensions;
 using FrEee.Utility;
-using FrEee.Gameplay.Commands.Orders;
 using FrEee.Vehicles;
 
 namespace FrEee.UI.WinForms.Forms;

@@ -1,19 +1,19 @@
-using FrEee.Objects.Civilization;
-using FrEee.Objects.Technology;
-using FrEee.Modding;
-using FrEee.Modding.Templates;
-using FrEee.Utility;
-using FrEee.Extensions;
-using FrEee.UI.WinForms.Controls;
-using FrEee.UI.WinForms.Utility.Extensions;
 using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
-using FrEee.Objects.GameState;
+using FrEee.Extensions;
+using FrEee.Modding;
 using FrEee.Modding.Abilities;
+using FrEee.Modding.Templates;
+using FrEee.Objects.Civilization;
+using FrEee.Objects.GameState;
+using FrEee.Objects.Technology;
+using FrEee.UI.WinForms.Controls;
+using FrEee.UI.WinForms.Properties;
+using FrEee.UI.WinForms.Utility.Extensions;
+using FrEee.Utility;
 using FrEee.Vehicles;
 using SkiaSharp.Views.Desktop;
 
@@ -26,7 +26,7 @@ public partial class VehicleDesignForm : GameForm
 		InitializeComponent();
 		ShowComponentDetails(null);
 
-		try { this.Icon = new Icon(FrEee.UI.WinForms.Properties.Resources.FrEeeIcon); }
+		try { this.Icon = new Icon(Resources.FrEeeIcon); }
 		catch { }
 	}
 
@@ -36,7 +36,7 @@ public partial class VehicleDesignForm : GameForm
 		ShowComponentDetails(null);
 		Design = Services.Designs.CreateDesign(hull);
 
-		try { this.Icon = new Icon(FrEee.UI.WinForms.Properties.Resources.FrEeeIcon); }
+		try { this.Icon = new Icon(Resources.FrEeeIcon); }
 		catch { }
 	}
 
@@ -46,7 +46,7 @@ public partial class VehicleDesignForm : GameForm
 		ShowComponentDetails(null);
 		Design = design;
 
-		try { this.Icon = new Icon(FrEee.UI.WinForms.Properties.Resources.FrEeeIcon); }
+		try { this.Icon = new Icon(Resources.FrEeeIcon); }
 		catch { }
 	}
 

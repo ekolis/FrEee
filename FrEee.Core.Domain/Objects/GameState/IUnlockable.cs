@@ -1,6 +1,6 @@
-﻿using FrEee.Objects.Civilization;
+﻿using System.Collections.Generic;
 using FrEee.Modding;
-using System.Collections.Generic;
+using FrEee.Objects.Civilization;
 
 namespace FrEee.Objects.GameState;
 

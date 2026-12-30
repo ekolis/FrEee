@@ -1,8 +1,4 @@
-﻿using System.Collections.Generic;
-using FrEee.Objects.Civilization;
-using FrEee.Objects.Civilization.CargoStorage;
-using FrEee.Objects.Space;
-using FrEee.Processes.Combat;
+﻿using FrEee.Objects.Civilization.CargoStorage;
 using FrEee.Processes.Construction;
 
 namespace FrEee.Vehicles.Types;

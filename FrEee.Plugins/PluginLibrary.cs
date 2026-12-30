@@ -1,12 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
-// TODO: upgrade to MEF 2 (System.Composition)
 using System.ComponentModel.Composition;
 using System.ComponentModel.Composition.Hosting;
 using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.Loader;
+using SkiaSharp;
+// TODO: upgrade to MEF 2 (System.Composition)
 
 namespace FrEee.Plugins;
 
@@ -26,7 +27,7 @@ public class PluginLibrary
 		// which are already referenced by the main app
 		
 		// Force the host app to resolve and load the real runtime SkiaSharp assembly
-		_ = typeof(SkiaSharp.SKImageInfo).Assembly;
+		_ = typeof(SKImageInfo).Assembly;
 		
 		var aggregateCatalog = new AggregateCatalog();
 		var pluginsDir = Path.Combine(Path.GetDirectoryName(Assembly.GetEntryAssembly()?.Location) ?? ".", "Plugins");

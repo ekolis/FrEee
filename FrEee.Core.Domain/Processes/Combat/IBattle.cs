@@ -1,9 +1,9 @@
-﻿using FrEee.Objects.Civilization;
+﻿using System.Collections.Generic;
+using FrEee.Objects.Civilization;
 using FrEee.Objects.GameState;
 using FrEee.Objects.LogMessages;
 using FrEee.Objects.Space;
 using FrEee.Utility;
-using System.Collections.Generic;
 
 namespace FrEee.Processes.Combat;
 

@@ -1,10 +1,3 @@
-using FrEee.Objects.Civilization;
-using FrEee.Objects.Civilization.Orders;
-using FrEee.Objects.Space;
-using FrEee.Utility;
-using FrEee.Extensions;
-using FrEee.UI.WinForms.DataGridView;
-using FrEee.UI.WinForms.Objects;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -12,9 +5,17 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Windows.Forms;
-using FrEee.Objects.GameState;
-using FrEee.Objects.Civilization.CargoStorage;
+using FrEee.Extensions;
 using FrEee.Modding.Abilities;
+using FrEee.Objects.Civilization;
+using FrEee.Objects.Civilization.CargoStorage;
+using FrEee.Objects.Civilization.Orders;
+using FrEee.Objects.GameState;
+using FrEee.Objects.Space;
+using FrEee.UI.WinForms.DataGridView;
+using FrEee.UI.WinForms.Objects;
+using FrEee.UI.WinForms.Properties;
+using FrEee.Utility;
 using FrEee.Vehicles.Types;
 using SkiaSharp.Views.Desktop;
 
@@ -25,7 +26,7 @@ public partial class PlanetListForm : GameForm
 	public PlanetListForm()
 	{
 		InitializeComponent();
-		try { this.Icon = new Icon(FrEee.UI.WinForms.Properties.Resources.FrEeeIcon); }
+		try { this.Icon = new Icon(Resources.FrEeeIcon); }
 		catch { }
 		grid.AppendMenuItems = contextMenu.Items.Cast<ToolStripMenuItem>().ToArray();
 		contextMenu.Items.Clear();

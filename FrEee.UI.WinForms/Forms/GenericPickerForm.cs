@@ -1,11 +1,10 @@
-﻿using FrEee.Objects.GameState;
-using FrEee.UI.WinForms.Utility.Extensions;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
-using SkiaSharp;
-using SkiaSharp.Views.Desktop;
+using FrEee.Objects.GameState;
+using FrEee.UI.WinForms.Properties;
+using FrEee.UI.WinForms.Utility.Extensions;
 
 namespace FrEee.UI.WinForms.Forms;
 
@@ -23,7 +22,7 @@ public partial class GenericPickerForm : GameForm
 		}
 		lstObjects.AutoResizeColumns(ColumnHeaderAutoResizeStyle.ColumnContent);
 
-		try { this.Icon = new Icon(FrEee.UI.WinForms.Properties.Resources.FrEeeIcon); } catch { }
+		try { this.Icon = new Icon(Resources.FrEeeIcon); } catch { }
 	}
 
 	public object SelectedObject { get; private set; }

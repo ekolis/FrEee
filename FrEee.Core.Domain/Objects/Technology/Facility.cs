@@ -1,19 +1,19 @@
-﻿using FrEee.Objects.Civilization;
-using FrEee.Objects.Space;
-using FrEee.Modding;
-using FrEee.Utility;
-using FrEee.Serialization;
-using FrEee.Extensions;
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Linq;
-using FrEee.Objects.Civilization.Orders;
-using FrEee.Objects.GameState;
-using FrEee.Processes.Combat;
+using FrEee.Extensions;
+using FrEee.Modding;
 using FrEee.Modding.Abilities;
 using FrEee.Modding.Templates;
+using FrEee.Objects.Civilization;
+using FrEee.Objects.Civilization.Orders;
+using FrEee.Objects.GameState;
+using FrEee.Objects.LogMessages;
+using FrEee.Objects.Space;
+using FrEee.Processes.Combat;
 using FrEee.Processes.Construction;
+using FrEee.Serialization;
+using FrEee.Utility;
 using SkiaSharp;
 
 namespace FrEee.Objects.Technology;
@@ -367,7 +367,7 @@ public class Facility : IOwnableAbilityObject, IConstructable, IDamageable, IDis
 			if (planet.Colony == null)
 				throw new ArgumentException("Facilities can only be placed on colonized planets.");
 			if (planet.Colony.Facilities.Count >= planet.MaxFacilities)
-				planet.Colony.Owner.Log.Add(planet.CreateLogMessage(this + " cannot be constructed at " + planet + " because there is no more space available for facilities there.", LogMessages.LogMessageType.Warning));
+				planet.Colony.Owner.Log.Add(planet.CreateLogMessage(this + " cannot be constructed at " + planet + " because there is no more space available for facilities there.", LogMessageType.Warning));
 			else
 				planet.Colony.Facilities.Add(this);
 		}

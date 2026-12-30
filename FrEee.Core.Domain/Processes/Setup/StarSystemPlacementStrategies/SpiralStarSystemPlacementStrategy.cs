@@ -1,11 +1,10 @@
-﻿using FrEee.Utility;
-using FrEee.Extensions;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
-using FrEee.Objects.GameState;
+using FrEee.Extensions;
 using FrEee.Objects.Space;
+using FrEee.Utility;
 
 namespace FrEee.Processes.Setup.StarSystemPlacementStrategies;
 

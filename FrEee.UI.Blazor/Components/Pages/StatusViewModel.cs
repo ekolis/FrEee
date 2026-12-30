@@ -1,6 +1,4 @@
 using FrEee.Objects.Civilization;
-using FrEee.Objects.GameState;
-using FrEee.Extensions;
 
 namespace FrEee.UI.Blazor.Components.Pages;
 

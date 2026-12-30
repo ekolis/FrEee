@@ -1,4 +1,3 @@
-using FrEee.Objects.Civilization;
 using FrEee.Processes.Combat;
 using FrEee.Vehicles.Types;
 

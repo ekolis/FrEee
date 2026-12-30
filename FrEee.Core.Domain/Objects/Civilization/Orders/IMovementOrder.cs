@@ -1,7 +1,6 @@
-﻿
+﻿using System.Collections.Generic;
 using FrEee.Objects.Space;
 using FrEee.Utility;
-using System.Collections.Generic;
 
 namespace FrEee.Objects.Civilization.Orders;
 

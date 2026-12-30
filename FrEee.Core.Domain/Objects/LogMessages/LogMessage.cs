@@ -1,6 +1,5 @@
-﻿using FrEee.Objects.GameState;
-using System;
-using System.Drawing;
+﻿using System;
+using FrEee.Objects.GameState;
 using SkiaSharp;
 
 namespace FrEee.Objects.LogMessages;

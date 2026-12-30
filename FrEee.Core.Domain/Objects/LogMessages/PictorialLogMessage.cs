@@ -1,8 +1,7 @@
-﻿using FrEee.Modding;
+﻿using System;
+using FrEee.Modding;
 using FrEee.Objects.GameState;
 using FrEee.Serialization;
-using System;
-using System.Drawing;
 using SkiaSharp;
 
 namespace FrEee.Objects.LogMessages;

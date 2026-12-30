@@ -1,6 +1,4 @@
-﻿using System.ComponentModel;
-using System.Drawing;
-using FrEee.Objects.GameState;
+﻿using FrEee.Objects.GameState;
 using FrEee.Objects.Space;
 using FrEee.UI.Blazor.Components.GalaxyMapModes;
 using FrEee.UI.Blazor.Models;

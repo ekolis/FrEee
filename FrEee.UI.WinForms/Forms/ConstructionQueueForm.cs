@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
@@ -18,6 +17,7 @@ using FrEee.Objects.Space;
 using FrEee.Objects.Technology;
 using FrEee.Processes.Construction;
 using FrEee.UI.WinForms.Controls;
+using FrEee.UI.WinForms.Properties;
 using FrEee.UI.WinForms.Utility.Extensions;
 using FrEee.Utility;
 using FrEee.Vehicles;
@@ -33,7 +33,7 @@ public partial class ConstructionQueueForm : GameForm
 
 		ConstructionQueue = queue;
 
-		try { this.Icon = new Icon(FrEee.UI.WinForms.Properties.Resources.FrEeeIcon); }
+		try { this.Icon = new Icon(Resources.FrEeeIcon); }
 		catch { }
 
 

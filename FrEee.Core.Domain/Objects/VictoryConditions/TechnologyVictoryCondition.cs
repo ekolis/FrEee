@@ -1,7 +1,7 @@
-﻿using FrEee.Objects.Civilization;
-using FrEee.Modding;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
+using FrEee.Modding;
+using FrEee.Objects.Civilization;
 
 namespace FrEee.Objects.VictoryConditions;
 

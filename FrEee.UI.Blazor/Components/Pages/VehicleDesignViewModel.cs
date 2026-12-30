@@ -1,8 +1,7 @@
 using FrEee.Modding;
-using FrEee.Objects.Civilization;
+using FrEee.Modding.Templates;
 using FrEee.Objects.Technology;
 using FrEee.Vehicles;
-using FrEee.Modding.Templates;
 
 namespace FrEee.UI.Blazor.Components.Pages;
 

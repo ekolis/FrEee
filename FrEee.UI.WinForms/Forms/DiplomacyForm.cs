@@ -1,22 +1,21 @@
-﻿using FrEee.Objects.Civilization;
-using FrEee.Objects.Civilization.Diplomacy;
-using FrEee.Objects.Civilization.Diplomacy.Clauses;
-using FrEee.Objects.Space;
-using FrEee.Objects.Technology;
-using FrEee.Modding;
-using FrEee.Utility;
-using FrEee.Extensions;
-using FrEee.UI.WinForms.Utility.Extensions;
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
-using FrEee.Objects.Civilization.Diplomacy.Messages;
-using FrEee.Objects.Civilization.Diplomacy.Actions;
+using FrEee.Extensions;
+using FrEee.Modding;
 using FrEee.Modding.Abilities;
-using FrEee.Gameplay.Commands;
+using FrEee.Objects.Civilization;
+using FrEee.Objects.Civilization.Diplomacy;
+using FrEee.Objects.Civilization.Diplomacy.Actions;
+using FrEee.Objects.Civilization.Diplomacy.Clauses;
+using FrEee.Objects.Civilization.Diplomacy.Messages;
+using FrEee.Objects.Space;
+using FrEee.Objects.Technology;
+using FrEee.UI.WinForms.Properties;
+using FrEee.UI.WinForms.Utility.Extensions;
+using FrEee.Utility;
 using FrEee.Vehicles;
 using FrEee.Vehicles.Types;
 using SkiaSharp.Views.Desktop;
@@ -28,7 +27,7 @@ public partial class DiplomacyForm : GameForm
 	public DiplomacyForm(Empire targetEmpire)
 	{
 		InitializeComponent();
-		try { base.Icon = new Icon(FrEee.UI.WinForms.Properties.Resources.FrEeeIcon); }
+		try { base.Icon = new Icon(Resources.FrEeeIcon); }
 		catch { }
 		TargetEmpire = targetEmpire;
 		picPortrait.Image = TargetEmpire.Portrait.ToBitmap();
@@ -52,7 +51,7 @@ public partial class DiplomacyForm : GameForm
 	public DiplomacyForm(IMessage inReplyTo)
 	{
 		InitializeComponent();
-		try { base.Icon = new Icon(FrEee.UI.WinForms.Properties.Resources.FrEeeIcon); }
+		try { base.Icon = new Icon(Resources.FrEeeIcon); }
 		catch { }
 		TargetEmpire = inReplyTo.Owner;
 		picPortrait.Image = TargetEmpire?.Portrait.ToBitmap();

@@ -1,8 +1,8 @@
-﻿using FrEee.Objects.Space;
-using FrEee.Serialization;
+﻿using System;
 using FrEee.Extensions;
-using System;
 using FrEee.Objects.GameState;
+using FrEee.Objects.Space;
+using FrEee.Serialization;
 
 namespace FrEee.Objects.Civilization;
 

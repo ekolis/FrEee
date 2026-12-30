@@ -1,17 +1,16 @@
-using FrEee.Objects.Civilization;
-using FrEee.Utility;
-using FrEee.Serialization;
-using FrEee.Extensions;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Text.RegularExpressions;
+using FrEee.Extensions;
+using FrEee.Modding.Abilities;
+using FrEee.Objects.Civilization;
 using FrEee.Objects.Civilization.CargoStorage;
 using FrEee.Objects.GameState;
-using FrEee.Modding.Abilities;
+using FrEee.Serialization;
+using FrEee.Utility;
 using FrEee.Vehicles.Types;
-using System.Diagnostics;
 using SkiaSharp;
 
 namespace FrEee.Objects.Space;

@@ -1,6 +1,7 @@
 ﻿using FrEee.Objects.Civilization.Orders;
 using FrEee.Objects.GameState;
 using FrEee.Utility;
+
 namespace FrEee.Processes.Construction;
 
 // TODO: IOrder itself should implement IFoggable

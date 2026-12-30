@@ -1,12 +1,5 @@
-using FrEee.Modding;
-using FrEee.Utility;
-using FrEee.Extensions;
-using FrEee.UI.WinForms.Objects;
-using FrEee.UI.WinForms.Utility;
-using FrEee.UI.WinForms.Utility.Extensions;
 using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Drawing;
 using System.IO;
 using System.Linq;
@@ -14,14 +7,16 @@ using System.Reflection;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Windows.Forms;
-using FrEee.Objects.GameState;
-using FrEee.Processes.Setup;
+using FrEee.Extensions;
+using FrEee.Modding;
 using FrEee.Modding.Loaders;
-using FrEee.Vehicles;
+using FrEee.Objects.GameState;
+using FrEee.UI.WinForms.Objects;
+using FrEee.UI.WinForms.Properties;
+using FrEee.UI.WinForms.Utility.Extensions;
+using FrEee.Utility;
 
 namespace FrEee.UI.WinForms.Forms;
-
-using Console = System.Console;
 
 public partial class MainMenuForm : GameForm
 {
@@ -35,8 +30,8 @@ public partial class MainMenuForm : GameForm
 	private MainMenuForm()
 	{
 		InitializeComponent();
-		pictureBox1.Image = Properties.Resources.Splash;
-		try { this.Icon = new Icon(FrEee.UI.WinForms.Properties.Resources.FrEeeIcon); }
+		pictureBox1.Image = Resources.Splash;
+		try { this.Icon = new Icon(Resources.FrEeeIcon); }
 		catch { }
 	}
 
@@ -65,7 +60,7 @@ public partial class MainMenuForm : GameForm
 				{
 					Action a = delegate ()
 					{
-						doOrDie = this.ShowChildForm(new ModErrorsForm()) == System.Windows.Forms.DialogResult.OK;
+						doOrDie = this.ShowChildForm(new ModErrorsForm()) == DialogResult.OK;
 					};
 					this.Invoke(a);
 				}

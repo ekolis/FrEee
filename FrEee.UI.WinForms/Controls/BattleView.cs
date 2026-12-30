@@ -1,16 +1,16 @@
-using FrEee.Objects.Space;
-using FrEee.Utility;
-using FrEee.Extensions;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
+using FrEee.Extensions;
+using FrEee.Objects.Space;
 using FrEee.Processes.Combat;
 using FrEee.Processes.Combat.Events;
+using FrEee.Utility;
 using FrEee.Vehicles.Types;
-using FrEee.Vehicles;
 using SkiaSharp;
 using SkiaSharp.Views.Desktop;
 
@@ -161,7 +161,7 @@ public partial class BattleView : Control
 		if (Battle == null)
 			return;
 
-		pe.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+		pe.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
 
 		var drawsize = SectorDrawSize;
 		var bigFontSize = Math.Max(SectorDrawSize / 6, 1);
@@ -286,7 +286,7 @@ public partial class BattleView : Control
 									var mode = pe.Graphics.InterpolationMode;
 									if (owner.Icon.Width == 1 && owner.Icon.Height == 1)
 									{
-										pe.Graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
+										pe.Graphics.InterpolationMode = InterpolationMode.NearestNeighbor;
 										pe.Graphics.DrawImage(owner.Icon.ToBitmap(), cornerx, cornery + top, bigFontSize * 2, bigFontSize * 2);
 										pe.Graphics.InterpolationMode = mode;
 									}

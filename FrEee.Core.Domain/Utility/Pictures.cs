@@ -1,17 +1,15 @@
-using FrEee.Objects.Civilization;
-using FrEee.Objects.Space;
-using FrEee.Objects.Technology;
-using FrEee.Modding;
-using FrEee.Modding.Templates;
-using FrEee.Extensions;
-using Svg;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using FrEee.Processes.Combat;
+using FrEee.Extensions;
+using FrEee.Modding;
+using FrEee.Modding.Templates;
+using FrEee.Objects.Civilization;
+using FrEee.Objects.Space;
+using FrEee.Objects.Technology;
 using FrEee.Processes.Setup;
 using FrEee.Vehicles;
 using FrEee.Vehicles.Types;
@@ -230,7 +228,7 @@ public static class Pictures
 		{
 			// make sure relative paths are relative to the executable, not some random working directory we might have started in (e.g. AutoPBW)
 			if (path != Path.GetFullPath(path))
-				path = Path.Combine(Path.GetFullPath(Path.GetDirectoryName(System.Reflection.Assembly.GetEntryAssembly().Location)), path);
+				path = Path.Combine(Path.GetFullPath(Path.GetDirectoryName(Assembly.GetEntryAssembly().Location)), path);
 
 			if (File.Exists(path))
 			{

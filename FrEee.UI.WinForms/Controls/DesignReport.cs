@@ -1,11 +1,12 @@
-using FrEee.Objects.Technology;
-using FrEee.Utility;
-using FrEee.Extensions;
-using FrEee.UI.WinForms.Interfaces;
-using FrEee.UI.WinForms.Utility.Extensions;
+using System;
 using System.Linq;
 using System.Windows.Forms;
+using FrEee.Extensions;
 using FrEee.Modding.Abilities;
+using FrEee.Objects.Technology;
+using FrEee.UI.WinForms.Interfaces;
+using FrEee.UI.WinForms.Utility.Extensions;
+using FrEee.Utility;
 using FrEee.Vehicles;
 using SkiaSharp.Views.Desktop;
 
@@ -134,7 +135,7 @@ public partial class DesignReport : UserControl, IBindable<IDesign>
 		}
 	}
 
-	private void picPortrait_Click(object sender, System.EventArgs e)
+	private void picPortrait_Click(object sender, EventArgs e)
 	{
 		picPortrait.ShowFullSize(Design.Name);
 	}

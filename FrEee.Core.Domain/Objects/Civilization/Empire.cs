@@ -1,31 +1,30 @@
-using FrEee.Objects.Civilization.Diplomacy.Clauses;
-using FrEee.Objects.LogMessages;
-using FrEee.Objects.Space;
-using FrEee.Modding;
-using FrEee.Utility;
-using FrEee.Serialization;
-using FrEee.Extensions;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using Tech = FrEee.Objects.Technology.Technology;
+using FrEee.Extensions;
+using FrEee.Gameplay.Commands;
+using FrEee.Gameplay.Commands.Projects;
+using FrEee.Modding;
+using FrEee.Modding.Abilities;
+using FrEee.Objects.Civilization.Diplomacy;
+using FrEee.Objects.Civilization.Diplomacy.Clauses;
 using FrEee.Objects.Civilization.Diplomacy.Messages;
 using FrEee.Objects.Civilization.Orders;
 using FrEee.Objects.GameState;
-using FrEee.Objects.Civilization.Diplomacy;
+using FrEee.Objects.LogMessages;
+using FrEee.Objects.Space;
 using FrEee.Processes.AI;
-using FrEee.Modding.Abilities;
+using FrEee.Processes.Construction;
 using FrEee.Processes.Setup;
-using FrEee.Gameplay.Commands;
-using FrEee.Gameplay.Commands.Orders;
-using FrEee.Gameplay.Commands.Projects;
+using FrEee.Serialization;
+using FrEee.Utility;
 using FrEee.Vehicles;
 using FrEee.Vehicles.Types;
-using FrEee.Processes.Construction;
 using SkiaSharp;
+using Tech = FrEee.Objects.Technology.Technology;
 
 namespace FrEee.Objects.Civilization;
 
@@ -136,7 +135,7 @@ public class Empire : INamed, IFoggable, IAbilityObject, IPictorial, IComparable
 	/// <summary>
 	/// Technologies which are available for research.
 	/// </summary>
-	public IEnumerable<Technology.Technology> AvailableTechnologies
+	public IEnumerable<Tech> AvailableTechnologies
 	{
 		get
 		{
@@ -174,7 +173,7 @@ public class Empire : INamed, IFoggable, IAbilityObject, IPictorial, IComparable
 		get
 		{
 			// shouldn't change except at turn processing...
-			if (colonyIncome == null || Empire.Current == null)
+			if (colonyIncome == null || Current == null)
 			{
 				colonyIncome = ColonizedPlanets.Sum(p => p.GrossIncome());
 			}
@@ -259,14 +258,14 @@ public class Empire : INamed, IFoggable, IAbilityObject, IPictorial, IComparable
 		get
 		{
 			// shouldn't change except at turn processing...
-			if (grossDomesticIncome == null || Empire.Current == null)
+			if (grossDomesticIncome == null || Current == null)
 			{
 				grossDomesticIncome = Mod.Current.Settings.EmpireBasicIncome + ColonyIncome + RemoteMiningIncome + RawResourceIncome;
 
-				if (this != Empire.Current)
+				if (this != Current)
 				{
 					// estimate income of foreign empires based on trade income we earn from them
-					var clauses = this.GivenTreatyClauses.Flatten().OfType<FreeTradeClause>().Where(c => c.Receiver == Empire.Current).GroupBy(c => c.Resource);
+					var clauses = this.GivenTreatyClauses.Flatten().OfType<FreeTradeClause>().Where(c => c.Receiver == Current).GroupBy(c => c.Resource);
 					foreach (var g in clauses)
 					{
 						var resource = g.Key;
@@ -513,7 +512,7 @@ public class Empire : INamed, IFoggable, IAbilityObject, IPictorial, IComparable
 		get
 		{
 			// shouldn't change except at turn processing...
-			if (rawResourceIncome == null || Empire.Current == null)
+			if (rawResourceIncome == null || Current == null)
 			{
 				rawResourceIncome = new ResourceQuantity();
 				foreach (var sobj in Galaxy.Current.FindSpaceObjects<IIncomeProducer>().BelongingTo(this))
@@ -544,7 +543,7 @@ public class Empire : INamed, IFoggable, IAbilityObject, IPictorial, IComparable
 		get
 		{
 			// shouldn't change except at turn processing...
-			if (remoteMiners == null || Empire.Current == null)
+			if (remoteMiners == null || Current == null)
 			{
 				remoteMiners = new SafeDictionary<(ISpaceObject, IMineableSpaceObject), ResourceQuantity>(true);
 				foreach (var miner in Galaxy.Current.FindSpaceObjects<ISpaceObject>().BelongingTo(this))
@@ -597,7 +596,7 @@ public class Empire : INamed, IFoggable, IAbilityObject, IPictorial, IComparable
 		get
 		{
 			// shouldn't change except at turn processing...
-			if (remoteMiningIncome == null || Empire.Current == null)
+			if (remoteMiningIncome == null || Current == null)
 				remoteMiningIncome = RemoteMiners.Sum(kvp => kvp.Value);
 			return remoteMiningIncome;
 		}
@@ -643,7 +642,7 @@ public class Empire : INamed, IFoggable, IAbilityObject, IPictorial, IComparable
 	/// <summary>
 	/// Queue for unallocated research spending.
 	/// </summary>
-	public IList<Technology.Technology> ResearchQueue
+	public IList<Tech> ResearchQueue
 	{
 		get;
 		private set;
@@ -729,7 +728,7 @@ public class Empire : INamed, IFoggable, IAbilityObject, IPictorial, IComparable
 		get
 		{
 			// shouldn't change except at turn processing...
-			if (tradeIncome == null || Empire.Current == null)
+			if (tradeIncome == null || Current == null)
 			{
 				tradeIncome = ReceivedTreatyClauses.Flatten().OfType<FreeTradeClause>().Sum(c => c.Amount * c.Resource);
 			}
@@ -1168,7 +1167,7 @@ public class Empire : INamed, IFoggable, IAbilityObject, IPictorial, IComparable
 	/// <param name="tech"></param>
 	/// <param name="points"></param>
 	/// <returns>Number of levels completed</returns>
-	public int Research(Technology.Technology tech, int points)
+	public int Research(Tech tech, int points)
 	{
 		var oldlvl = ResearchedTechnologies[tech];
 		AccumulatedResearch[tech] += points;

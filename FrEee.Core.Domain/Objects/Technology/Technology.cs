@@ -1,12 +1,11 @@
-using FrEee.Objects.Civilization;
-using FrEee.Modding;
-using FrEee.Utility;
-using FrEee.Extensions;
 using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Linq;
+using FrEee.Extensions;
+using FrEee.Modding;
+using FrEee.Objects.Civilization;
 using FrEee.Objects.GameState;
+using FrEee.Utility;
 using SkiaSharp;
 
 namespace FrEee.Objects.Technology;

@@ -1,8 +1,5 @@
 ﻿using System.Collections.Generic;
-using FrEee.Modding.Abilities;
-using FrEee.Objects.Civilization;
 using FrEee.Objects.Civilization.Orders;
-using FrEee.Objects.GameState;
 using FrEee.Objects.Space;
 using FrEee.Utility;
 

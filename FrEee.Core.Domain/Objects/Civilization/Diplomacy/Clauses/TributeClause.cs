@@ -1,6 +1,7 @@
-﻿using FrEee.Utility;
+﻿using System.Linq;
 using FrEee.Extensions;
-using System.Linq;
+using FrEee.Objects.LogMessages;
+using FrEee.Utility;
 
 namespace FrEee.Objects.Civilization.Diplomacy.Clauses;
 
@@ -92,8 +93,8 @@ public class TributeClause : Clause
 			// pay proportional to debt to each empire
 			toPay = Debt / totalDebt * maxGiveable;
 			var unpaid = Debt - toPay;
-			Giver.Log.Add(Receiver.CreateLogMessage("We were unable to fulfill our tribute obligations to the " + Receiver + ". We fell short by " + unpaid.ToUnitString(true) + " " + Resource.Name.ToLower() + ".", LogMessages.LogMessageType.Generic));
-			Receiver.Log.Add(Giver.CreateLogMessage("The " + Giver + "was unable to fulfill its tribute obligations. They fell short by " + unpaid.ToUnitString(true) + " " + Resource.Name.ToLower() + ".", LogMessages.LogMessageType.Generic));
+			Giver.Log.Add(Receiver.CreateLogMessage("We were unable to fulfill our tribute obligations to the " + Receiver + ". We fell short by " + unpaid.ToUnitString(true) + " " + Resource.Name.ToLower() + ".", LogMessageType.Generic));
+			Receiver.Log.Add(Giver.CreateLogMessage("The " + Giver + "was unable to fulfill its tribute obligations. They fell short by " + unpaid.ToUnitString(true) + " " + Resource.Name.ToLower() + ".", LogMessageType.Generic));
 		}
 
 		// transfer resources

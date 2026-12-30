@@ -1,6 +1,6 @@
-﻿using FrEee.Objects.Civilization;
+﻿using System.Windows.Forms;
+using FrEee.Objects.Civilization;
 using FrEee.UI.WinForms.Interfaces;
-using System.Windows.Forms;
 using SkiaSharp.Views.Desktop;
 
 namespace FrEee.UI.WinForms.Controls;

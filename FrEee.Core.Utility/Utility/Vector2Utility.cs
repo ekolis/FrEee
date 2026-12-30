@@ -5,7 +5,7 @@ using System.Numerics;
 namespace FrEee.Utility;
 
 /// <summary>
-/// Utilities for <see cref="Vector2{}"/>.
+/// Utilities for <see cref="Vector2"/>.
 /// </summary>
 public static class Vector2Utility
 {

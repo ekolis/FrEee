@@ -1,5 +1,3 @@
-using FrEee.Serialization;
-using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -7,6 +5,8 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.Serialization;
 using System.Text.RegularExpressions;
+using FrEee.Serialization;
+using Newtonsoft.Json;
 
 namespace FrEee.Utility;
 

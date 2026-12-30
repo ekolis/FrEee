@@ -1,7 +1,7 @@
-﻿using FrEee.Objects.Space;
-using FrEee.UI.WinForms.Utility.Extensions;
-using System.Drawing;
+﻿using System.Drawing;
 using System.Linq;
+using FrEee.Objects.Space;
+using FrEee.UI.WinForms.Utility.Extensions;
 
 namespace FrEee.UI.WinForms.Objects.GalaxyViewModes;
 

@@ -1,5 +1,5 @@
-﻿using FrEee.Objects.Civilization;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using FrEee.Objects.Civilization;
 
 namespace FrEee.Modding.Loaders;
 

@@ -1,8 +1,8 @@
-﻿using FrEee.Objects.Space;
+﻿using System;
+using System.Collections.Generic;
+using FrEee.Objects.Space;
 using FrEee.Processes.Combat;
 using FrEee.Utility;
-using System;
-using System.Collections.Generic;
 
 namespace FrEee.Objects.Civilization.Orders;
 

@@ -1,7 +1,7 @@
-﻿using FrEee.Objects.GameState;
+﻿using System.Collections.Generic;
+using FrEee.Objects.GameState;
 using FrEee.Objects.Space;
 using FrEee.Vehicles.Types;
-using System.Collections.Generic;
 
 namespace FrEee.Objects.Civilization.CargoStorage;
 

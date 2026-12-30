@@ -1,8 +1,8 @@
+using System;
+using System.Collections.Generic;
 using FrEee.Modding;
 using FrEee.Objects.GameState;
 using FrEee.Utility;
-using System;
-using System.Collections.Generic;
 
 namespace FrEee.Objects.Civilization;
 

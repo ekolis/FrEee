@@ -1,15 +1,14 @@
-﻿using FrEee.Processes.Combat;
-using FrEee.Objects.Technology;
-using FrEee.Modding.Templates;
-using FrEee.Utility;
-using FrEee.Extensions;
-using FrEee.UI.WinForms.Interfaces;
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using FrEee.Extensions;
+using FrEee.Modding.Templates;
+using FrEee.Objects.Technology;
+using FrEee.Processes.Combat;
+using FrEee.UI.WinForms.Interfaces;
+using FrEee.Utility;
 using SkiaSharp.Views.Desktop;
 using Component = FrEee.Objects.Technology.Component;
 

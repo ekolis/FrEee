@@ -1,8 +1,9 @@
-using FrEee.Extensions;
 using System;
+using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
+using FrEee.Extensions;
 
 namespace FrEee.Utility;
 
@@ -165,7 +166,7 @@ public class SafeDictionary<TKey, TValue> : IDictionary<TKey, TValue>
 		return dict.GetEnumerator();
 	}
 
-	System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator()
+	IEnumerator IEnumerable.GetEnumerator()
 	{
 		return GetEnumerator();
 	}

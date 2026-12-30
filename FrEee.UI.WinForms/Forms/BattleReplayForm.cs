@@ -1,15 +1,15 @@
-﻿using FrEee.Objects.Civilization;
-using FrEee.Objects.Space;
-using FrEee.Extensions;
-using FrEee.UI.WinForms.Controls;
-using FrEee.UI.WinForms.Interfaces;
-using FrEee.UI.WinForms.Objects;
-using System;
+﻿using System;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using FrEee.Extensions;
+using FrEee.Objects.Civilization;
+using FrEee.Objects.Space;
 using FrEee.Processes.Combat;
 using FrEee.Processes.Combat.Events;
+using FrEee.UI.WinForms.Controls;
+using FrEee.UI.WinForms.Interfaces;
+using FrEee.UI.WinForms.Objects;
 using FrEee.Vehicles.Types;
 
 namespace FrEee.UI.WinForms.Forms;

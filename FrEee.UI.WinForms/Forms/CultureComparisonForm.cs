@@ -1,7 +1,8 @@
-﻿using FrEee.Modding;
-using System;
+﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
+using FrEee.Modding;
+using FrEee.UI.WinForms.Properties;
 
 namespace FrEee.UI.WinForms.Forms;
 
@@ -10,7 +11,7 @@ public partial class CultureComparisonForm : GameForm
 	public CultureComparisonForm()
 	{
 		InitializeComponent();
-		try { base.Icon = new Icon(FrEee.UI.WinForms.Properties.Resources.FrEeeIcon); }
+		try { base.Icon = new Icon(Resources.FrEeeIcon); }
 		catch { }
 		foreach (DataGridViewColumn col in gridCultures.Columns)
 		{

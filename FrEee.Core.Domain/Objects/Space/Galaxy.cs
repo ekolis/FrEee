@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using FrEee.Extensions;
 using FrEee.Modding.Abilities;
 using FrEee.Objects.Civilization;
@@ -10,8 +8,6 @@ using FrEee.Objects.Civilization.CargoStorage;
 using FrEee.Objects.GameState;
 using FrEee.Processes.Construction;
 using FrEee.Utility;
-using FrEee.Vehicles;
-using FrEee.Vehicles.Types;
 
 namespace FrEee.Objects.Space;
 

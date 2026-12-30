@@ -1,9 +1,10 @@
-﻿using FrEee.Serialization;
-using FrEee.Extensions;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using FrEee.Objects.GameState;
+using FrEee.Extensions;
 using FrEee.Gameplay.Commands;
+using FrEee.Objects.GameState;
+using FrEee.Objects.LogMessages;
+using FrEee.Serialization;
 
 namespace FrEee.Objects.Civilization.Diplomacy;
 
@@ -113,8 +114,8 @@ public class Proposal : Command<Empire>, IFoggable, IReferrable
 		var errors = GivePackage.Errors.Concat(ReceivePackage.Errors);
 		if (errors.Any())
 		{
-			Executor.Log.Add(Recipient.CreateLogMessage("We could not execute a trade with the " + Recipient + " because: " + errors.First(), LogMessages.LogMessageType.Error));
-			Recipient.Log.Add(Executor.CreateLogMessage("We could not execute a trade with the " + Executor + " because: " + errors.First(), LogMessages.LogMessageType.Error));
+			Executor.Log.Add(Recipient.CreateLogMessage("We could not execute a trade with the " + Recipient + " because: " + errors.First(), LogMessageType.Error));
+			Recipient.Log.Add(Executor.CreateLogMessage("We could not execute a trade with the " + Executor + " because: " + errors.First(), LogMessageType.Error));
 		}
 		else
 		{

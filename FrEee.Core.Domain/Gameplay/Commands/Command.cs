@@ -1,9 +1,9 @@
-﻿using FrEee.Objects.Civilization;
-using FrEee.Objects.GameState;
-using FrEee.Serialization;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using FrEee.Objects.Civilization;
+using FrEee.Objects.GameState;
+using FrEee.Serialization;
 
 namespace FrEee.Gameplay.Commands;
 

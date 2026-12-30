@@ -1,9 +1,8 @@
-﻿using FrEee.Objects.Civilization;
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Linq;
 using System.Windows.Forms;
+using FrEee.Objects.Civilization;
 
 namespace FrEee.UI.WinForms.Controls;
 

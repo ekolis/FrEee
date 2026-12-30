@@ -1,16 +1,16 @@
-using FrEee.Objects.Civilization;
-using FrEee.Objects.Technology;
-using FrEee.Utility;
-using FrEee.Serialization;
-using FrEee.Extensions;
 using System;
 using System.Collections.Generic;
-using System.Drawing;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using FrEee.Objects.GameState;
-using FrEee.Processes.Combat;
+using FrEee.Extensions;
 using FrEee.Modding.Abilities;
+using FrEee.Objects.Civilization;
+using FrEee.Objects.GameState;
+using FrEee.Objects.Technology;
+using FrEee.Processes.Combat;
+using FrEee.Serialization;
+using FrEee.Utility;
 using FrEee.Vehicles.Types;
 using SkiaSharp;
 
@@ -129,7 +129,7 @@ public class ComponentTemplate : IModObject, IResearchable, IAbilityContainer, I
 			var latest = OlderVersions.UnionSingle(this).Union(NewerVersions).Where(t => Empire.Current.HasUnlocked(t)).LastOrDefault();
 			if (latest != null)
 			{
-				System.Diagnostics.Debug.WriteLine($"{this} is obsoleted by {latest}");
+				Debug.WriteLine($"{this} is obsoleted by {latest}");
 				return latest;
 			}
 			return this;

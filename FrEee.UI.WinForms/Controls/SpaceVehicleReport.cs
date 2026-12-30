@@ -1,20 +1,20 @@
-using FrEee.Objects.Civilization;
-using FrEee.Objects.Technology;
-using FrEee.Utility;
-using FrEee.Extensions;
-using FrEee.UI.WinForms.Interfaces;
-using FrEee.UI.WinForms.Utility.Extensions;
 using System;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
-using FrEee.Objects.Civilization.Orders;
-using FrEee.Objects.Civilization.CargoStorage;
-using FrEee.Modding.Abilities;
+using FrEee.Extensions;
 using FrEee.Gameplay.Commands.Orders;
-using FrEee.Vehicles.Types;
-using FrEee.Vehicles;
+using FrEee.Modding.Abilities;
+using FrEee.Objects.Civilization;
+using FrEee.Objects.Civilization.CargoStorage;
+using FrEee.Objects.Civilization.Orders;
+using FrEee.Objects.Technology;
 using FrEee.Processes.Construction;
+using FrEee.UI.WinForms.Interfaces;
+using FrEee.UI.WinForms.Utility.Extensions;
+using FrEee.Utility;
+using FrEee.Vehicles;
+using FrEee.Vehicles.Types;
 using SkiaSharp.Views.Desktop;
 
 namespace FrEee.UI.WinForms.Controls;
@@ -181,7 +181,7 @@ public partial class SpaceVehicleReport : UserControl, IBindable<ISpaceVehicle>
 		ResumeLayout();
 	}
 
-	private void btnClearOrders_Click(object sender, System.EventArgs e)
+	private void btnClearOrders_Click(object sender, EventArgs e)
 	{
 		foreach (var order in vehicle.Orders.ToArray())
 		{
@@ -207,7 +207,7 @@ public partial class SpaceVehicleReport : UserControl, IBindable<ISpaceVehicle>
 		}
 	}
 
-	private void btnDeleteOrder_Click(object sender, System.EventArgs e)
+	private void btnDeleteOrder_Click(object sender, EventArgs e)
 	{
 		var order = (IOrder)lstOrdersDetail.SelectedItem;
 		if (order != null)
@@ -234,7 +234,7 @@ public partial class SpaceVehicleReport : UserControl, IBindable<ISpaceVehicle>
 		}
 	}
 
-	private void btnOrderGoesDown_Click(object sender, System.EventArgs e)
+	private void btnOrderGoesDown_Click(object sender, EventArgs e)
 	{
 		var order = (IOrder)lstOrdersDetail.SelectedItem;
 		if (order != null && vehicle.Orders.IndexOf(order) < vehicle.Orders.Count() - 1)
@@ -250,7 +250,7 @@ public partial class SpaceVehicleReport : UserControl, IBindable<ISpaceVehicle>
 		}
 	}
 
-	private void btnOrderGoesUp_Click(object sender, System.EventArgs e)
+	private void btnOrderGoesUp_Click(object sender, EventArgs e)
 	{
 		var order = (IOrder)lstOrdersDetail.SelectedItem;
 		if (order != null && vehicle.Orders.IndexOf(order) > 0)
@@ -268,7 +268,7 @@ public partial class SpaceVehicleReport : UserControl, IBindable<ISpaceVehicle>
 			OrdersChanged();
 	}
 
-	private void btnOrderToBottom_Click(object sender, System.EventArgs e)
+	private void btnOrderToBottom_Click(object sender, EventArgs e)
 	{
 		var order = (IOrder)lstOrdersDetail.SelectedItem;
 		if (order != null)
@@ -284,7 +284,7 @@ public partial class SpaceVehicleReport : UserControl, IBindable<ISpaceVehicle>
 		}
 	}
 
-	private void btnOrderToTop_Click(object sender, System.EventArgs e)
+	private void btnOrderToTop_Click(object sender, EventArgs e)
 	{
 		var order = (IOrder)lstOrdersDetail.SelectedItem;
 		if (order != null)

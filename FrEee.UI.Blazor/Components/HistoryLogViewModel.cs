@@ -1,5 +1,4 @@
-﻿using System.Drawing;
-using FrEee.Extensions;
+﻿using FrEee.Extensions;
 using FrEee.Modding.Templates;
 using FrEee.Objects.Civilization.Diplomacy.Messages;
 using FrEee.Objects.GameState;

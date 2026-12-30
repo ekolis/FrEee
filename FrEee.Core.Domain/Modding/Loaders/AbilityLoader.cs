@@ -1,6 +1,6 @@
-﻿using FrEee.Modding.Abilities;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
+using FrEee.Modding.Abilities;
 
 namespace FrEee.Modding.Loaders;
 

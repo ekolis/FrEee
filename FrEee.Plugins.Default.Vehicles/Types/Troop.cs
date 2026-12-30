@@ -1,14 +1,15 @@
-﻿using FrEee.Objects.Civilization;
-using FrEee.Objects.Space;
-using FrEee.Serialization;
-using FrEee.Extensions;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using FrEee.Objects.GameState;
-using FrEee.Objects.Civilization.CargoStorage;
-using FrEee.Processes.Combat;
+using FrEee.Extensions;
 using FrEee.Modding.Abilities;
+using FrEee.Objects.Civilization;
+using FrEee.Objects.Civilization.CargoStorage;
+using FrEee.Objects.GameState;
+using FrEee.Objects.LogMessages;
+using FrEee.Objects.Space;
+using FrEee.Processes.Combat;
+using FrEee.Serialization;
 using FrEee.Vehicles.Types;
 
 namespace FrEee.Plugins.Default.Vehicles.Types;
@@ -111,7 +112,7 @@ public class Troop : Vehicle, IUnit
 			if (cc2.AddUnit(this))
 				return;
 		}
-		target.Owner.Log.Add(this.CreateLogMessage(this + " could not be placed in cargo at " + target + " because there is not enough cargo space available.", Objects.LogMessages.LogMessageType.Generic));
+		target.Owner.Log.Add(this.CreateLogMessage(this + " could not be placed in cargo at " + target + " because there is not enough cargo space available.", LogMessageType.Generic));
 	}
 
 	public override bool FillsCombatTile => false;

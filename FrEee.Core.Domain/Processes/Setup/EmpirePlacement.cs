@@ -1,4 +1,5 @@
 ﻿using FrEee.Utility;
+
 namespace FrEee.Processes.Setup;
 
 public enum EmpirePlacement

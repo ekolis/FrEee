@@ -1,5 +1,5 @@
-﻿using FrEee.Objects.Civilization;
-using System;
+﻿using System;
+using FrEee.Objects.Civilization;
 
 namespace FrEee.Utility;
 

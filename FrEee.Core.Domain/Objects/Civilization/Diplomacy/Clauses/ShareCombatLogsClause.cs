@@ -1,6 +1,6 @@
-﻿using FrEee.Objects.LogMessages;
+﻿using System.Linq;
 using FrEee.Extensions;
-using System.Linq;
+using FrEee.Objects.LogMessages;
 using FrEee.Processes.Combat;
 
 namespace FrEee.Objects.Civilization.Diplomacy.Clauses;

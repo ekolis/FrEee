@@ -1,7 +1,8 @@
-﻿using FrEee.Extensions;
-using System;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using FrEee.Extensions;
 using FrEee.Objects.GameState;
 using FrEee.Serialization;
 
@@ -99,7 +100,7 @@ public class ReferenceSet<TRef, T> : ISet<T>, IPromotable, IReferenceEnumerable
 		return Set.GetEnumerator();
 	}
 
-	System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator()
+	IEnumerator IEnumerable.GetEnumerator()
 	{
 		return GetEnumerator();
 	}

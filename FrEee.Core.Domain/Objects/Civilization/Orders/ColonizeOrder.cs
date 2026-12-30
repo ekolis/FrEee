@@ -1,17 +1,16 @@
-﻿using FrEee.Objects.LogMessages;
-using FrEee.Objects.Space;
-using FrEee.Modding;
-using FrEee.Serialization;
-using FrEee.Extensions;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using FrEee.Extensions;
+using FrEee.Modding;
+using FrEee.Modding.Abilities;
 using FrEee.Objects.Civilization.CargoStorage;
 using FrEee.Objects.GameState;
-using FrEee.Modding.Abilities;
-using FrEee.Vehicles.Types;
-using FrEee.Processes.Construction;
+using FrEee.Objects.LogMessages;
+using FrEee.Objects.Space;
+using FrEee.Serialization;
 using FrEee.Utility;
+using FrEee.Vehicles.Types;
 
 namespace FrEee.Objects.Civilization.Orders;
 

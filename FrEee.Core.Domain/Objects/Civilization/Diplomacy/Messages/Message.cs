@@ -1,11 +1,9 @@
-﻿using FrEee.Serialization;
-using FrEee.Extensions;
-using System.Collections.Generic;
-using System.Drawing;
+﻿using System.Collections.Generic;
 using System.Linq;
-using FrEee.Objects.GameState;
-using FrEee.Gameplay.Commands;
+using FrEee.Extensions;
 using FrEee.Gameplay.Commands.Messages;
+using FrEee.Objects.GameState;
+using FrEee.Serialization;
 using SkiaSharp;
 
 namespace FrEee.Objects.Civilization.Diplomacy.Messages;

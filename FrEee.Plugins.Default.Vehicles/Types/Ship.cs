@@ -1,6 +1,6 @@
+using System;
 using FrEee.Modding.Abilities;
 using FrEee.Processes.Combat;
-using System;
 
 namespace FrEee.Plugins.Default.Vehicles.Types;
 

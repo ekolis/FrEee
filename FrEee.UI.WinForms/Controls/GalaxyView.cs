@@ -1,13 +1,12 @@
-using FrEee.Objects.Space;
-using FrEee.Utility;
-using FrEee.Extensions;
-using FrEee.UI.WinForms.Objects.GalaxyViewModes;
 using System;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Windows.Forms;
-using SkiaSharp;
-using SkiaSharp.Views.Desktop;
+using FrEee.Extensions;
+using FrEee.Objects.Space;
+using FrEee.UI.WinForms.Objects.GalaxyViewModes;
+using FrEee.Utility;
 
 namespace FrEee.UI.WinForms.Controls;
 
@@ -129,7 +128,7 @@ public partial class GalaxyView : Control
 	{
 		base.OnPaint(pe);
 
-		pe.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+		pe.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
 
 		pe.Graphics.Clear(BackColor);
 

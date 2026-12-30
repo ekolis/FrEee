@@ -1,16 +1,15 @@
-using FrEee.Objects.Civilization;
-using FrEee.Processes.Combat;
-using FrEee.Objects.Technology;
-using FrEee.Modding.Templates;
-using NUnit.Framework;
 using System.Collections.Generic;
 using System.Linq;
-using FrEee.Objects.GameState;
 using FrEee.Modding.Loaders;
-using FrEee.Vehicles;
-using FrEee.Vehicles.Types;
-using FrEee.Utility;
+using FrEee.Modding.Templates;
+using FrEee.Objects.Civilization;
+using FrEee.Objects.GameState;
+using FrEee.Objects.Technology;
 using FrEee.Plugins;
+using FrEee.Processes.Combat;
+using FrEee.Utility;
+using FrEee.Vehicles.Types;
+using NUnit.Framework;
 
 namespace FrEee.Modding;
 

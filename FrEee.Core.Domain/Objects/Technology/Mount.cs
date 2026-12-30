@@ -1,13 +1,12 @@
-﻿using FrEee.Objects.Civilization;
-using FrEee.Modding;
-using FrEee.Utility;
-using FrEee.Extensions;
-using System.Collections.Generic;
-using System.Drawing;
+﻿using System.Collections.Generic;
 using System.IO;
+using FrEee.Extensions;
+using FrEee.Modding;
+using FrEee.Modding.Abilities;
+using FrEee.Objects.Civilization;
 using FrEee.Objects.GameState;
 using FrEee.Processes.Combat;
-using FrEee.Modding.Abilities;
+using FrEee.Utility;
 using FrEee.Vehicles.Types;
 using SkiaSharp;
 

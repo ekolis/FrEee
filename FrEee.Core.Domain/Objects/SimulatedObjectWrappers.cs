@@ -1,7 +1,7 @@
-﻿using FrEee.Objects.Civilization;
-using FrEee.Extensions;
-using System;
+﻿using System;
 using System.Collections.Generic;
+using FrEee.Extensions;
+using FrEee.Objects.Civilization;
 using FrEee.Processes.Combat;
 using FrEee.Vehicles.Types;
 

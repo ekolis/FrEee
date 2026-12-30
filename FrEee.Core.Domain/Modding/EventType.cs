@@ -1,6 +1,6 @@
-﻿using FrEee.Modding.Scripts;
+﻿using System.Collections.Generic;
+using FrEee.Modding.Scripts;
 using FrEee.Objects.GameState;
-using System.Collections.Generic;
 
 namespace FrEee.Modding;
 

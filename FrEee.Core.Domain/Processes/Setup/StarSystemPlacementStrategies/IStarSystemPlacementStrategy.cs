@@ -1,7 +1,6 @@
-﻿using FrEee.Objects.GameState;
+﻿using System.Drawing;
 using FrEee.Objects.Space;
 using FrEee.Utility;
-using System.Drawing;
 
 namespace FrEee.Processes.Setup.StarSystemPlacementStrategies;
 

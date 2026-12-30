@@ -1,6 +1,4 @@
-﻿using System;
-using System.ComponentModel.Composition;
-using FrEee.Gameplay.Commands.Designs;
+﻿using System.ComponentModel.Composition;
 using FrEee.Gameplay.Commands.Messages;
 using FrEee.Objects.Civilization.Diplomacy.Messages;
 

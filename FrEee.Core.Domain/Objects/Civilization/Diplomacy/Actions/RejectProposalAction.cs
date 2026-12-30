@@ -1,7 +1,8 @@
-﻿using FrEee.Serialization;
+﻿using System.Collections.Generic;
 using FrEee.Extensions;
-using System.Collections.Generic;
 using FrEee.Objects.GameState;
+using FrEee.Objects.LogMessages;
+using FrEee.Serialization;
 
 namespace FrEee.Objects.Civilization.Diplomacy.Actions;
 
@@ -33,9 +34,9 @@ public class RejectProposalAction : DiplomaticAction
     public override void Execute()
     {
         if (Proposal.IsResolved)
-            Executor.Log.Add(Target.CreateLogMessage("The proposal \"" + Proposal + "\" has already been resolved and cannot be rejected now.", LogMessages.LogMessageType.Error));
+            Executor.Log.Add(Target.CreateLogMessage("The proposal \"" + Proposal + "\" has already been resolved and cannot be rejected now.", LogMessageType.Error));
         else
-            Target.Log.Add(Executor.CreateLogMessage("The " + Executor + " has rejected our proposal (" + Proposal + ").", LogMessages.LogMessageType.Diplomacy));
+            Target.Log.Add(Executor.CreateLogMessage("The " + Executor + " has rejected our proposal (" + Proposal + ").", LogMessageType.Diplomacy));
     }
 
     public override IPromotable ReplaceClientIDs(IDictionary<long, long> idmap, ISet<IPromotable> done = null)

@@ -1,5 +1,3 @@
-using FrEee.Modding;
-
 namespace FrEee.UI.Blazor.Components.Pages;
 
 public class ModPickerViewModel : PageViewModelBase

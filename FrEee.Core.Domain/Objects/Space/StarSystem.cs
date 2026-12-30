@@ -3,14 +3,15 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Linq;
-using FrEee.Objects.Civilization;
-using FrEee.Modding;
-using FrEee.Modding.Templates;
-using FrEee.Utility;
-using FrEee.Serialization;
 using FrEee.Extensions;
-using FrEee.Objects.GameState;
+using FrEee.Modding;
 using FrEee.Modding.Abilities;
+using FrEee.Modding.Templates;
+using FrEee.Objects.Civilization;
+using FrEee.Objects.GameState;
+using FrEee.Objects.LogMessages;
+using FrEee.Serialization;
+using FrEee.Utility;
 using SkiaSharp;
 
 namespace FrEee.Objects.Space;
@@ -405,7 +406,7 @@ public class StarSystem : IReferrable, IPictorial, IFoggable, ICommonAbilityObje
 		if (e != null && !ExploredByEmpires.Contains(e))
 		{
 			ExploredByEmpires.Add(e);
-			e.RecordLog(this, $"We have explored the {Name} system.", LogMessages.LogMessageType.Generic);
+			e.RecordLog(this, $"We have explored the {Name} system.", LogMessageType.Generic);
 		}
 	}
 }

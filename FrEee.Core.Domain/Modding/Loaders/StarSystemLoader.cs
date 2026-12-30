@@ -1,15 +1,15 @@
-﻿using FrEee.Objects.Space;
-using FrEee.Modding.StellarObjectLocations;
-using FrEee.Modding.Templates;
-using FrEee.Extensions;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Linq;
-using Size = FrEee.Objects.Space.StellarSize;
-using FrEee.Objects.GameState;
+using FrEee.Extensions;
 using FrEee.Modding.Abilities;
+using FrEee.Modding.StellarObjectLocations;
+using FrEee.Modding.Templates;
+using FrEee.Objects.GameState;
+using FrEee.Objects.Space;
+using Size = FrEee.Objects.Space.StellarSize;
 
 namespace FrEee.Modding.Loaders;
 

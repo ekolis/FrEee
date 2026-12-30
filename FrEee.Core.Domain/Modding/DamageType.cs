@@ -1,5 +1,5 @@
-﻿using FrEee.Extensions;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using FrEee.Extensions;
 
 namespace FrEee.Modding;
 

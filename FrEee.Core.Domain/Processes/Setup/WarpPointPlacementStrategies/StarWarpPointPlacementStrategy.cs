@@ -1,6 +1,6 @@
-﻿using FrEee.Objects.Space;
+﻿using System.Linq;
 using FrEee.Extensions;
-using System.Linq;
+using FrEee.Objects.Space;
 
 namespace FrEee.Processes.Setup.WarpPointPlacementStrategies;
 

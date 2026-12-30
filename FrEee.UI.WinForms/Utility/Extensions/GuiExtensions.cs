@@ -1,18 +1,15 @@
-﻿using FrEee.Utility;
-using FrEee.UI.WinForms.Forms;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using FrEee.UI.WinForms.Forms;
+using FrEee.Utility;
 using Microsoft.AspNetCore.Components.WebView.WindowsForms;
 using Microsoft.Extensions.DependencyInjection;
-using WFScreen = System.Windows.Forms.Screen;
-
-using FrEee.Gameplay;
-using FrEee.Gameplay.Commands.Fleets;
 using SkiaSharp;
 using SkiaSharp.Views.Desktop;
+using WFScreen = System.Windows.Forms.Screen;
 
 namespace FrEee.UI.WinForms.Utility.Extensions;
 

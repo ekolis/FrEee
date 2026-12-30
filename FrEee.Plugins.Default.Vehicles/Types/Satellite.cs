@@ -1,11 +1,11 @@
-using FrEee.Objects.Civilization;
-using FrEee.Extensions;
 using System;
-using FrEee.Objects.Space;
-using FrEee.Objects.GameState;
-using FrEee.Objects.Civilization.CargoStorage;
-using FrEee.Processes.Combat;
+using FrEee.Extensions;
 using FrEee.Modding.Abilities;
+using FrEee.Objects.Civilization;
+using FrEee.Objects.Civilization.CargoStorage;
+using FrEee.Objects.GameState;
+using FrEee.Objects.Space;
+using FrEee.Processes.Combat;
 using FrEee.Vehicles.Types;
 
 namespace FrEee.Plugins.Default.Vehicles.Types;

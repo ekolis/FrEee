@@ -1,5 +1,4 @@
-﻿using FrEee.Extensions;
-using System;
+﻿using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using FrEee.Objects.GameState;
@@ -104,7 +103,7 @@ public abstract class ReferenceKeyedDictionary<TID, TKey, TValue> : IDictionary<
 		return objs.Select(obj => new KeyValuePair<TKey, TValue>(obj.KeyValue, obj.Value)).GetEnumerator();
 	}
 
-	System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator()
+	IEnumerator IEnumerable.GetEnumerator()
 	{
 		return GetEnumerator();
 	}

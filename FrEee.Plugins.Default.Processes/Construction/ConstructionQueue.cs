@@ -1,22 +1,22 @@
-﻿using FrEee.Objects.Space;
-using FrEee.Objects.Technology;
-using FrEee.Modding;
-using FrEee.Utility;
-using FrEee.Serialization;
-using FrEee.Extensions;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
+using FrEee.Extensions;
+using FrEee.Modding;
+using FrEee.Modding.Templates;
+using FrEee.Objects.Civilization;
 using FrEee.Objects.Civilization.CargoStorage;
 using FrEee.Objects.Civilization.Orders;
 using FrEee.Objects.GameState;
-using FrEee.Modding.Templates;
-using FrEee.Modding.Abilities;
+using FrEee.Objects.LogMessages;
+using FrEee.Objects.Space;
+using FrEee.Objects.Technology;
+using FrEee.Processes.Construction;
+using FrEee.Serialization;
+using FrEee.Utility;
 using FrEee.Vehicles;
 using FrEee.Vehicles.Types;
-using FrEee.Objects.Civilization;
-using FrEee.Processes.Construction;
 using SkiaSharp;
 
 namespace FrEee.Plugins.Default.Processes.Construction;
@@ -299,14 +299,14 @@ public class ConstructionQueue : IConstructionQueue
 	public void AddOrder(IOrder order)
 	{
 		if (order == null)
-			Owner.Log.Append(Container.CreateLogMessage($"Can't add a null order to {this}. Probably a bug...", logMessageType: Objects.LogMessages.LogMessageType.Error));
+			Owner.Log.Append(Container.CreateLogMessage($"Can't add a null order to {this}. Probably a bug...", logMessageType: LogMessageType.Error));
 		else if (!(order is IConstructionOrder))
-			Owner.Log.Append(Container.CreateLogMessage($"Can't add a {order.GetType()} to {this}. Probably a bug...", logMessageType: Objects.LogMessages.LogMessageType.Error));
+			Owner.Log.Append(Container.CreateLogMessage($"Can't add a {order.GetType()} to {this}. Probably a bug...", logMessageType: LogMessageType.Error));
 		else
 		{
 			var co = (IConstructionOrder)order;
 			if (co.Template == null)
-				Owner.Log.Append(Container.CreateLogMessage($"Can't add an order with no template to {this}. Probably a bug...", logMessageType: Objects.LogMessages.LogMessageType.Error));
+				Owner.Log.Append(Container.CreateLogMessage($"Can't add an order with no template to {this}. Probably a bug...", logMessageType: LogMessageType.Error));
 			else
 				Orders.Add(co);
 		}
@@ -380,7 +380,7 @@ public class ConstructionQueue : IConstructionQueue
 				{
 					// can't build that here!
 					Orders.RemoveAt(0);
-					Owner.Log.Add(Container.CreateLogMessage(order.Template + " cannot be built at " + this + " because " + reasonForNotBuilding, Objects.LogMessages.LogMessageType.Error));
+					Owner.Log.Add(Container.CreateLogMessage(order.Template + " cannot be built at " + this + " because " + reasonForNotBuilding, LogMessageType.Error));
 				}
 				else
 				{
@@ -434,9 +434,9 @@ public class ConstructionQueue : IConstructionQueue
 		foreach (var g in builtThisTurn.GroupBy(i => i.Template))
 		{
 			if (g.Count() == 1)
-				Owner.Log.Add(g.First().CreateLogMessage(g.First() + " has been constructed at " + Name + ".", logMessageType: Objects.LogMessages.LogMessageType.ConstructionComplete));
+				Owner.Log.Add(g.First().CreateLogMessage(g.First() + " has been constructed at " + Name + ".", logMessageType: LogMessageType.ConstructionComplete));
 			else
-				Owner.Log.Add(g.First().CreateLogMessage(g.Count() + "x " + g.Key + " have been constructed at " + Name + ".", logMessageType: Objects.LogMessages.LogMessageType.ConstructionComplete));
+				Owner.Log.Add(g.First().CreateLogMessage(g.Count() + "x " + g.Key + " have been constructed at " + Name + ".", logMessageType: LogMessageType.ConstructionComplete));
 		}
 		return didStuff;
 	}
@@ -507,7 +507,7 @@ public class ConstructionQueue : IConstructionQueue
 	{
 		if (order is null)
 		{
-			Owner.Log.Add(Container.CreateLogMessage("Attempted to remove a null order from " + this + ". This is likely a game bug.", Objects.LogMessages.LogMessageType.Error));
+			Owner.Log.Add(Container.CreateLogMessage("Attempted to remove a null order from " + this + ". This is likely a game bug.", LogMessageType.Error));
 		}
 		else if (order is IConstructionOrder co)
 		{

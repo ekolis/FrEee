@@ -1,6 +1,6 @@
-﻿using FrEee.Objects.GameState;
+﻿using System.Drawing;
+using FrEee.Objects.GameState;
 using FrEee.Objects.Space;
-using System.Drawing;
 
 namespace FrEee.UI.WinForms.Objects.GalaxyViewModes;
 

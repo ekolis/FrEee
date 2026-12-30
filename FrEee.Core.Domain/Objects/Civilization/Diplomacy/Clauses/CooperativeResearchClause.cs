@@ -1,7 +1,8 @@
-﻿using FrEee.Modding;
-using FrEee.Utility;
+﻿using System.Linq;
 using FrEee.Extensions;
-using System.Linq;
+using FrEee.Modding;
+using FrEee.Objects.LogMessages;
+using FrEee.Utility;
 using Tech = FrEee.Objects.Technology.Technology;
 
 namespace FrEee.Objects.Civilization.Diplomacy.Clauses;
@@ -61,8 +62,8 @@ public class CooperativeResearchClause : Clause
 					}
 					else
 						hasProgress.Value = giveProgress.Value;
-					Giver.Log.Add(Receiver.CreateLogMessage("The " + Receiver + " has achieved a breakthrough in " + tech + " due to our cooperative research treaty.", LogMessages.LogMessageType.Generic));
-					Receiver.Log.Add(tech.CreateLogMessage("We have achieved a breakthrough in " + tech + " due to our cooperative research treaty with the " + Giver + ".", LogMessages.LogMessageType.ResearchComplete));
+					Giver.Log.Add(Receiver.CreateLogMessage("The " + Receiver + " has achieved a breakthrough in " + tech + " due to our cooperative research treaty.", LogMessageType.Generic));
+					Receiver.Log.Add(tech.CreateLogMessage("We have achieved a breakthrough in " + tech + " due to our cooperative research treaty with the " + Giver + ".", LogMessageType.ResearchComplete));
 				}
 			}
 		}

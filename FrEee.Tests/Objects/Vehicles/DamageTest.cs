@@ -3,13 +3,9 @@ using System.Linq;
 using FrEee.Extensions;
 using FrEee.Modding;
 using FrEee.Modding.Abilities;
-using FrEee.Modding.Loaders;
 using FrEee.Modding.Templates;
 using FrEee.Objects.Civilization;
-using FrEee.Objects.GameState;
 using FrEee.Objects.Technology;
-using FrEee.Processes.Combat;
-using FrEee.Vehicles;
 using FrEee.Vehicles.Types;
 using NUnit.Framework;
 

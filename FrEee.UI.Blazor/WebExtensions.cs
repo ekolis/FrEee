@@ -1,7 +1,6 @@
 ﻿using System.Drawing;
 using FrEee.UI.Blazor.Components.Pages;
 using FrEee.Utility;
-using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace FrEee.UI.Blazor
 {

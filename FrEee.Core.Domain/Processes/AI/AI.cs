@@ -1,8 +1,7 @@
-﻿using FrEee.Modding;
+﻿using System;
+using System.Collections.Generic;
 using FrEee.Modding.Scripts;
 using FrEee.Utility;
-using System;
-using System.Collections.Generic;
 
 namespace FrEee.Processes.AI;
 

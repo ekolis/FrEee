@@ -1,12 +1,13 @@
-using FrEee.Objects.Civilization;
-using FrEee.Objects.Space;
-using FrEee.Extensions;
 using System;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Windows.Forms;
-using FrEee.Objects.GameState;
+using FrEee.Extensions;
 using FrEee.Modding.Abilities;
+using FrEee.Objects.Civilization;
+using FrEee.Objects.GameState;
+using FrEee.Objects.Space;
 using FrEee.Vehicles.Types;
 using SkiaSharp;
 using SkiaSharp.Views.Desktop;
@@ -120,7 +121,7 @@ public partial class StarSystemView : Control
 
 		pe.Graphics.Clear(BackColor);
 
-		pe.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+		pe.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
 
 		var drawsize = SectorDrawSize;
 		var bigFontSize = Math.Max(SectorDrawSize / 6, 1);
@@ -221,7 +222,7 @@ public partial class StarSystemView : Control
 									var mode = pe.Graphics.InterpolationMode;
 									if (owner.Icon.Width == 1 && owner.Icon.Height == 1)
 									{
-										pe.Graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
+										pe.Graphics.InterpolationMode = InterpolationMode.NearestNeighbor;
 										pe.Graphics.DrawImage(owner.Icon.ToBitmap(), cornerx, cornery + top, bigFontSize * 2, bigFontSize * 2);
 										pe.Graphics.InterpolationMode = mode;
 									}

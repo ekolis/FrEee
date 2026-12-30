@@ -1,5 +1,6 @@
 ﻿using FrEee.Objects.GameState;
 using FrEee.Utility;
+
 namespace FrEee.Processes.Combat;
 
 /// <summary>
