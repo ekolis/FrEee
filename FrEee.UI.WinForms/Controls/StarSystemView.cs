@@ -8,6 +8,8 @@ using System.Windows.Forms;
 using FrEee.Objects.GameState;
 using FrEee.Modding.Abilities;
 using FrEee.Vehicles.Types;
+using SkiaSharp;
+using SkiaSharp.Views.Desktop;
 
 namespace FrEee.UI.WinForms.Controls;
 
@@ -133,9 +135,9 @@ public partial class StarSystemView : Control
 				// draw star system background
 				var size = Math.Min(Width, Height);
 				if (Width >= Height)
-					pe.Graphics.DrawImage(StarSystem.BackgroundImage, (Width - Height) / 2, 0, size, size);
+					pe.Graphics.DrawImage(StarSystem.BackgroundImage.ToBitmap(), (Width - Height) / 2, 0, size, size);
 				else
-					pe.Graphics.DrawImage(StarSystem.BackgroundImage, 0, (Height - Width) / 2, size, size);
+					pe.Graphics.DrawImage(StarSystem.BackgroundImage.ToBitmap(), 0, (Height - Width) / 2, size, size);
 			}
 
 			// draw sectors
@@ -155,7 +157,7 @@ public partial class StarSystemView : Control
 					var largest = sector.SpaceObjects.Largest();
 					if (largest != null)
 					{
-						Image pic;
+						SKBitmap pic;
 						if (largest is ISpaceVehicle)
 							pic = largest.Icon.Resize((int)drawsize); // spacecraft get the icon, not the portrait, drawn, since the icon is topdown
 						else
@@ -168,7 +170,7 @@ public partial class StarSystemView : Control
 							else
 								p.DrawStatusIcons(pic);
 						}
-						pe.Graphics.DrawImage(pic, drawx - drawsize / 2f, drawy - drawsize / 2f, drawsize, drawsize);
+						pe.Graphics.DrawImage(pic.ToBitmap(), drawx - drawsize / 2f, drawy - drawsize / 2f, drawsize, drawsize);
 
 						// TODO - draw owner flag
 
@@ -220,11 +222,11 @@ public partial class StarSystemView : Control
 									if (owner.Icon.Width == 1 && owner.Icon.Height == 1)
 									{
 										pe.Graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
-										pe.Graphics.DrawImage(owner.Icon, cornerx, cornery + top, bigFontSize * 2, bigFontSize * 2);
+										pe.Graphics.DrawImage(owner.Icon.ToBitmap(), cornerx, cornery + top, bigFontSize * 2, bigFontSize * 2);
 										pe.Graphics.InterpolationMode = mode;
 									}
 									else
-										pe.Graphics.DrawImage(owner.Icon, cornerx, cornery + top, bigFontSize, bigFontSize);
+										pe.Graphics.DrawImage(owner.Icon.ToBitmap(), cornerx, cornery + top, bigFontSize, bigFontSize);
 								}
 								if (DrawText)
 								{

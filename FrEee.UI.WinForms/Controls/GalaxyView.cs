@@ -6,6 +6,8 @@ using System;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using SkiaSharp;
+using SkiaSharp.Views.Desktop;
 
 namespace FrEee.UI.WinForms.Controls;
 
@@ -27,7 +29,7 @@ public partial class GalaxyView : Control
 	/// <summary>
 	/// An image to display as the background for this galaxy view.
 	/// </summary>
-	public override Image? BackgroundImage
+	public override Image BackgroundImage
 	{
 		get
 		{
@@ -78,7 +80,7 @@ public partial class GalaxyView : Control
 		}
 	}
 
-	private Image? backgroundImage;
+	private Image backgroundImage;
 
 	private IGalaxyViewMode mode = GalaxyViewModes.All.First();
 
@@ -187,7 +189,7 @@ public partial class GalaxyView : Control
 					}
 					break;
 			}
-			pe.Graphics.DrawImage(backgroundImage, x, y, w, h);
+			pe.Graphics.DrawImage(BackgroundImage, x, y, w, h);
 		}
 
 		if (Galaxy.Current != null)

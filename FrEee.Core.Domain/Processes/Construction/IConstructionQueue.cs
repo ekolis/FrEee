@@ -6,6 +6,7 @@ using FrEee.Objects.Civilization.Orders;
 using FrEee.Objects.GameState;
 using FrEee.Serialization;
 using FrEee.Utility;
+using SkiaSharp;
 
 namespace FrEee.Processes.Construction;
 
@@ -43,12 +44,12 @@ public interface IConstructionQueue
 	/// <summary>
 	/// The icon for the item being constructed.
 	/// </summary>
-	Image FirstItemIcon { get; }
+	SKBitmap FirstItemIcon { get; }
 	/// <summary>
 	/// The name of the first item.
 	/// </summary>
 	string? FirstItemName { get; }
-	Image? Icon { get; }
+	SKBitmap? Icon { get; }
 	/// <summary>
 	/// Does this queue belong to a colony?
 	/// Only colony queues can build facilities.

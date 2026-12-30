@@ -11,6 +11,7 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using FrEee.Objects.GameState;
+using SkiaSharp;
 
 namespace FrEee.Processes.Combat;
 
@@ -97,12 +98,12 @@ public class Seeker : ICombatant
         get { return Hitpoints; }
     }
 
-    public Image Icon
+    public SKBitmap Icon
     {
         get { return Portrait; }
     }
 
-    public Image Icon32 => Icon.Resize(32);
+    public SKBitmap Icon32 => Icon.Resize(32);
 
     public IEnumerable<string> IconPaths
     {
@@ -223,7 +224,7 @@ public class Seeker : ICombatant
         }
     }
 
-    public Image Portrait
+    public SKBitmap Portrait
     {
         // TODO - custom seeker images per shipset
         get { return Pictures.GetGenericImage<Seeker>(1.0); }

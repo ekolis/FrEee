@@ -18,6 +18,7 @@ using FrEee.Processes.Combat.Events;
 using FrEee.Vehicles;
 using FrEee.Vehicles.Types;
 using FrEee.Processes.Combat;
+using SkiaSharp;
 
 namespace FrEee.Plugins.Default.Processes.Combat.Grid;
 
@@ -111,12 +112,12 @@ public abstract class Battle : IBattle, IDisposable
         get; private set;
     }
 
-    public Image Icon
+    public SKBitmap Icon
     {
         get { return Combatants.OfType<ISpaceObject>().Largest()?.Icon; }
     }
 
-    public Image Icon32 => Icon.Resize(32);
+    public SKBitmap Icon32 => Icon.Resize(32);
 
     public IEnumerable<string> IconPaths
     {
@@ -141,7 +142,7 @@ public abstract class Battle : IBattle, IDisposable
     /// </summary>
     public abstract string Name { get; }
 
-    public Image Portrait
+    public SKBitmap Portrait
     {
         get { return Combatants.OfType<ISpaceObject>().Largest()?.Portrait; }
     }

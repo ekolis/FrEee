@@ -1,21 +1,21 @@
-using FrEee.Objects.Civilization;
-using FrEee.Objects.Technology;
-using FrEee.Modding;
-using FrEee.Utility;
-using FrEee.Serialization;
-using FrEee.Extensions;
 using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.IO;
 using System.Linq;
+using FrEee.Extensions;
+using FrEee.Modding;
+using FrEee.Modding.Abilities;
+using FrEee.Objects.Civilization;
 using FrEee.Objects.Civilization.CargoStorage;
 using FrEee.Objects.Civilization.Orders;
 using FrEee.Objects.GameState;
+using FrEee.Objects.Technology;
 using FrEee.Processes.Combat;
-using FrEee.Modding.Abilities;
-using FrEee.Vehicles.Types;
 using FrEee.Processes.Construction;
+using FrEee.Serialization;
+using FrEee.Utility;
+using FrEee.Vehicles.Types;
+using SkiaSharp;
 
 namespace FrEee.Objects.Space;
 
@@ -47,7 +47,7 @@ public class Fleet : IMobileSpaceObject<Fleet>, ICargoTransferrer, IPromotable, 
 		}
 	}
 
-	public IDictionary<Civilization.Race, long> AllPopulation
+	public IDictionary<Race, long> AllPopulation
 	{
 		get
 		{
@@ -228,7 +228,7 @@ public class Fleet : IMobileSpaceObject<Fleet>, ICargoTransferrer, IPromotable, 
 		get { return Vehicles.Sum(v => v.HullHitpoints); }
 	}
 
-	public Image Icon
+	public SKBitmap Icon
 	{
 		get
 		{
@@ -237,7 +237,7 @@ public class Fleet : IMobileSpaceObject<Fleet>, ICargoTransferrer, IPromotable, 
 		}
 	}
 
-	public Image Icon32 => Icon.Resize(32);
+	public SKBitmap Icon32 => Icon.Resize(32);
 
 	public IEnumerable<string> IconPaths
 	{
@@ -440,7 +440,7 @@ public class Fleet : IMobileSpaceObject<Fleet>, ICargoTransferrer, IPromotable, 
 		get { return 0L; }
 	}
 
-	public Image Portrait
+	public SKBitmap Portrait
 	{
 		get
 		{
@@ -649,7 +649,7 @@ public class Fleet : IMobileSpaceObject<Fleet>, ICargoTransferrer, IPromotable, 
 		Orders.Add((IOrder)order);
 	}
 
-	public long AddPopulation(Civilization.Race race, long amount)
+	public long AddPopulation(Race race, long amount)
 	{
 		foreach (var ct in Vehicles.OfType<ICargoTransferrer>())
 		{
@@ -773,7 +773,7 @@ public class Fleet : IMobileSpaceObject<Fleet>, ICargoTransferrer, IPromotable, 
 		Orders.Remove((IOrder)order);
 	}
 
-	public long RemovePopulation(Civilization.Race race, long amount)
+	public long RemovePopulation(Race race, long amount)
 	{
 		foreach (var ct in Vehicles.OfType<ICargoTransferrer>())
 		{

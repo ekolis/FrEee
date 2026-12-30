@@ -1,14 +1,14 @@
-﻿using System.ComponentModel;
-using System.Drawing;
+﻿using System.Drawing;
 using FrEee.UI.Blazor.Models;
+using SkiaSharp;
 
 namespace FrEee.UI.Blazor.Components
 {
 	public class ImageDisplayViewModel : ViewModelBase
 	{
-		public Image Image { get; set; } = new Bitmap(1, 1);
+		public SKBitmap? Image { get; set; }
 
-		public string ImageSource
+		public string? ImageSource
 		{
 			get
 			{
@@ -18,10 +18,10 @@ namespace FrEee.UI.Blazor.Components
 				}
 
 				// TODO: cache image source until image changes
-				ImageConverter converter = new();
-				var bytes = (byte[])converter.ConvertTo(Image, typeof(byte[]));
-				var dataString = Convert.ToBase64String(bytes);
-				var format = Image.RawFormat.ToString().ToLower();
+				var dataString = Convert.ToBase64String(Image.Bytes);
+				using var skData = SKData.CreateCopy(Image.Bytes);
+				using var codecFromBytes = SKCodec.Create(skData);
+				var format = codecFromBytes?.EncodedFormat.ToString().ToLowerInvariant() ?? "unknown";
 				return $"data:image/{format};base64,{dataString}";
 			}
 		}
@@ -29,7 +29,7 @@ namespace FrEee.UI.Blazor.Components
 		public Color BackgroundColor { get; set; }
 
 		public double AspectRatio =>
-			Image == null ? 1 : ((double)Image.Width / (double)Image.Height);
+			Image is null ? 1 : ((double)Image.Width / (double)Image.Height);
 
 		public Action OnClick { get; set; } = () => { };
 	}

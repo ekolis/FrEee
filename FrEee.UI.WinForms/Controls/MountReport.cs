@@ -9,6 +9,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using SkiaSharp.Views.Desktop;
 
 namespace FrEee.UI.WinForms.Controls;
 
@@ -54,7 +55,7 @@ public partial class MountReport : UserControl, IBindable<Mount>
 		else
 		{
 			Visible = true;
-			picPortrait.Image = Mount.Portrait;
+			picPortrait.Image = Mount.Portrait.ToBitmap();
 
 			// basic info
 			txtName.Text = Mount.Code + ": " + Mount.Name;

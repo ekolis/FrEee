@@ -3,6 +3,7 @@ using FrEee.Objects.GameState;
 using FrEee.Serialization;
 using System;
 using System.Drawing;
+using SkiaSharp;
 
 namespace FrEee.Objects.LogMessages;
 
@@ -73,7 +74,7 @@ public class PictorialLogMessage<T> : LogMessage, IPictorialLogMessage<T>
 
     public ModReference<IModObject>? modContext { get; set; }
 
-	public override Image Picture
+	public override SKBitmap Picture
 	{
 		get
 		{

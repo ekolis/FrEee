@@ -6,6 +6,7 @@ using System.Linq;
 using FrEee.Objects.GameState;
 using FrEee.Gameplay.Commands;
 using FrEee.Gameplay.Commands.Messages;
+using SkiaSharp;
 
 namespace FrEee.Objects.Civilization.Diplomacy.Messages;
 
@@ -23,7 +24,7 @@ public abstract class Message : IMessage
 
 	public IEnumerable<IReferrable> Referrables => [];
 
-	public Image Icon
+	public SKBitmap Icon
     {
         get
         {
@@ -31,7 +32,7 @@ public abstract class Message : IMessage
         }
     }
 
-    public Image Icon32 => Icon.Resize(32);
+    public SKBitmap Icon32 => Icon.Resize(32);
 
     public abstract IEnumerable<string> IconPaths { get; }
 
@@ -59,7 +60,7 @@ public abstract class Message : IMessage
     [DoNotSerialize]
     public Empire Owner { get { return owner; } set { owner = value; } }
 
-    public Image Portrait
+    public SKBitmap Portrait
     {
         get
         {

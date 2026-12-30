@@ -6,6 +6,7 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using FrEee.Objects.GameState;
+using SkiaSharp;
 
 namespace FrEee.Utility;
 
@@ -68,12 +69,12 @@ public class Resource : INamed, IPictorial
 	/// <summary>
 	/// An icon used to represent this resource.
 	/// </summary>
-	public Image Icon
+	public SKBitmap Icon
 	{
 		get { return Pictures.GetIcon(this); }
 	}
 
-	public Image Icon32 => Icon.Resize(32);
+	public SKBitmap Icon32 => Icon.Resize(32);
 
 	public IEnumerable<string> IconPaths
 	{
@@ -110,7 +111,7 @@ public class Resource : INamed, IPictorial
 	/// <summary>
 	/// Just use the icon image.
 	/// </summary>
-	public Image Portrait
+	public SKBitmap Portrait
 	{
 		get { return Icon; }
 	}

@@ -12,6 +12,7 @@ using FrEee.Objects.GameState;
 using FrEee.Processes.Combat;
 using FrEee.Modding.Abilities;
 using FrEee.Vehicles.Types;
+using SkiaSharp;
 
 namespace FrEee.Modding.Templates;
 
@@ -69,12 +70,12 @@ public class ComponentTemplate : IModObject, IResearchable, IAbilityContainer, I
 	public Formula<string> Group { get; set; }
 
 	[DoNotSerialize]
-	public Image Icon
+	public SKBitmap Icon
 	{
 		get { return Pictures.GetIcon(this); }
 	}
 
-	public Image Icon32 => Icon.Resize(32);
+	public SKBitmap Icon32 => Icon.Resize(32);
 
 	public IEnumerable<string> IconPaths
 	{
@@ -192,7 +193,7 @@ public class ComponentTemplate : IModObject, IResearchable, IAbilityContainer, I
 	public Formula<string> PictureName { get; set; }
 
 	[DoNotSerialize]
-	public Image Portrait
+	public SKBitmap Portrait
 	{
 		get { return Pictures.GetPortrait(this); }
 	}

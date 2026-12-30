@@ -18,6 +18,7 @@ using FrEee.Vehicles.Types;
 using FrEee.Processes.Construction;
 using FrEee.Plugins.Default.Vehicles.Types;
 using FrEee.Vehicles;
+using SkiaSharp;
 
 namespace FrEee.Plugins.Default.Vehicles;
 
@@ -241,12 +242,12 @@ public abstract class Vehicle : INamed, IConstructable, IVehicle, ICombatant, IF
     }
 
     [DoNotSerialize]
-    public Image Icon
+    public SKBitmap Icon
     {
         get { return Design.Icon; }
     }
 
-    public Image Icon32 => Icon.Resize(32);
+    public SKBitmap Icon32 => Icon.Resize(32);
 
     public IEnumerable<string> IconPaths
     {
@@ -493,7 +494,7 @@ public abstract class Vehicle : INamed, IConstructable, IVehicle, ICombatant, IF
     public int PhasedShields { get; set; }
 
     [DoNotSerialize]
-    public Image Portrait
+    public SKBitmap Portrait
     {
         get { return Design.Portrait; }
     }

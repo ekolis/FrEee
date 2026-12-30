@@ -8,6 +8,7 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using FrEee.Objects.GameState;
+using SkiaSharp;
 
 namespace FrEee.Processes.Setup;
 
@@ -50,7 +51,7 @@ public class EmpireTemplate : ITemplate<Empire>
     /// <summary>
     /// The insignia of the empire.
     /// </summary>
-    public Image Insignia
+    public SKBitmap Insignia
     {
         get
         {

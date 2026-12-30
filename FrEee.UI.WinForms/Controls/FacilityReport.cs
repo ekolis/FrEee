@@ -6,6 +6,7 @@ using FrEee.UI.WinForms.Interfaces;
 using System;
 using System.Windows.Forms;
 using FrEee.Modding.Templates;
+using SkiaSharp.Views.Desktop;
 
 namespace FrEee.UI.WinForms.Controls;
 
@@ -65,7 +66,7 @@ public partial class FacilityReport : UserControl, IBindable<Facility>, IBindabl
 		else
 		{
 			Visible = true;
-			picPortrait.Image = Facility.Portrait;
+			picPortrait.Image = Facility.Portrait.ToBitmap();
 			txtName.Text = Facility.Name;
 			txtDescription.Text = Facility.Template.Description;
 			double ratio = 1d;

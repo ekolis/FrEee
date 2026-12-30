@@ -1,6 +1,7 @@
 ﻿using FrEee.Objects.GameState;
 using System;
 using System.Drawing;
+using SkiaSharp;
 
 namespace FrEee.Objects.LogMessages;
 
@@ -24,7 +25,7 @@ public abstract class LogMessage
 	/// <summary>
 	/// A picture to display with the log message.
 	/// </summary>
-	public abstract Image Picture { get; }
+	public abstract SKBitmap Picture { get; }
 
 	/// <summary>
 	/// The text of the log message.

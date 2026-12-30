@@ -33,6 +33,7 @@
 		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.0" />
 		<PackageReference Include="NAudio" Version="2.2.1" />
 		<PackageReference Include="NAudio.Vorbis" Version="1.5.0" />
+		<PackageReference Include="SkiaSharp" Version="4.159.0" />
 		<PackageReference Include="System.ComponentModel.Composition" Version="10.0.0" />
         <ProjectReference Include="..\FrEee.Assets\FrEee.Assets.csproj" Private="true" />
 		<ProjectReference Include="..\FrEee.Core.Domain\FrEee.Core.Domain.csproj" />
@@ -42,6 +43,12 @@
 
 		<!-- HACK: we don't have UI plugins yet and we need direct access to the serializer to implemnet the ClientSettingsPersister -->
         <ProjectReference Include="..\FrEee.Plugins.Default.Persistence\FrEee.Plugins.Default.Persistence.csproj"/>
+
+        <!-- for running on Linux under Proton -->
+        <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0" />
+
+        <!-- for converting between SkiaSharp and GDI# image formats -->
+        <PackageReference Include="SkiaSharp.Views.WindowsForms" Version="4.159.0" />
     </ItemGroup>
     <ItemGroup>
         <Compile Update="Forms\BlazorForm.cs">
@@ -99,5 +106,10 @@
     </ItemGroup>
     <ItemGroup>
         <None Include="R:\vs\FrEee\FrEee.UI.WinForms\.editorconfig"/>
+    </ItemGroup>
+    <ItemGroup>
+      <Reference Include="SkiaSharp">
+        <HintPath>..\..\..\..\..\..\home\ed\.nuget\packages\skiasharp\4.159.0\lib\net10.0\SkiaSharp.dll</HintPath>
+      </Reference>
     </ItemGroup>
 </Project>

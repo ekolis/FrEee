@@ -10,6 +10,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using SkiaSharp.Views.Desktop;
 using Component = FrEee.Objects.Technology.Component;
 
 namespace FrEee.UI.WinForms.Controls;
@@ -67,7 +68,7 @@ public partial class ComponentReport : UserControl, IBindable<Component>, IBinda
 		else
 		{
 			Visible = true;
-			picPortrait.Image = Component.Portrait;
+			picPortrait.Image = Component.Portrait.ToBitmap();
 			txtName.Text = Component.Name;
 			txtDescription.Text = Component.Template.ComponentTemplate.Description;
 			resMin.Amount = Component.Template.Cost[Resource.Minerals];

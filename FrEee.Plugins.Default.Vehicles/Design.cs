@@ -21,6 +21,7 @@ using FrEee.Vehicles.Types;
 using FrEee.Processes.Construction;
 using FrEee.Plugins.Default.Vehicles.Types;
 using FrEee.Vehicles;
+using SkiaSharp;
 
 namespace FrEee.Plugins.Default.Vehicles;
 
@@ -141,7 +142,7 @@ public class Design<T> : IDesign<T>, ITemplate<T> where T : IVehicle
 	}
 
 	[DoNotSerialize]
-	public Image Icon
+	public SKBitmap Icon
 	{
 		get
 		{
@@ -151,7 +152,7 @@ public class Design<T> : IDesign<T>, ITemplate<T> where T : IVehicle
 		}
 	}
 
-	public Image Icon32 => Icon.Resize(32);
+	public SKBitmap Icon32 => Icon.Resize(32);
 
 	public IEnumerable<string> IconPaths
 	{
@@ -351,7 +352,7 @@ public class Design<T> : IDesign<T>, ITemplate<T> where T : IVehicle
 	}
 
 	[DoNotSerialize]
-	public Image Portrait
+	public SKBitmap Portrait
 	{
 		get
 		{

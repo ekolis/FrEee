@@ -33,14 +33,14 @@ partial class ConstructionQueueListForm
 		this.components = new System.ComponentModel.Container();
 		System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
 		this.gridQueues = new System.Windows.Forms.DataGridView();
-		this.IconCol = new System.Windows.Forms.DataGridViewImageColumn();
+		//this.IconCol = new System.Windows.Forms.DataGridViewImageColumn();
 		this.NameColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
 		this.isSpaceYardQueueDataGridViewCheckBoxColumn = new System.Windows.Forms.DataGridViewCheckBoxColumn();
 		this.isColonyQueueDataGridViewCheckBoxColumn = new System.Windows.Forms.DataGridViewCheckBoxColumn();
 		this.RateMinerals = new System.Windows.Forms.DataGridViewTextBoxColumn();
 		this.RateOrganics = new System.Windows.Forms.DataGridViewTextBoxColumn();
 		this.RateRadioactives = new System.Windows.Forms.DataGridViewTextBoxColumn();
-		this.FirstItemIcon = new System.Windows.Forms.DataGridViewImageColumn();
+		//this.FirstItemIcon = new System.Windows.Forms.DataGridViewImageColumn();
 		this.FirstItemName = new System.Windows.Forms.DataGridViewTextBoxColumn();
 		this.FirstItemEta = new System.Windows.Forms.DataGridViewTextBoxColumn();
 		this.Eta = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -74,14 +74,15 @@ partial class ConstructionQueueListForm
 		this.gridQueues.BackgroundColor = System.Drawing.Color.Black;
 		this.gridQueues.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
 		this.gridQueues.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.IconCol,
+			// TODO: restore image columns once we can convert an SKBitmap to WinForms bitmap before getting here 
+            //this.IconCol,
             this.NameColumn,
             this.isSpaceYardQueueDataGridViewCheckBoxColumn,
             this.isColonyQueueDataGridViewCheckBoxColumn,
             this.RateMinerals,
             this.RateOrganics,
             this.RateRadioactives,
-            this.FirstItemIcon,
+            //this.FirstItemIcon,
             this.FirstItemName,
             this.FirstItemEta,
             this.Eta,
@@ -114,11 +115,11 @@ partial class ConstructionQueueListForm
 		// 
 		// IconCol
 		// 
-		this.IconCol.DataPropertyName = "Icon";
+		/*this.IconCol.DataPropertyName = "Icon";
 		this.IconCol.HeaderText = "Icon";
 		this.IconCol.Name = "IconCol";
 		this.IconCol.ReadOnly = true;
-		this.IconCol.Width = 34;
+		this.IconCol.Width = 34;*/
 		// 
 		// NameColumn
 		// 
@@ -169,13 +170,15 @@ partial class ConstructionQueueListForm
 		this.RateRadioactives.Width = 52;
 		// 
 		// FirstItemIcon
-		// 
+		//
+		/*
 		this.FirstItemIcon.DataPropertyName = "FirstItemIcon";
 		this.FirstItemIcon.HeaderText = "Icon";
 		this.FirstItemIcon.MinimumWidth = 32;
 		this.FirstItemIcon.Name = "FirstItemIcon";
 		this.FirstItemIcon.ReadOnly = true;
 		this.FirstItemIcon.Width = 34;
+		*/
 		// 
 		// FirstItemName
 		// 
@@ -322,14 +325,14 @@ partial class ConstructionQueueListForm
 	private System.Windows.Forms.BindingSource constructionQueueBindingSource;
 	private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn1;
 	private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn2;
-	private System.Windows.Forms.DataGridViewImageColumn IconCol;
+	//private System.Windows.Forms.DataGridViewImageColumn IconCol;
 	private System.Windows.Forms.DataGridViewTextBoxColumn NameColumn;
 	private System.Windows.Forms.DataGridViewCheckBoxColumn isSpaceYardQueueDataGridViewCheckBoxColumn;
 	private System.Windows.Forms.DataGridViewCheckBoxColumn isColonyQueueDataGridViewCheckBoxColumn;
 	private System.Windows.Forms.DataGridViewTextBoxColumn RateMinerals;
 	private System.Windows.Forms.DataGridViewTextBoxColumn RateOrganics;
 	private System.Windows.Forms.DataGridViewTextBoxColumn RateRadioactives;
-	private System.Windows.Forms.DataGridViewImageColumn FirstItemIcon;
+	//private System.Windows.Forms.DataGridViewImageColumn FirstItemIcon;
 	private System.Windows.Forms.DataGridViewTextBoxColumn FirstItemName;
 	private System.Windows.Forms.DataGridViewTextBoxColumn FirstItemEta;
 	private System.Windows.Forms.DataGridViewTextBoxColumn Eta;

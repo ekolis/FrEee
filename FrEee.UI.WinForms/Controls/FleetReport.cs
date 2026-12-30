@@ -13,6 +13,7 @@ using FrEee.Modding.Abilities;
 using FrEee.Gameplay.Commands.Orders;
 using FrEee.Vehicles;
 using FrEee.Vehicles.Types;
+using SkiaSharp.Views.Desktop;
 
 namespace FrEee.UI.WinForms.Controls;
 
@@ -49,8 +50,8 @@ public partial class FleetReport : UserControl, IBindable<Fleet>
 		else
 		{
 			// pictures
-			picOwnerFlag.Image = Fleet.Owner.Icon;
-			picPortrait.Image = Fleet.Portrait;
+			picOwnerFlag.Image = Fleet.Owner.Icon.ToBitmap();
+			picPortrait.Image = Fleet.Portrait.ToBitmap();
 
 			// timestamp
 			txtAge.Text = Fleet.Timestamp.GetMemoryAgeDescription();

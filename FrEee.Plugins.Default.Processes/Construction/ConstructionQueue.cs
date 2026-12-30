@@ -17,6 +17,7 @@ using FrEee.Vehicles;
 using FrEee.Vehicles.Types;
 using FrEee.Objects.Civilization;
 using FrEee.Processes.Construction;
+using SkiaSharp;
 
 namespace FrEee.Plugins.Default.Processes.Construction;
 
@@ -139,7 +140,7 @@ public class ConstructionQueue : IConstructionQueue
 		}
 	}
 
-	public Image FirstItemIcon
+	public SKBitmap FirstItemIcon
 	{
 		get
 		{
@@ -173,7 +174,7 @@ public class ConstructionQueue : IConstructionQueue
 	}
 
 	[DoNotSerialize]
-	public Image? Icon
+	public SKBitmap? Icon
 	{
 		get
 		{

@@ -10,6 +10,7 @@ using System.IO;
 using System.Linq;
 using FrEee.Objects.GameState;
 using FrEee.Modding.Abilities;
+using SkiaSharp;
 
 namespace FrEee.Objects.Civilization;
 
@@ -57,12 +58,12 @@ public class Race : INamed, IAbilityObject, IPictorial, IReferrable
 	/// <summary>
 	/// The population icon.
 	/// </summary>
-	public Image Icon
+	public SKBitmap Icon
 	{
 		get { return Pictures.GetIcon(this); }
 	}
 
-	public Image Icon32 => Icon.Resize(32);
+	public SKBitmap Icon32 => Icon.Resize(32);
 
 	public IEnumerable<string> IconPaths
 	{
@@ -145,7 +146,7 @@ public class Race : INamed, IAbilityObject, IPictorial, IReferrable
 	/// <summary>
 	/// The population portrait.
 	/// </summary>
-	public Image Portrait
+	public SKBitmap Portrait
 	{
 		get { return Pictures.GetPortrait(this); }
 	}

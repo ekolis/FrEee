@@ -12,6 +12,7 @@ using System.Linq;
 using System.Reflection;
 using System.Windows.Forms;
 using FrEee.Processes.Setup;
+using SkiaSharp.Views.Desktop;
 
 namespace FrEee.UI.WinForms.Forms;
 
@@ -231,14 +232,14 @@ public partial class EmpireSetupForm : GameForm
 	{
 		var emp = new Empire();
 		emp.InsigniaName = ddlInsignia.Text;
-		picInsignia.Image = emp.Icon;
+		picInsignia.Image = emp.Icon.ToBitmap();
 	}
 
 	private void ddlLeaderPortrait_TextChanged(object sender, EventArgs e)
 	{
 		var emp = new Empire();
 		emp.LeaderPortraitName = ddlLeaderPortrait.Text;
-		picLeaderPortrait.Image = emp.Portrait;
+		picLeaderPortrait.Image = emp.Portrait.ToBitmap();
 	}
 
 	private void ddlPic_Leave(object sender, EventArgs e)
@@ -278,12 +279,12 @@ public partial class EmpireSetupForm : GameForm
 		var emp = new Empire();
 		emp.PrimaryRace = new Race();
 		emp.PrimaryRace.PopulationIconName = ddlRacePopulationIcon.Text;
-		picRacePopulationIcon.Image = emp.PrimaryRace.Icon;
+		picRacePopulationIcon.Image = emp.PrimaryRace.Icon.ToBitmap();
 	}
 
 	private void ddlShipset_TextChanged(object sender, EventArgs e)
 	{
-		picShipset.Image = Mod.Current.Hulls.First().GetPortrait(ddlShipset.Text);
+		picShipset.Image = Mod.Current.Hulls.First().GetPortrait(ddlShipset.Text).ToBitmap();
 	}
 
 	private void empireTraitPicker_TraitToggled(Controls.TraitPicker picker, Trait trait, bool state)

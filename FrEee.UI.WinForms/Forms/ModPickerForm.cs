@@ -12,6 +12,7 @@ using System.Linq;
 using System.Reflection;
 using System.Threading;
 using System.Windows.Forms;
+using SkiaSharp;
 
 namespace FrEee.UI.WinForms.Forms;
 
@@ -41,7 +42,7 @@ public partial class ModPickerForm : GameForm
 		lstMods.Initialize(32, 32);
 		foreach (var info in modinfos)
 		{
-			Image img;
+			SKBitmap img;
 			if (info.Folder == null)
 				img = Pictures.GetCachedImage("MODICON");
 			else

@@ -4,6 +4,7 @@ using FrEee.UI.WinForms.Interfaces;
 using System.Drawing;
 using System.Windows.Forms;
 using FrEee.Modding.Abilities;
+using SkiaSharp.Views.Desktop;
 
 namespace FrEee.UI.WinForms.Controls;
 
@@ -44,7 +45,7 @@ public partial class StormReport : UserControl, IBindable<Storm>
 		{
 			Visible = true;
 
-			picPortrait.Image = Storm.Portrait;
+			picPortrait.Image = Storm.Portrait.ToBitmap();
 
 			txtAge.Text = Storm.Timestamp.GetMemoryAgeDescription();
 			txtAge.BackColor = txtAge.Text == "Current" ? Color.Transparent : Color.FromArgb(64, 64, 0);

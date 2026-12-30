@@ -17,6 +17,8 @@
     <ItemGroup>
         <PackageReference Include="Excubo.Blazor.Canvas" Version="3.2.96"/>
         <PackageReference Include="PropertyChanged.Fody" Version="4.1.0"/>
+        <PackageReference Include="SkiaSharp" Version="4.159.0" />
+        <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0" />
     </ItemGroup>
 
     <ItemGroup>

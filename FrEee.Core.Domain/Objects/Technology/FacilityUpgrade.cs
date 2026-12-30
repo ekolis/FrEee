@@ -159,7 +159,7 @@ public class FacilityUpgrade : IUpgradeable<FacilityUpgrade>, IPromotable, IName
 		}
 	}
 
-	public Image Icon
+	public SKBitmap Icon
 	{
 		get
 		{
@@ -167,7 +167,7 @@ public class FacilityUpgrade : IUpgradeable<FacilityUpgrade>, IPromotable, IName
 		}
 	}
 
-	public Image Portrait
+	public SKBitmap Portrait
 	{
 		get
 		{

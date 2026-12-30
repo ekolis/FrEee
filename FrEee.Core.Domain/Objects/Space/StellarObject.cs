@@ -10,6 +10,7 @@ using System.IO;
 using FrEee.Objects.GameState;
 using FrEee.Modding.Abilities;
 using FrEee.Processes.Construction;
+using SkiaSharp;
 
 namespace FrEee.Objects.Space;
 
@@ -111,12 +112,12 @@ public abstract class StellarObject : IStellarObject, IAbstractDataObject
 		get { return this.HasAbility("Quantum Reactor"); }
 	}
 
-	public virtual Image Icon
+	public virtual SKBitmap Icon
 	{
 		get { return Pictures.GetIcon(this); }
 	}
 
-	public Image Icon32 => Icon.Resize(32);
+	public SKBitmap Icon32 => Icon.Resize(32);
 
 	public IEnumerable<string> IconPaths
 	{
@@ -199,7 +200,7 @@ public abstract class StellarObject : IStellarObject, IAbstractDataObject
 	public string PictureName { get; set; }
 
 	[DoNotSerialize]
-	public Image Portrait
+	public SKBitmap Portrait
 	{
 		get { return Pictures.GetPortrait(this); }
 	}

@@ -15,6 +15,7 @@ using System.Windows.Forms;
 using FrEee.Objects.GameState;
 using FrEee.Modding.Abilities;
 using FrEee.Vehicles;
+using SkiaSharp.Views.Desktop;
 
 namespace FrEee.UI.WinForms.Forms;
 
@@ -159,7 +160,7 @@ public partial class VehicleDesignForm : GameForm
 		txtIteration.Text = Design == null || Design.Iteration == 1 ? "" : Design.Iteration.ToRomanNumeral();
 
 		// bind portrait
-		picPortrait.Image = Design == null || Design.Hull == null ? null : Design.Hull.GetPortrait(Empire.Current.ShipsetPath);
+		picPortrait.Image = Design == null || Design.Hull == null ? null : Design.Hull.GetPortrait(Empire.Current.ShipsetPath).ToBitmap();
 
 		// bind stats
 		if (Design == null)
@@ -485,7 +486,7 @@ public partial class VehicleDesignForm : GameForm
 		else
 		{
 			var v = mct;
-			picDetailIcon.Image = v.ComponentTemplate.Icon;
+			picDetailIcon.Image = v.ComponentTemplate.Icon.ToBitmap();
 			txtDetailName.Text = v.Name;
 			txtDetailSize.Text = v.Size.Kilotons();
 			resDetailMin.Amount = v.Cost[Resource.Minerals];

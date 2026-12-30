@@ -7,6 +7,7 @@ using System.Linq;
 using System.Windows.Forms;
 using FrEee.Modding.Abilities;
 using FrEee.Vehicles;
+using SkiaSharp.Views.Desktop;
 
 namespace FrEee.UI.WinForms.Controls;
 
@@ -49,7 +50,7 @@ public partial class DesignReport : UserControl, IBindable<IDesign>
 		else
 		{
 			Visible = true;
-			picPortrait.Image = Design.Portrait;
+			picPortrait.Image = Design.Portrait.ToBitmap();
 			txtName.Text = Design.Name;
 			txtVehicleType.Text = Design.VehicleTypeName;
 			txtHull.Text = Design.Hull.Name + " (" + Design.Hull.Size.Kilotons() + ")";

@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using FrEee.Objects.GameState;
+using SkiaSharp;
 
 namespace FrEee.Objects.Technology;
 
@@ -67,12 +68,12 @@ public class Technology : IModObject, IResearchable
 	/// <summary>
 	/// TODO - technology icons?
 	/// </summary>
-	public Image Icon
+	public SKBitmap Icon
 	{
 		get { return Resource.Research.Icon; }
 	}
 
-	public Image Icon32 => Icon.Resize(32);
+	public SKBitmap Icon32 => Icon.Resize(32);
 
 	public IEnumerable<string> IconPaths
 	{
@@ -154,7 +155,7 @@ public class Technology : IModObject, IResearchable
 	/// <summary>
 	/// TODO - technology portraits?
 	/// </summary>
-	public System.Drawing.Image Portrait
+	public SKBitmap Portrait
 	{
 		get { return Resource.Research.Icon; }
 	}

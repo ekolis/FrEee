@@ -12,6 +12,7 @@ using FrEee.Objects.GameState;
 using FrEee.Modding.Abilities;
 using FrEee.Vehicles.Types;
 using System.Diagnostics;
+using SkiaSharp;
 
 namespace FrEee.Objects.Space;
 
@@ -69,7 +70,7 @@ public class Sector : IPromotable, ICargoContainer, ICommonAbilityObject, IOwnab
 
 	public Point Coordinates { get; set; }
 
-	public Image Icon
+	public SKBitmap Icon
 	{
 		get
 		{
@@ -77,7 +78,7 @@ public class Sector : IPromotable, ICargoContainer, ICommonAbilityObject, IOwnab
 		}
 	}
 
-	public Image Icon32 => Icon.Resize(32);
+	public SKBitmap Icon32 => Icon.Resize(32);
 
 	public IEnumerable<string> IconPaths
 	{
@@ -134,7 +135,7 @@ public class Sector : IPromotable, ICargoContainer, ICommonAbilityObject, IOwnab
 		get { return 0; }
 	}
 
-	public Image Portrait
+	public SKBitmap Portrait
 	{
 		get
 		{

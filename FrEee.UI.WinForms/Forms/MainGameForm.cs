@@ -30,6 +30,7 @@ using FrEee.Vehicles;
 using FrEee.Vehicles.Types;
 using FrEee.Processes.Construction;
 using FrEee.UI.WinForms.Objects.GalaxyViewModes;
+using SkiaSharp.Views.Desktop;
 
 namespace FrEee.UI.WinForms.Forms;
 
@@ -1066,7 +1067,7 @@ public partial class MainGameForm : GameForm
 		LoadButtonImage(btnCommands, "Commands");
 
 		// TODO - galaxy view background image can depend on galaxy template?
-		galaxyView.BackgroundImage = Pictures.GetModImage(Path.Combine(Path.GetDirectoryName(Assembly.GetEntryAssembly().Location), "Pictures", "UI", "Map", "quadrant"));
+		galaxyView.BackgroundImage = Pictures.GetModImage(Path.Combine(Path.GetDirectoryName(Assembly.GetEntryAssembly().Location), "Pictures", "UI", "Map", "quadrant")).ToBitmap();
 
 		// set up GUI bindings to galaxy
 		SetUpGui();
@@ -1159,7 +1160,7 @@ public partial class MainGameForm : GameForm
 		if (pic != null)
 		{
 			btn.Text = "";
-			btn.Image = pic;
+			btn.Image = pic.ToBitmap();
 		}
 	}
 
@@ -1311,7 +1312,7 @@ public partial class MainGameForm : GameForm
 		Music.Play(MusicMode.Strategic, FindMusicMood());
 
 		// display empire flag
-		picEmpireFlag.Image = Game.Current.CurrentEmpire.Icon;
+		picEmpireFlag.Image = Game.Current.CurrentEmpire.Icon.ToBitmap();
 
 		// create homesystem tab
 		foreach (var tab in ListTabs().ToArray())
@@ -1651,10 +1652,10 @@ public partial class MainGameForm : GameForm
 						var img = sobj.Portrait.Resize(48);
 						img = img.DrawPopulationBars(p);
 						p.DrawStatusIcons(img);
-						il.Images.Add(img);
+						il.Images.Add(img.ToBitmap());
 					}
 					else
-						il.Images.Add(sobj.Portrait.Resize(48));
+						il.Images.Add(sobj.Portrait.Resize(48).ToBitmap());
 					item.ImageIndex = i;
 					i++;
 					lv.Items.Add(item);

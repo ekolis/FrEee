@@ -15,6 +15,7 @@ using FrEee.Gameplay.Commands.Orders;
 using FrEee.Vehicles.Types;
 using FrEee.Vehicles;
 using FrEee.Processes.Construction;
+using SkiaSharp.Views.Desktop;
 
 namespace FrEee.UI.WinForms.Controls;
 
@@ -53,8 +54,8 @@ public partial class SpaceVehicleReport : UserControl, IBindable<ISpaceVehicle>
 			Visible = true;
 
 			// pictures
-			picOwnerFlag.Image = vehicle.Owner.Icon;
-			picPortrait.Image = vehicle.Portrait;
+			picOwnerFlag.Image = vehicle.Owner.Icon.ToBitmap();
+			picPortrait.Image = vehicle.Portrait.ToBitmap();
 
 			// timestamp
 			txtAge.Text = Vehicle.Timestamp.GetMemoryAgeDescription();

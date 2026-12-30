@@ -1,4 +1,5 @@
 ﻿using System;
+using SkiaSharp;
 
 namespace FrEee.Objects.LogMessages;
 
@@ -16,7 +17,7 @@ public class GenericLogMessage : LogMessage
 	public GenericLogMessage(string text, int turn, LogMessageType logMessageType = LogMessageType.Generic) : base(text, turn, logMessageType)
 	{ }
 
-	public override System.Drawing.Image Picture
+	public override SKBitmap Picture
 	{
 		get { return null; }
 	}

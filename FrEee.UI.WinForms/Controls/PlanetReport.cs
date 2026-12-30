@@ -12,6 +12,7 @@ using FrEee.Objects.GameState;
 using FrEee.Modding.Templates;
 using FrEee.Modding.Abilities;
 using FrEee.Gameplay.Commands.Orders;
+using SkiaSharp.Views.Desktop;
 
 namespace FrEee.UI.WinForms.Controls;
 
@@ -73,10 +74,10 @@ public partial class PlanetReport : UserControl, IBindable<Planet>
 				gameTabControl1.TabPages.Remove(pageOrders);
 			}
 
-			picOwnerFlag.Image = Planet.Owner == null ? null : Planet.Owner.Icon;
-			picPortrait.Image = Planet.Portrait;
-			Planet.DrawPopulationBars(picPortrait.Image, 128);
-			Planet.DrawStatusIcons(picPortrait.Image);
+			picOwnerFlag.Image = Planet.Owner?.Icon.ToBitmap();
+			picPortrait.Image = Planet.Portrait.ToBitmap();
+			Planet.DrawPopulationBars(Planet.Portrait, 128);
+			Planet.DrawStatusIcons(Planet.Portrait);
 
 			txtAge.Text = Planet.Timestamp.GetMemoryAgeDescription();
 			txtAge.BackColor = txtAge.Text == "Current" ? Color.Transparent : Color.FromArgb(64, 64, 0);

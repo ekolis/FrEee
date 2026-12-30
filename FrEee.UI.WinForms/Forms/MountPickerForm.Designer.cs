@@ -53,7 +53,8 @@ partial class MountPickerForm
 		this.gridMounts.BackgroundColor = System.Drawing.Color.Black;
 		this.gridMounts.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
 		this.gridMounts.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.IconCol,
+			// TODO: restore image columns once we can convert an SKBitmap to WinForms bitmap before getting here
+            //this.IconCol,
             this.dataGridViewTextBoxColumn1,
             this.dataGridViewTextBoxColumn2});
 		this.gridMounts.DataSource = this.mountBindingSource;

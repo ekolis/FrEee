@@ -16,6 +16,7 @@ using FrEee.Objects.GameState;
 using FrEee.Objects.Civilization.CargoStorage;
 using FrEee.Modding.Abilities;
 using FrEee.Vehicles.Types;
+using SkiaSharp.Views.Desktop;
 
 namespace FrEee.UI.WinForms.Forms;
 
@@ -193,6 +194,6 @@ public partial class PlanetListForm : GameForm
 
 		// show galaxy view background
 		// TODO - galaxy view background image can depend on galaxy template?
-		galaxyView.BackgroundImage = Pictures.GetModImage(Path.Combine(Path.GetDirectoryName(Assembly.GetEntryAssembly().Location), "Pictures", "UI", "Map", "quadrant"));
+		galaxyView.BackgroundImage = Pictures.GetModImage(Path.Combine(Path.GetDirectoryName(Assembly.GetEntryAssembly().Location), "Pictures", "UI", "Map", "quadrant")).ToBitmap();
 	}
 }

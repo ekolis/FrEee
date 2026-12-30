@@ -11,6 +11,8 @@ using FrEee.Processes.Combat;
 using FrEee.Processes.Combat.Events;
 using FrEee.Vehicles.Types;
 using FrEee.Vehicles;
+using SkiaSharp;
+using SkiaSharp.Views.Desktop;
 
 namespace FrEee.UI.WinForms.Controls;
 
@@ -207,7 +209,7 @@ public partial class BattleView : Control
 					var here = Battle.Combatants.Where(q => locations.Any(w => (w.Key == q || w.Key == Battle.StartCombatants[q.ID]) && w.Value == pos));
 					if (here.Any())
 					{
-						Image pic;
+						SKBitmap pic;
 						if (here.OfType<ISpaceObject>().Any())
 						{
 							var largest = here.OfType<ISpaceObject>().Largest();
@@ -225,7 +227,7 @@ public partial class BattleView : Control
 							if (useSquares)
 								pe.Graphics.FillRectangle(new SolidBrush(largest.Owner?.Color ?? Color.White), drawx - drawsize / 2f, drawy - drawsize / 2f, drawsize, drawsize);
 							else
-								pe.Graphics.DrawImage(pic, drawx - drawsize / 2f, drawy - drawsize / 2f, drawsize, drawsize);
+								pe.Graphics.DrawImage(pic.ToBitmap(), drawx - drawsize / 2f, drawy - drawsize / 2f, drawsize, drawsize);
 						}
 						if (here.OfType<IUnit>().Any(q => q.CanInvadeAndPoliceColonies))
 						{
@@ -234,7 +236,7 @@ public partial class BattleView : Control
 							if (useSquares)
 								pe.Graphics.FillRectangle(new SolidBrush(largest.Owner?.Color ?? Color.White), drawx - drawsize / 2f, drawy - drawsize / 2f, drawsize, drawsize);
 							else
-								pe.Graphics.DrawImage(pic, drawx - drawsize / 2f, drawy - drawsize / 2f, drawsize, drawsize);
+								pe.Graphics.DrawImage(pic.ToBitmap(), drawx - drawsize / 2f, drawy - drawsize / 2f, drawsize, drawsize);
 						}
 						// also draw seekers on top
 						if (here.OfType<Seeker>().Any())
@@ -260,7 +262,7 @@ public partial class BattleView : Control
 						// draw unarmed flag if all combatants here are unarmed (seekers excluded)
 						var nonseekers = here.Except(here.OfType<Seeker>());
 						if (nonseekers.Any() && nonseekers.All(q => unarmedCombatants.Contains(q)))
-							pe.Graphics.DrawImage(Pictures.GetModImage(Path.Combine("Pictures", "UI", "Combat", "Unarmed")), drawx, drawy, drawsize / 2f, drawsize / 2f);
+							pe.Graphics.DrawImage(Pictures.GetModImage(Path.Combine("Pictures", "UI", "Combat", "Unarmed")).ToBitmap(), drawx, drawy, drawsize / 2f, drawsize / 2f);
 					}
 
 					var availForFlagsAndNums = Math.Min(drawsize - 21, 24);
@@ -285,11 +287,11 @@ public partial class BattleView : Control
 									if (owner.Icon.Width == 1 && owner.Icon.Height == 1)
 									{
 										pe.Graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
-										pe.Graphics.DrawImage(owner.Icon, cornerx, cornery + top, bigFontSize * 2, bigFontSize * 2);
+										pe.Graphics.DrawImage(owner.Icon.ToBitmap(), cornerx, cornery + top, bigFontSize * 2, bigFontSize * 2);
 										pe.Graphics.InterpolationMode = mode;
 									}
 									else
-										pe.Graphics.DrawImage(owner.Icon, cornerx, cornery + top, bigFontSize, bigFontSize);
+										pe.Graphics.DrawImage(owner.Icon.ToBitmap(), cornerx, cornery + top, bigFontSize, bigFontSize);
 								}
 								top += bigFontSize;
 							}

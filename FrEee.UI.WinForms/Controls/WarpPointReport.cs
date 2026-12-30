@@ -4,6 +4,7 @@ using FrEee.UI.WinForms.Interfaces;
 using System.Drawing;
 using System.Windows.Forms;
 using FrEee.Modding.Abilities;
+using SkiaSharp.Views.Desktop;
 
 namespace FrEee.UI.WinForms.Controls;
 
@@ -44,7 +45,7 @@ public partial class WarpPointReport : UserControl, IBindable<WarpPoint>
 		{
 			Visible = true;
 
-			picPortrait.Image = WarpPoint.Portrait;
+			picPortrait.Image = WarpPoint.Portrait.ToBitmap();
 			txtAge.Text = WarpPoint.Timestamp.GetMemoryAgeDescription();
 			txtAge.BackColor = txtAge.Text == "Current" ? Color.Transparent : Color.FromArgb(64, 64, 0);
 

@@ -4,6 +4,7 @@ using FrEee.UI.WinForms.Interfaces;
 using System.Drawing;
 using System.Windows.Forms;
 using FrEee.Modding.Abilities;
+using SkiaSharp.Views.Desktop;
 
 namespace FrEee.UI.WinForms.Controls;
 
@@ -53,7 +54,7 @@ public partial class StarReport : UserControl, IBindable<Star>
 			txtName.Text = Star.Name;
 			txtSizeColor.Text = Star.StellarSize + " " + Star.Color + " Star";
 			txtDescription.Text = Star.Description;
-			picPortrait.Image = Star.Portrait;
+			picPortrait.Image = Star.Portrait.ToBitmap();
 			lstAbilities.Items.Clear();
 			foreach (var abil in Star.Abilities())
 				lstAbilities.Items.Add(abil.Description);

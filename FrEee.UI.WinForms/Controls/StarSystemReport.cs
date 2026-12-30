@@ -7,6 +7,7 @@ using System.Windows.Forms;
 using FrEee.Objects.Civilization.CargoStorage;
 using FrEee.Modding.Abilities;
 using FrEee.Vehicles.Types;
+using SkiaSharp.Views.Desktop;
 
 namespace FrEee.UI.WinForms.Controls;
 
@@ -47,7 +48,7 @@ public partial class StarSystemReport : UserControl, IBindable<StarSystem>
 		{
 			Visible = true;
 
-			picPortrait.Image = StarSystem.Portrait;
+			picPortrait.Image = StarSystem.Portrait.ToBitmap();
 
 			txtName.Text = StarSystem.Name;
 			txtDescription.Text = StarSystem.Description;

@@ -3,6 +3,7 @@ using System.Drawing;
 using FrEee.Extensions;
 using FrEee.UI.Blazor.Models;
 using FrEee.Utility;
+using SkiaSharp;
 
 namespace FrEee.UI.Blazor.Components
 {
@@ -42,7 +43,7 @@ namespace FrEee.UI.Blazor.Components
 
 		public Color Color => Resource?.Color ?? Color.White;
 
-		public Image? Icon
+		public SKBitmap? Icon
 		{
 			get
 			{
@@ -53,15 +54,12 @@ namespace FrEee.UI.Blazor.Components
 				catch (NullReferenceException)
 				{
 					// HACK - stupid forms designer thinks it's null and not null at the same time, WTF?!
-					var icon = new Bitmap(1, 1);
 					var color = Color.Gray;
 					if (Resource is not null)
 					{
 						color = Color;
 					}
-					var g = Graphics.FromImage(icon);
-					g.Clear(color);
-					return icon;
+					return Pictures.GetSolidColorImage(color);
 				}
 			}
 		}

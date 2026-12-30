@@ -11,6 +11,7 @@ using FrEee.UI.Blazor.Models;
 using FrEee.Utility;
 using FrEee.Vehicles;
 using FrEee.Vehicles.Types;
+using SkiaSharp;
 
 namespace FrEee.UI.Blazor.Components;
 
@@ -19,7 +20,7 @@ public class HistoryLogViewModel
 {
 	public IEnumerable<LogMessage> Messages { get; set; } = [];
 
-	public ImageDisplayViewModel CreateImageDisplayViewModel(Image image)
+	public ImageDisplayViewModel CreateImageDisplayViewModel(SKBitmap image)
 	{
 		return new ImageDisplayViewModel
 		{

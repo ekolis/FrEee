@@ -4,6 +4,8 @@ using System;
 using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
+using SkiaSharp;
+using SkiaSharp.Views.Desktop;
 
 namespace FrEee.UI.WinForms.Controls;
 
@@ -36,7 +38,7 @@ public partial class ResourceDisplay : UserControl
 		}
 	}
 
-	public Image ResourceIcon
+	public SKBitmap ResourceIcon
 	{
 		get
 		{
@@ -47,13 +49,10 @@ public partial class ResourceDisplay : UserControl
 			catch (NullReferenceException)
 			{
 				// HACK - stupid forms designer thinks it's null and not null at the same time, WTF?!
-				var icon = new Bitmap(1, 1);
 				var color = Color.Gray;
 				if (Resource != null)
 					color = ResourceColor;
-				var g = Graphics.FromImage(icon);
-				g.Clear(color);
-				return icon;
+				return Pictures.GetSolidColorImage(color);
 			}
 		}
 	}
@@ -77,7 +76,7 @@ public partial class ResourceDisplay : UserControl
 		if (ResourceIcon != null)
 		{
 			// draw resource icon on the right
-			g.DrawImage(ResourceIcon, Width - Height, 0, Height, Height);
+			g.DrawImage(ResourceIcon.ToBitmap(), Width - Height, 0, Height, Height);
 			rpos -= Height + 5;
 		}
 

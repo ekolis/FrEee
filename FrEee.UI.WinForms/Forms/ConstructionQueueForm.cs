@@ -21,6 +21,7 @@ using FrEee.UI.WinForms.Controls;
 using FrEee.UI.WinForms.Utility.Extensions;
 using FrEee.Utility;
 using FrEee.Vehicles;
+using SkiaSharp.Views.Desktop;
 
 namespace FrEee.UI.WinForms.Forms;
 
@@ -150,7 +151,7 @@ public partial class ConstructionQueueForm : GameForm
 				item.Tag = facil;
 				var eta = facil.Cost.Keys.Max(res => (double)(facil.Cost[res]) / (double)ConstructionQueue.Rate[res]);
 				item.SubItems.Add(new ListViewItem.ListViewSubItem(item, eta.CeilingString(1)));
-				ilFacil.Images.Add(facil.Icon);
+				ilFacil.Images.Add(facil.Icon.ToBitmap());
 				lstFacilities.Items.Add(item);
 				if (facil.IsObsolete)
 					item.ForeColor = Color.Gray;
@@ -231,7 +232,8 @@ public partial class ConstructionQueueForm : GameForm
 					fore = lstQueue.BackColor;
 				item.SubItems.Add(new ListViewItem.ListViewSubItem(item, firstEta.CeilingString(1) + "(" + eta.CeilingString(1) + ")", fore, back, lstQueue.Font));
 				item.ImageIndex = i;
-				il.Images.Add(order.Template?.Icon ?? Pictures.GetSolidColorImage(Color.Transparent));
+				var img = order.Template?.Icon ?? Pictures.GetSolidColorImage(Color.Transparent);
+				il.Images.Add(img.ToBitmap());
 				lstQueue.Items.Add(item);
 				i++;
 			}
@@ -261,7 +263,7 @@ public partial class ConstructionQueueForm : GameForm
 					fore = lstQueue.BackColor;
 				item.SubItems.Add(new ListViewItem.ListViewSubItem(item, eta.CeilingString(1) + "(" + eta.CeilingString(1) + ")", fore, back, lstQueue.Font));
 				item.ImageIndex = i;
-				il.Images.Add(order.Template.Icon);
+				il.Images.Add(order.Template.Icon.ToBitmap());
 				lstQueue.Items.Add(item);
 				i++;
 				firstEta = eta;
@@ -332,7 +334,7 @@ public partial class ConstructionQueueForm : GameForm
 								var cost = newf.Cost * Mod.Current.Settings.UpgradeFacilityPercentCost / 100;
 								var eta = cost.Keys.Max(res => (double)(cost[res]) / (double)ConstructionQueue.Rate[res]);
 								item.SubItems.Add(new ListViewItem.ListViewSubItem(item, eta.CeilingString(1)));
-								ilFacil.Images.Add(newf.Icon);
+								ilFacil.Images.Add(newf.Icon.ToBitmap());
 								lstUpgrades.Items.Add(item);
 								if (fu.IsObsolete)
 									item.ForeColor = Color.Gray;

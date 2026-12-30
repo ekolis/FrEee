@@ -5,6 +5,7 @@ using FrEee.Objects.Space;
 using FrEee.UI.Blazor.Components.GalaxyMapModes;
 using FrEee.UI.Blazor.Models;
 using FrEee.Utility;
+using SkiaSharp;
 
 namespace FrEee.UI.Blazor.Components
 {
@@ -39,7 +40,7 @@ namespace FrEee.UI.Blazor.Components
 		/// <summary>
 		/// The image to display as the background of the map.
 		/// </summary>
-		public Image? BackgroundImage { get; set; } = null;
+		public SKBitmap? BackgroundImage { get; set; } = null;
 
 		public ImageDisplayViewModel BackgroundImageVM => new() { Image = BackgroundImage };
 

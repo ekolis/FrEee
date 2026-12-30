@@ -25,6 +25,7 @@ using FrEee.Gameplay.Commands;
 using FrEee.Gameplay.Commands.Orders;
 using FrEee.Vehicles;
 using FrEee.Vehicles.Types;
+using SkiaSharp;
 
 namespace FrEee.Extensions;
 
@@ -330,9 +331,9 @@ public static class CommonExtensions
 	/// <param name="image">The image.</param>
 	/// <param name="planet">The planet whose population bars should be drawn.</param>
 	/// <returns>The copied image with the population bars.</returns>
-	public static Image DrawPopulationBars(this Image image, Planet planet)
+	public static SKBitmap DrawPopulationBars(this SKBitmap image, Planet planet)
 	{
-		var img2 = (Image)image.Clone();
+		var img2 = image.Copy();
 		planet.DrawPopulationBars(img2);
 		return img2;
 	}
@@ -999,16 +1000,17 @@ public static class CommonExtensions
 	/// <param name="image"></param>
 	/// <param name="size"></param>
 	/// <returns></returns>
-	public static Image Resize(this Image image, int size)
+	/// <remarks>
+	/// TODO: move this to FrEee.UI since it's completely irrelevant to the backend
+	/// </remarks>
+	public static SKBitmap? Resize(this SKBitmap? image, int size)
 	{
-		if (image == null)
+		if (image is null || size <= 0)
+		{
 			return null;
-		if (size == 0)
-			return null;
-		var result = new Bitmap(size, size, PixelFormat.Format32bppArgb);
-		var g = Graphics.FromImage(result);
-		g.CompositingQuality = System.Drawing.Drawing2D.CompositingQuality.HighQuality;
-		g.DrawImage(image, 0, 0, size, size);
+		}
+		var result = new SKBitmap(size, size);
+		image.ScalePixels(result, SKSamplingOptions.Default);
 		return result;
 	}
 

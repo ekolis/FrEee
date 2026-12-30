@@ -14,6 +14,7 @@ using FrEee.Processes.Combat;
 using FrEee.Modding.Abilities;
 using FrEee.Modding.Templates;
 using FrEee.Processes.Construction;
+using SkiaSharp;
 
 namespace FrEee.Objects.Technology;
 
@@ -96,12 +97,12 @@ public class Facility : IOwnableAbilityObject, IConstructable, IDamageable, IDis
 	}
 
 	[DoNotSerialize]
-	public Image Icon
+	public SKBitmap Icon
 	{
 		get { return Template.Icon; }
 	}
 
-	public Image Icon32 => Icon.Resize(32);
+	public SKBitmap Icon32 => Icon.Resize(32);
 
 	public IEnumerable<string> IconPaths
 	{
@@ -259,7 +260,7 @@ public class Facility : IOwnableAbilityObject, IConstructable, IDamageable, IDis
 	}
 
 	[DoNotSerialize]
-	public Image Portrait
+	public SKBitmap Portrait
 	{
 		get { return Template.Portrait; }
 	}

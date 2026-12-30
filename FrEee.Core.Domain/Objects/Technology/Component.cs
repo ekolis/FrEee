@@ -12,6 +12,7 @@ using FrEee.Objects.GameState;
 using FrEee.Processes.Combat;
 using FrEee.Modding.Abilities;
 using FrEee.Vehicles;
+using SkiaSharp;
 
 namespace FrEee.Objects.Technology;
 
@@ -89,12 +90,12 @@ public class Component : IAbilityObject, INamed, IPictorial, IDamageable, IConta
 		}
 	}
 
-	public Image Icon
+	public SKBitmap Icon
 	{
 		get { return Template.Icon; }
 	}
 
-	public Image Icon32 => Icon.Resize(32);
+	public SKBitmap Icon32 => Icon.Resize(32);
 
 	public IEnumerable<string> IconPaths
 	{
@@ -240,7 +241,7 @@ public class Component : IAbilityObject, INamed, IPictorial, IDamageable, IConta
 		}
 	}
 
-	public System.Drawing.Image Portrait
+	public SKBitmap Portrait
 	{
 		get { return Template.Portrait; }
 	}

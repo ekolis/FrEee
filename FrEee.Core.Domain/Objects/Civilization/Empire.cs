@@ -25,6 +25,7 @@ using FrEee.Gameplay.Commands.Projects;
 using FrEee.Vehicles;
 using FrEee.Vehicles.Types;
 using FrEee.Processes.Construction;
+using SkiaSharp;
 
 namespace FrEee.Objects.Civilization;
 
@@ -281,12 +282,12 @@ public class Empire : INamed, IFoggable, IAbilityObject, IPictorial, IComparable
 	/// <summary>
 	/// The insignia icon for this empire.
 	/// </summary>
-	public Image Icon
+	public SKBitmap Icon
 	{
 		get { return Pictures.GetIcon(this); }
 	}
 
-	public Image Icon32 => Icon.Resize(32);
+	public SKBitmap Icon32 => Icon.Resize(32);
 
 	public IEnumerable<string> IconPaths
 	{
@@ -383,7 +384,7 @@ public class Empire : INamed, IFoggable, IAbilityObject, IPictorial, IComparable
 	public string LeaderName { get; set; }
 
 	/// <summary>
-	/// The name of the leader's image file, relative to Pictures/Leaders.
+	/// The name of the leader's SKBitmap file, relative to Pictures/Leaders.
 	/// </summary>
 	public string LeaderPortraitName { get; set; }
 
@@ -476,7 +477,7 @@ public class Empire : INamed, IFoggable, IAbilityObject, IPictorial, IComparable
 	/// <summary>
 	/// The leader portrait for this empire.
 	/// </summary>
-	public Image Portrait
+	public SKBitmap Portrait
 	{
 		get { return Pictures.GetPortrait(this); }
 	}

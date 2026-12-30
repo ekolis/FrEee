@@ -19,6 +19,7 @@ using FrEee.Modding.Abilities;
 using FrEee.Gameplay.Commands;
 using FrEee.Vehicles;
 using FrEee.Vehicles.Types;
+using SkiaSharp.Views.Desktop;
 
 namespace FrEee.UI.WinForms.Forms;
 
@@ -30,7 +31,7 @@ public partial class DiplomacyForm : GameForm
 		try { base.Icon = new Icon(FrEee.UI.WinForms.Properties.Resources.FrEeeIcon); }
 		catch { }
 		TargetEmpire = targetEmpire;
-		picPortrait.Image = TargetEmpire.Portrait;
+		picPortrait.Image = TargetEmpire.Portrait.ToBitmap();
 		ddlMessageType.Items.Add("General Message");
 		if (targetEmpire != Empire.Current)
 		{
@@ -54,7 +55,7 @@ public partial class DiplomacyForm : GameForm
 		try { base.Icon = new Icon(FrEee.UI.WinForms.Properties.Resources.FrEeeIcon); }
 		catch { }
 		TargetEmpire = inReplyTo.Owner;
-		picPortrait.Image = TargetEmpire?.Portrait;
+		picPortrait.Image = TargetEmpire?.Portrait.ToBitmap();
 		InReplyTo = inReplyTo;
 		txtInReplyTo.Text = InReplyTo.Text;
 		if (InReplyTo is ProposalMessage)

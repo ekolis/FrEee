@@ -5,6 +5,7 @@ using FrEee.UI.WinForms.Interfaces;
 using System.Drawing;
 using System.Windows.Forms;
 using FrEee.Modding.Abilities;
+using SkiaSharp.Views.Desktop;
 
 namespace FrEee.UI.WinForms.Controls;
 
@@ -50,7 +51,7 @@ public partial class AsteroidFieldReport : UserControl, IBindable<AsteroidField>
 		{
 			Visible = true;
 
-			picPortrait.Image = AsteroidField.Portrait;
+			picPortrait.Image = AsteroidField.Portrait.ToBitmap();
 			txtAge.Text = AsteroidField.Timestamp.GetMemoryAgeDescription();
 			txtAge.BackColor = txtAge.Text == "Current" ? Color.Transparent : Color.FromArgb(64, 64, 0);
 

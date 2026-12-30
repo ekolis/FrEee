@@ -42,7 +42,8 @@ public partial class ScoresForm : GameForm
 
 		// show grid
 		grid.CurrentGridConfig = new GridConfig();
-		grid.CurrentGridConfig.Columns.Add(new GridColumnConfig("Icon", "Insignia", typeof(DataGridViewImageColumn), Color.White));
+		// TODO: restore image columns once we can convert an SKBitmap to WinForms bitmap before getting here
+		//grid.CurrentGridConfig.Columns.Add(new GridColumnConfig("Icon", "Insignia", typeof(DataGridViewImageColumn), Color.White));
 		grid.CurrentGridConfig.Columns.Add(new GridColumnConfig("Name", "Empire", typeof(DataGridViewTextBoxColumn), Color.White));
 		grid.CurrentGridConfig.Columns.Add(new GridColumnConfig("Score", "Score", typeof(DataGridViewTextBoxColumn), Color.White, DataGridView.Format.UnitsBForBillions, DataGridView.Sort.Descending));
 		grid.Data = Game.Current.Empires;
