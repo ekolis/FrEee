@@ -18,6 +18,7 @@ public class MainGameViewModel : PageViewModelBase
 		SelectedStarSystem = Game.Galaxy.StarSystemLocations.FirstOrDefault()?.Item;
 		
 		GalaxyMapVM = new GalaxyMapViewModel(Game.Galaxy);
+		GalaxyMapVM.StarSystemClicked += (starSystem) => SelectedStarSystem = starSystem;
 	}
 
 	public Game Game { get; }
