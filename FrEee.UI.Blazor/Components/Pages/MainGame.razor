@@ -75,18 +75,16 @@
             </section>
         </div>
 
-        <div
-            style="border-left: 1px solid cornflowerblue; background-color: #0d0d0d; padding: 8px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto;">
+        <div style="border-left: 1px solid cornflowerblue; background-color: #0d0d0d; padding: 8px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; max-width: 100%">
             <section style="border: 1px solid #333; min-height: 150px; display: flex; flex-direction: column;">
-                <div
-                    style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 8px; border-bottom: 1px solid #333;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 8px; border-bottom: 1px solid #333;">
                     <strong style="color: cornflowerblue;">Galaxy Map</strong>
                     <select class="form-select form-select-sm bg-dark text-white border-secondary" disabled
                             style="width: auto;">
                         <option>View Mode</option>
                     </select>
                 </div>
-                <GalaxyMap VM="VM.GalaxyMapVM" />
+                <GalaxyMap VM="VM.GalaxyMapVM"/>
             </section>
 
             <section style="border: 1px solid #333; flex: 1; padding: 6px; overflow: auto;">
