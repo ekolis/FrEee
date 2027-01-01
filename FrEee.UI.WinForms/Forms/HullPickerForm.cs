@@ -1,12 +1,12 @@
-﻿using FrEee.Objects.Civilization;
-using FrEee.Utility;
-using FrEee.Extensions;
-using FrEee.UI.WinForms.Utility.Extensions;
-using System;
-using System.Data;
+﻿using System;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using FrEee.Extensions;
+using FrEee.Objects.Civilization;
+using FrEee.UI.WinForms.Properties;
+using FrEee.UI.WinForms.Utility.Extensions;
+using FrEee.Utility;
 using FrEee.Vehicles;
 using FrEee.Vehicles.Types;
 
@@ -28,7 +28,7 @@ public partial class HullPickerForm : GameForm
 		ddlVehicleType.Items.Add(new { Name = "Weapon Platforms", VehicleType = VehicleTypes.WeaponPlatform });
 		ddlVehicleType.SelectedItem = ddlVehicleType.Items[0];
 
-		try { base.Icon = new Icon(FrEee.UI.WinForms.Properties.Resources.FrEeeIcon); } catch { }
+		try { base.Icon = new Icon(Resources.FrEeeIcon); } catch { }
 	}
 
 	/// <summary>

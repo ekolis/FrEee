@@ -1,10 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.ComponentModel.Composition;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using FrEee.Plugins;
 using FrEee.Plugins.Default.Persistence;
 using FrEee.UI.WinForms.Objects;
@@ -12,7 +8,7 @@ using FrEee.Utility;
 
 namespace FrEee.UI.WinForms.Persistence;
 
-using Console = System.Console;
+using Console = Console;
 
 [Export(typeof(IPlugin))]
 public class ClientSettingsPersister

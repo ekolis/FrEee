@@ -1,15 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.Composition;
+﻿using System.ComponentModel.Composition;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
 using FrEee.Extensions;
 using FrEee.Objects.GameState;
 using FrEee.Persistence;
-using static Community.CsharpSqlite.Sqlite3;
 
 namespace FrEee.Plugins.Default.Persistence;
 

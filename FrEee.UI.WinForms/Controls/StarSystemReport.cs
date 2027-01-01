@@ -1,12 +1,14 @@
-using FrEee.Objects.Civilization;
-using FrEee.Objects.Space;
-using FrEee.Extensions;
-using FrEee.UI.WinForms.Interfaces;
+using System;
 using System.Linq;
 using System.Windows.Forms;
-using FrEee.Objects.Civilization.CargoStorage;
+using FrEee.Extensions;
 using FrEee.Modding.Abilities;
+using FrEee.Objects.Civilization;
+using FrEee.Objects.Civilization.CargoStorage;
+using FrEee.Objects.Space;
+using FrEee.UI.WinForms.Interfaces;
 using FrEee.Vehicles.Types;
+using SkiaSharp.Views.Desktop;
 
 namespace FrEee.UI.WinForms.Controls;
 
@@ -47,7 +49,7 @@ public partial class StarSystemReport : UserControl, IBindable<StarSystem>
 		{
 			Visible = true;
 
-			picPortrait.Image = StarSystem.Portrait;
+			picPortrait.Image = StarSystem.Portrait.ToBitmap();
 
 			txtName.Text = StarSystem.Name;
 			txtDescription.Text = StarSystem.Description;
@@ -89,7 +91,7 @@ public partial class StarSystemReport : UserControl, IBindable<StarSystem>
 		Bind();
 	}
 
-	private void picPortrait_Click(object sender, System.EventArgs e)
+	private void picPortrait_Click(object sender, EventArgs e)
 	{
 		picPortrait.ShowFullSize(StarSystem.Name);
 	}

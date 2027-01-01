@@ -1,7 +1,7 @@
-﻿using FrEee.Objects.GameState;
+﻿using System.Drawing;
+using FrEee.Objects.GameState;
 using FrEee.Objects.Space;
 using FrEee.Utility;
-using System.Drawing;
 
 namespace FrEee.Modding.StellarObjectLocations;
 

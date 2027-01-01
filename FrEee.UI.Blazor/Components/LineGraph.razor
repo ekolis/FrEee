@@ -1,4 +1,5 @@
 @namespace FrEee.UI.Blazor.Components
+@using System.Text
 @inherits ViewBase<LineGraphViewModel>
 
 <div class="line-graph" style="background-color: black; color: white; border: 1px solid cornflowerblue; padding: 8px; width: 100%; max-width: @(VM.Width)px;">
@@ -41,7 +42,7 @@
             if (pointsList.Count > 0)
             {
                 var count = pointsList.Count;
-                var polylinePoints = new System.Text.StringBuilder();
+                var polylinePoints = new StringBuilder();
                 for (int idx = 0; idx < count; idx++)
                 {
                     var xFrac = count > 1 ? (double)idx / (count - 1) : 0;

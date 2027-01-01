@@ -1,14 +1,3 @@
-using FrEee.Objects.Civilization;
-using FrEee.Objects.Space;
-using FrEee.Objects.Technology;
-using FrEee.Processes;
-using FrEee.Utility;
-using FrEee.Extensions;
-using FrEee.UI.WinForms.Controls;
-using FrEee.UI.WinForms.Interfaces;
-using FrEee.UI.WinForms.Objects;
-using FrEee.UI.WinForms.Utility;
-using FrEee.UI.WinForms.Utility.Extensions;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -17,19 +6,30 @@ using System.Linq;
 using System.Reflection;
 using System.Threading;
 using System.Windows.Forms;
+using FrEee.Extensions;
+using FrEee.Gameplay.Commands;
+using FrEee.Gameplay.Commands.Messages;
+using FrEee.Modding.Abilities;
+using FrEee.Objects.Civilization;
+using FrEee.Objects.Civilization.CargoStorage;
 using FrEee.Objects.Civilization.Diplomacy.Messages;
 using FrEee.Objects.Civilization.Orders;
 using FrEee.Objects.GameState;
-using FrEee.Objects.Civilization.CargoStorage;
+using FrEee.Objects.Space;
+using FrEee.Objects.Technology;
 using FrEee.Processes.Combat;
-using FrEee.Modding.Abilities;
-using FrEee.Gameplay.Commands;
-using FrEee.Gameplay.Commands.Orders;
-using FrEee.Gameplay.Commands.Messages;
+using FrEee.Processes.Construction;
+using FrEee.UI.WinForms.Controls;
+using FrEee.UI.WinForms.Interfaces;
+using FrEee.UI.WinForms.Objects;
+using FrEee.UI.WinForms.Objects.GalaxyViewModes;
+using FrEee.UI.WinForms.Properties;
+using FrEee.UI.WinForms.Utility.Extensions;
+using FrEee.Utility;
 using FrEee.Vehicles;
 using FrEee.Vehicles.Types;
-using FrEee.Processes.Construction;
-using FrEee.UI.WinForms.Objects.GalaxyViewModes;
+using SkiaSharp.Views.Desktop;
+using Message = System.Windows.Forms.Message;
 
 namespace FrEee.UI.WinForms.Forms;
 
@@ -252,7 +252,7 @@ public partial class MainGameForm : GameForm
 		this.ShowChildForm(f);
 	}
 
-	protected override bool ProcessCmdKey(ref System.Windows.Forms.Message msg, Keys keyData)
+	protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
 	{
 		// trap tab key
 		if (keyData == Keys.Tab || keyData == (Keys.Tab | Keys.Shift))
@@ -1036,7 +1036,7 @@ public partial class MainGameForm : GameForm
 
 	private void GameForm_Load(object sender, EventArgs e)
 	{
-		try { this.Icon = new Icon(FrEee.UI.WinForms.Properties.Resources.FrEeeIcon); }
+		try { this.Icon = new Icon(Resources.FrEeeIcon); }
 		catch { }
 		this.Enabled = false;
 
@@ -1066,7 +1066,7 @@ public partial class MainGameForm : GameForm
 		LoadButtonImage(btnCommands, "Commands");
 
 		// TODO - galaxy view background image can depend on galaxy template?
-		galaxyView.BackgroundImage = Pictures.GetModImage(Path.Combine(Path.GetDirectoryName(Assembly.GetEntryAssembly().Location), "Pictures", "UI", "Map", "quadrant"));
+		galaxyView.BackgroundImage = Pictures.GetModImage(Path.Combine(Path.GetDirectoryName(Assembly.GetEntryAssembly().Location), "Pictures", "UI", "Map", "quadrant")).ToBitmap();
 
 		// set up GUI bindings to galaxy
 		SetUpGui();
@@ -1159,7 +1159,7 @@ public partial class MainGameForm : GameForm
 		if (pic != null)
 		{
 			btn.Text = "";
-			btn.Image = pic;
+			btn.Image = pic.ToBitmap();
 		}
 	}
 
@@ -1311,7 +1311,7 @@ public partial class MainGameForm : GameForm
 		Music.Play(MusicMode.Strategic, FindMusicMood());
 
 		// display empire flag
-		picEmpireFlag.Image = Game.Current.CurrentEmpire.Icon;
+		picEmpireFlag.Image = Game.Current.CurrentEmpire.Icon.ToBitmap();
 
 		// create homesystem tab
 		foreach (var tab in ListTabs().ToArray())
@@ -1651,10 +1651,10 @@ public partial class MainGameForm : GameForm
 						var img = sobj.Portrait.Resize(48);
 						img = img.DrawPopulationBars(p);
 						p.DrawStatusIcons(img);
-						il.Images.Add(img);
+						il.Images.Add(img.ToBitmap());
 					}
 					else
-						il.Images.Add(sobj.Portrait.Resize(48));
+						il.Images.Add(sobj.Portrait.Resize(48).ToBitmap());
 					item.ImageIndex = i;
 					i++;
 					lv.Items.Add(item);

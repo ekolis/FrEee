@@ -1,7 +1,7 @@
-﻿using FrEee.Modding.Abilities;
-using FrEee.Modding.Templates;
-using System;
+﻿using System;
 using System.Collections.Generic;
+using FrEee.Modding.Abilities;
+using FrEee.Modding.Templates;
 
 namespace FrEee.Modding.Loaders;
 

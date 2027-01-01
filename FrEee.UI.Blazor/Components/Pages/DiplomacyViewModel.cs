@@ -1,6 +1,5 @@
 using FrEee.Objects.Civilization;
 using FrEee.Objects.GameState;
-using FrEee.Objects.Civilization.Diplomacy.Clauses;
 
 namespace FrEee.UI.Blazor.Components.Pages;
 

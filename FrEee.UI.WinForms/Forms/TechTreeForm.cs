@@ -1,18 +1,18 @@
-﻿using FrEee.Objects.Civilization;
-using FrEee.Objects.Technology;
-using FrEee.Modding;
-using FrEee.Modding.Templates;
-using FrEee.Extensions;
-using FrEee.UI.WinForms.Controls;
-using FrEee.UI.WinForms.Interfaces;
-using FrEee.UI.WinForms.Utility.Extensions;
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using FrEee.Extensions;
+using FrEee.Modding;
+using FrEee.Modding.Templates;
+using FrEee.Objects.Civilization;
 using FrEee.Objects.GameState;
+using FrEee.Objects.Technology;
+using FrEee.UI.WinForms.Controls;
+using FrEee.UI.WinForms.Interfaces;
+using FrEee.UI.WinForms.Properties;
+using FrEee.UI.WinForms.Utility.Extensions;
 using FrEee.Vehicles;
 
 namespace FrEee.UI.WinForms.Forms;
@@ -26,7 +26,7 @@ public partial class TechTreeForm : GameForm, IBindable<IUnlockable>
 		BindItems();
 		Bind();
 
-		try { this.Icon = new Icon(FrEee.UI.WinForms.Properties.Resources.FrEeeIcon); }
+		try { this.Icon = new Icon(Resources.FrEeeIcon); }
 		catch { }
 	}
 

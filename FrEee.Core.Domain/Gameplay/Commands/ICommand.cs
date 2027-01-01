@@ -1,6 +1,6 @@
+using System.Collections.Generic;
 using FrEee.Objects.Civilization;
 using FrEee.Objects.GameState;
-using System.Collections.Generic;
 
 namespace FrEee.Gameplay.Commands;
 

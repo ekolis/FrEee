@@ -1,13 +1,13 @@
-﻿using FrEee.Modding;
-using FrEee.Utility;
-using FrEee.Serialization;
-using FrEee.Extensions;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using FrEee.Objects.GameState;
+using FrEee.Extensions;
+using FrEee.Modding;
 using FrEee.Modding.Templates;
+using FrEee.Objects.GameState;
 using FrEee.Objects.Space;
 using FrEee.Processes.Construction;
+using FrEee.Serialization;
+using FrEee.Utility;
 
 namespace FrEee.Objects.Technology;
 
@@ -159,7 +159,7 @@ public class FacilityUpgrade : IUpgradeable<FacilityUpgrade>, IPromotable, IName
 		}
 	}
 
-	public Image Icon
+	public SKBitmap Icon
 	{
 		get
 		{
@@ -167,7 +167,7 @@ public class FacilityUpgrade : IUpgradeable<FacilityUpgrade>, IPromotable, IName
 		}
 	}
 
-	public Image Portrait
+	public SKBitmap Portrait
 	{
 		get
 		{

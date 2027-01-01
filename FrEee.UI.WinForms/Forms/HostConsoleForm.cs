@@ -1,17 +1,15 @@
-using FrEee.Objects.Civilization;
-using FrEee.Processes;
-using FrEee.Utility;
-using FrEee.Serialization;
-using FrEee.UI.WinForms.Utility.Extensions;
 using System;
-using System.Data;
+using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Windows.Forms;
+using FrEee.Objects.Civilization;
 using FrEee.Objects.GameState;
-using FrEee.Vehicles;
+using FrEee.UI.WinForms.Properties;
+using FrEee.UI.WinForms.Utility.Extensions;
+using FrEee.Utility;
 
 namespace FrEee.UI.WinForms.Forms;
 
@@ -25,7 +23,7 @@ public partial class HostConsoleForm : GameForm
 	{
 		InitializeComponent();
 
-		try { this.Icon = new Icon(FrEee.UI.WinForms.Properties.Resources.FrEeeIcon); }
+		try { this.Icon = new Icon(Resources.FrEeeIcon); }
 		catch { }
 
 		Bind();
@@ -137,9 +135,9 @@ public partial class HostConsoleForm : GameForm
 			emp.IsPlayerEmpire = !emp.IsPlayerEmpire;
 			//ensure that the AI can actually do stuff by turning on all the ministers, or turn them off if the player is taking over. 
 			if (emp.IsPlayerEmpire)
-				emp.EnabledMinisters = new SafeDictionary<string, System.Collections.Generic.ICollection<string>>();
+				emp.EnabledMinisters = new SafeDictionary<string, ICollection<string>>();
 			else
-				emp.EnabledMinisters = emp.AI?.MinisterNames ?? new SafeDictionary<string, System.Collections.Generic.ICollection<string>>(); 
+				emp.EnabledMinisters = emp.AI?.MinisterNames ?? new SafeDictionary<string, ICollection<string>>(); 
 			var saveStatus = new Status { Message = "Initializing" };
 			var t = new Thread(new ThreadStart(() =>
 			{

@@ -1,14 +1,14 @@
-﻿using FrEee.Serialization;
-using FrEee.Extensions;
-using FrEee.UI.WinForms.Interfaces;
-using FrEee.UI.WinForms.Utility.Extensions;
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
+using FrEee.Extensions;
 using FrEee.Objects.GameState;
 using FrEee.Persistence;
+using FrEee.UI.WinForms.Interfaces;
+using FrEee.UI.WinForms.Properties;
+using FrEee.UI.WinForms.Utility.Extensions;
 
 namespace FrEee.UI.WinForms.Forms;
 
@@ -17,7 +17,7 @@ public partial class EditorForm : GameForm, IBindable<object>
 	public EditorForm(object root, Func<bool> save, Func<bool> cancel)
 	{
 		InitializeComponent();
-		try { this.Icon = new Icon(FrEee.UI.WinForms.Properties.Resources.FrEeeIcon); }
+		try { this.Icon = new Icon(Resources.FrEeeIcon); }
 		catch { }
 		Bind(root);
 		this.save = save;

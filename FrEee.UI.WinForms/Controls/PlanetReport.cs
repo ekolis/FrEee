@@ -1,17 +1,18 @@
-using FrEee.Objects.Civilization;
-using FrEee.Objects.Space;
-using FrEee.Utility;
-using FrEee.Extensions;
-using FrEee.UI.WinForms.Interfaces;
-using FrEee.UI.WinForms.Utility.Extensions;
 using System;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
-using FrEee.Objects.GameState;
-using FrEee.Modding.Templates;
-using FrEee.Modding.Abilities;
+using FrEee.Extensions;
 using FrEee.Gameplay.Commands.Orders;
+using FrEee.Modding.Abilities;
+using FrEee.Modding.Templates;
+using FrEee.Objects.Civilization;
+using FrEee.Objects.GameState;
+using FrEee.Objects.Space;
+using FrEee.UI.WinForms.Interfaces;
+using FrEee.UI.WinForms.Utility.Extensions;
+using FrEee.Utility;
+using SkiaSharp.Views.Desktop;
 
 namespace FrEee.UI.WinForms.Controls;
 
@@ -73,10 +74,10 @@ public partial class PlanetReport : UserControl, IBindable<Planet>
 				gameTabControl1.TabPages.Remove(pageOrders);
 			}
 
-			picOwnerFlag.Image = Planet.Owner == null ? null : Planet.Owner.Icon;
-			picPortrait.Image = Planet.Portrait;
-			Planet.DrawPopulationBars(picPortrait.Image, 128);
-			Planet.DrawStatusIcons(picPortrait.Image);
+			picOwnerFlag.Image = Planet.Owner?.Icon.ToBitmap();
+			picPortrait.Image = Planet.Portrait.ToBitmap();
+			Planet.DrawPopulationBars(Planet.Portrait, 128);
+			Planet.DrawStatusIcons(Planet.Portrait);
 
 			txtAge.Text = Planet.Timestamp.GetMemoryAgeDescription();
 			txtAge.BackColor = txtAge.Text == "Current" ? Color.Transparent : Color.FromArgb(64, 64, 0);
@@ -235,7 +236,7 @@ public partial class PlanetReport : UserControl, IBindable<Planet>
 		}
 	}
 
-	private void picPortrait_Click(object sender, System.EventArgs e)
+	private void picPortrait_Click(object sender, EventArgs e)
 	{
 		picPortrait.ShowFullSize(Planet.Name);
 	}

@@ -1,18 +1,19 @@
-using FrEee.Objects.Civilization;
-using FrEee.Objects.Space;
-using FrEee.Utility;
-using FrEee.Extensions;
-using FrEee.UI.WinForms.Interfaces;
-using FrEee.UI.WinForms.Utility.Extensions;
 using System;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
-using FrEee.Objects.Civilization.Orders;
-using FrEee.Modding.Abilities;
+using FrEee.Extensions;
 using FrEee.Gameplay.Commands.Orders;
+using FrEee.Modding.Abilities;
+using FrEee.Objects.Civilization;
+using FrEee.Objects.Civilization.Orders;
+using FrEee.Objects.Space;
+using FrEee.UI.WinForms.Interfaces;
+using FrEee.UI.WinForms.Utility.Extensions;
+using FrEee.Utility;
 using FrEee.Vehicles;
 using FrEee.Vehicles.Types;
+using SkiaSharp.Views.Desktop;
 
 namespace FrEee.UI.WinForms.Controls;
 
@@ -49,8 +50,8 @@ public partial class FleetReport : UserControl, IBindable<Fleet>
 		else
 		{
 			// pictures
-			picOwnerFlag.Image = Fleet.Owner.Icon;
-			picPortrait.Image = Fleet.Portrait;
+			picOwnerFlag.Image = Fleet.Owner.Icon.ToBitmap();
+			picPortrait.Image = Fleet.Portrait.ToBitmap();
 
 			// timestamp
 			txtAge.Text = Fleet.Timestamp.GetMemoryAgeDescription();
@@ -128,7 +129,7 @@ public partial class FleetReport : UserControl, IBindable<Fleet>
 		ResumeLayout();
 	}
 
-	private void btnClearOrders_Click(object sender, System.EventArgs e)
+	private void btnClearOrders_Click(object sender, EventArgs e)
 	{
 		foreach (var order in Fleet.Orders.ToArray())
 		{
@@ -154,7 +155,7 @@ public partial class FleetReport : UserControl, IBindable<Fleet>
 		}
 	}
 
-	private void btnDeleteOrder_Click(object sender, System.EventArgs e)
+	private void btnDeleteOrder_Click(object sender, EventArgs e)
 	{
 		var order = (IOrder)lstOrdersDetail.SelectedItem;
 		if (order != null)
@@ -181,7 +182,7 @@ public partial class FleetReport : UserControl, IBindable<Fleet>
 		}
 	}
 
-	private void btnOrderGoesDown_Click(object sender, System.EventArgs e)
+	private void btnOrderGoesDown_Click(object sender, EventArgs e)
 	{
 		var order = (IOrder)lstOrdersDetail.SelectedItem;
 		if (order != null && Fleet.Orders.IndexOf(order) < Fleet.Orders.Count - 1)
@@ -196,7 +197,7 @@ public partial class FleetReport : UserControl, IBindable<Fleet>
 		}
 	}
 
-	private void btnOrderGoesUp_Click(object sender, System.EventArgs e)
+	private void btnOrderGoesUp_Click(object sender, EventArgs e)
 	{
 		var order = (IOrder)lstOrdersDetail.SelectedItem;
 		if (order != null && Fleet.Orders.IndexOf(order) > 0)
@@ -213,7 +214,7 @@ public partial class FleetReport : UserControl, IBindable<Fleet>
 			OrdersChanged();
 	}
 
-	private void btnOrderToBottom_Click(object sender, System.EventArgs e)
+	private void btnOrderToBottom_Click(object sender, EventArgs e)
 	{
 		var order = (IOrder)lstOrdersDetail.SelectedItem;
 		if (order != null)
@@ -229,7 +230,7 @@ public partial class FleetReport : UserControl, IBindable<Fleet>
 		}
 	}
 
-	private void btnOrderToTop_Click(object sender, System.EventArgs e)
+	private void btnOrderToTop_Click(object sender, EventArgs e)
 	{
 		var order = (IOrder)lstOrdersDetail.SelectedItem;
 		if (order != null)

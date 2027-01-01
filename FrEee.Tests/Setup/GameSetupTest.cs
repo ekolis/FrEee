@@ -1,7 +1,6 @@
 ﻿using FrEee.Modding;
 using FrEee.Modding.Loaders;
 using FrEee.Objects.GameState;
-using FrEee.Processes.Setup;
 using FrEee.Utility;
 using NUnit.Framework;
 

@@ -1,9 +1,11 @@
-using FrEee.Objects.Space;
-using FrEee.Extensions;
-using FrEee.UI.WinForms.Interfaces;
+using System;
 using System.Drawing;
 using System.Windows.Forms;
+using FrEee.Extensions;
 using FrEee.Modding.Abilities;
+using FrEee.Objects.Space;
+using FrEee.UI.WinForms.Interfaces;
+using SkiaSharp.Views.Desktop;
 
 namespace FrEee.UI.WinForms.Controls;
 
@@ -44,7 +46,7 @@ public partial class StormReport : UserControl, IBindable<Storm>
 		{
 			Visible = true;
 
-			picPortrait.Image = Storm.Portrait;
+			picPortrait.Image = Storm.Portrait.ToBitmap();
 
 			txtAge.Text = Storm.Timestamp.GetMemoryAgeDescription();
 			txtAge.BackColor = txtAge.Text == "Current" ? Color.Transparent : Color.FromArgb(64, 64, 0);
@@ -65,7 +67,7 @@ public partial class StormReport : UserControl, IBindable<Storm>
 		Bind();
 	}
 
-	private void picPortrait_Click(object sender, System.EventArgs e)
+	private void picPortrait_Click(object sender, EventArgs e)
 	{
 		picPortrait.ShowFullSize(Storm.Name);
 	}

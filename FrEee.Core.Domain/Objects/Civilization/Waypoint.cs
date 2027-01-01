@@ -1,9 +1,9 @@
-﻿using FrEee.Objects.Civilization.Orders;
+﻿using System.Collections.Generic;
+using System.Linq;
+using FrEee.Objects.Civilization.Orders;
 using FrEee.Objects.GameState;
 using FrEee.Objects.Space;
 using FrEee.Serialization;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace FrEee.Objects.Civilization;
 

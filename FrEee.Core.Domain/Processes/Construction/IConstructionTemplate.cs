@@ -2,6 +2,7 @@
 using FrEee.Objects.GameState;
 using FrEee.Objects.Technology;
 using FrEee.Utility;
+
 namespace FrEee.Processes.Construction;
 
 /// <summary>

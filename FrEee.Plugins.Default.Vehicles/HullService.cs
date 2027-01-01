@@ -1,11 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.ComponentModel.Composition;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using FrEee.Plugins.Default.Vehicles.Types;
-using FrEee.Processes.Combat;
 using FrEee.Vehicles;
 using FrEee.Vehicles.Types;
 

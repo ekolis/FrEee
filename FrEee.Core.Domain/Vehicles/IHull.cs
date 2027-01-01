@@ -1,11 +1,11 @@
-﻿using FrEee.Utility;
-using System.Collections.Generic;
-using System.Drawing;
-using FrEee.Objects.GameState;
+﻿using System.Collections.Generic;
 using FrEee.Modding;
 using FrEee.Modding.Abilities;
+using FrEee.Objects.GameState;
 using FrEee.Objects.Technology;
+using FrEee.Utility;
 using FrEee.Vehicles.Types;
+using SkiaSharp;
 
 namespace FrEee.Vehicles;
 
@@ -83,9 +83,9 @@ public interface IHull : IModObject, IResearchable, IAbilityContainer, IPictoria
 	/// <returns></returns>
 	bool CanUseMount(Mount m);
 
-	Image GetIcon(string shipsetPath);
+	SKBitmap GetPortrait(string shipsetPath);
 
-	Image GetPortrait(string shipsetPath);
+	SKBitmap GetIcon(string shipsetPath);
 }
 
 /// <summary>

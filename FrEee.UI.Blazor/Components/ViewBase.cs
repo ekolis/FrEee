@@ -12,13 +12,22 @@ namespace FrEee.UI.Blazor.Components;
 /// <typeparam name="TVM"></typeparam>
 public class ViewBase<TVM>
 	: ComponentBase
-	where TVM : ViewModelBase, new()
+	where TVM : ViewModelBase
 {
+	public ViewBase() : this(null)
+	{
+	}
+
+	public ViewBase(TVM? viewModel)
+	{
+		VM =  viewModel ?? Activator.CreateInstance<TVM>();
+	}
+	
 	/// <summary>
 	/// The view model for this view.
 	/// </summary>
 	[Parameter]
-	public TVM VM { get; set; } = new();
+	public TVM VM { get; set; }
 	
 	[Inject]
 	public NavigationManager Navigation { get; set; }

@@ -1,17 +1,16 @@
-﻿using FrEee.Objects.Civilization;
-using FrEee.Utility;
-using FrEee.Extensions;
-using FrEee.UI.WinForms.Utility.Extensions;
-using System;
-using System.Data;
+﻿using System;
 using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using FrEee.Extensions;
+using FrEee.Gameplay.Commands.Messages;
+using FrEee.Objects.Civilization;
 using FrEee.Objects.Civilization.Diplomacy.Messages;
 using FrEee.Objects.GameState;
-using FrEee.Gameplay.Commands;
-using FrEee.Gameplay.Commands.Messages;
+using FrEee.UI.WinForms.Properties;
+using FrEee.UI.WinForms.Utility.Extensions;
+using FrEee.Utility;
 
 namespace FrEee.UI.WinForms.Forms;
 
@@ -20,7 +19,7 @@ public partial class EmpireListForm : GameForm
 	public EmpireListForm()
 	{
 		InitializeComponent();
-		try { base.Icon = new Icon(FrEee.UI.WinForms.Properties.Resources.FrEeeIcon); }
+		try { base.Icon = new Icon(Resources.FrEeeIcon); }
 		catch { }
 		BindEmpires();
 	}

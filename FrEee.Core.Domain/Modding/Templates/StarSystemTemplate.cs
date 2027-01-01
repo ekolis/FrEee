@@ -1,12 +1,12 @@
-﻿using FrEee.Objects.Space;
-using FrEee.Modding.StellarObjectLocations;
-using FrEee.Utility;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
-using FrEee.Objects.GameState;
 using FrEee.Modding.Abilities;
+using FrEee.Modding.StellarObjectLocations;
+using FrEee.Objects.GameState;
+using FrEee.Objects.Space;
+using FrEee.Utility;
 
 namespace FrEee.Modding.Templates;
 

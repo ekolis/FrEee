@@ -3,14 +3,16 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Linq;
-using FrEee.Objects.Civilization;
-using FrEee.Modding;
-using FrEee.Modding.Templates;
-using FrEee.Utility;
-using FrEee.Serialization;
 using FrEee.Extensions;
-using FrEee.Objects.GameState;
+using FrEee.Modding;
 using FrEee.Modding.Abilities;
+using FrEee.Modding.Templates;
+using FrEee.Objects.Civilization;
+using FrEee.Objects.GameState;
+using FrEee.Objects.LogMessages;
+using FrEee.Serialization;
+using FrEee.Utility;
+using SkiaSharp;
 
 namespace FrEee.Objects.Space;
 
@@ -45,7 +47,7 @@ public class StarSystem : IReferrable, IPictorial, IFoggable, ICommonAbilityObje
 		get { return AbilityTargets.StarSystem; }
 	}
 
-	public Image BackgroundImage
+	public SKBitmap BackgroundImage
 	{
 		get
 		{
@@ -104,12 +106,12 @@ public class StarSystem : IReferrable, IPictorial, IFoggable, ICommonAbilityObje
 	/// </summary>
 	public ICollection<Empire> ExploredByEmpires { get; private set; }
 
-	public Image Icon
+	public SKBitmap Icon
 	{
 		get { return BackgroundImage; }
 	}
 
-	public Image Icon32 => Icon.Resize(32);
+	public SKBitmap Icon32 => Icon.Resize(32);
 
 	public IEnumerable<string> IconPaths
 	{
@@ -179,7 +181,7 @@ public class StarSystem : IReferrable, IPictorial, IFoggable, ICommonAbilityObje
 		}
 	}
 
-	public Image Portrait
+	public SKBitmap Portrait
 	{
 		get { return BackgroundImage; }
 	}
@@ -404,7 +406,7 @@ public class StarSystem : IReferrable, IPictorial, IFoggable, ICommonAbilityObje
 		if (e != null && !ExploredByEmpires.Contains(e))
 		{
 			ExploredByEmpires.Add(e);
-			e.RecordLog(this, $"We have explored the {Name} system.", LogMessages.LogMessageType.Generic);
+			e.RecordLog(this, $"We have explored the {Name} system.", LogMessageType.Generic);
 		}
 	}
 }

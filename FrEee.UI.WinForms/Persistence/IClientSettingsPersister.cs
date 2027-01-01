@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using FrEee.Plugins;
+﻿using FrEee.Plugins;
 using FrEee.UI.WinForms.Objects;
 
 namespace FrEee.UI.WinForms.Persistence;

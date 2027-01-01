@@ -1,10 +1,11 @@
-﻿using FrEee.Utility;
-using FrEee.Extensions;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
+using FrEee.Extensions;
 using FrEee.Objects.GameState;
+using FrEee.Utility;
+using SkiaSharp;
 
 namespace FrEee.Processes.Combat;
 
@@ -24,7 +25,7 @@ public abstract class WeaponDisplayEffect : IPictorial
     /// </summary>
     public abstract Point GlobalSpriteOffset { get; }
 
-    public Image GlobalSpriteSheet
+    public SKBitmap GlobalSpriteSheet
     {
         get
         {
@@ -37,12 +38,12 @@ public abstract class WeaponDisplayEffect : IPictorial
     /// </summary>
     public abstract string GlobalSpriteSheetName { get; }
 
-    public Image Icon
+    public SKBitmap Icon
     {
         get { return GetIcon(null); }
     }
 
-    public Image Icon32 => Icon.Resize(32);
+    public SKBitmap Icon32 => Icon.Resize(32);
 
     public IEnumerable<string> IconPaths
     {
@@ -59,7 +60,7 @@ public abstract class WeaponDisplayEffect : IPictorial
     /// </summary>
     public string Name { get; set; }
 
-    public Image Portrait
+    public SKBitmap Portrait
     {
         get { return Icon; }
     }
@@ -87,7 +88,7 @@ public abstract class WeaponDisplayEffect : IPictorial
     /// </summary>
     public abstract Size SpriteSize { get; }
 
-    public Image GetIcon(string shipset)
+    public SKBitmap GetIcon(string shipset)
     {
         // see if we have a positive number to use a sprite sheet
         int index = 0;
@@ -97,7 +98,7 @@ public abstract class WeaponDisplayEffect : IPictorial
         {
             // use sprite sheets
             var shipsetSpriteSheet = LoadShipsetSpriteSheet(shipset);
-            Image spriteSheet;
+            SKBitmap spriteSheet;
             Point offset;
             if (shipsetSpriteSheet != null)
             {
@@ -138,7 +139,7 @@ public abstract class WeaponDisplayEffect : IPictorial
         }
     }
 
-    public Image LoadShipsetSpriteSheet(string shipset)
+    public SKBitmap LoadShipsetSpriteSheet(string shipset)
     {
         return Pictures.GetModImage(Path.Combine("Pictures", "Races", shipset, ShipsetSpriteSheetName));
     }

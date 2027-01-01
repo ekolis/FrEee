@@ -1,10 +1,10 @@
-﻿using FrEee.Objects.Civilization;
-using FrEee.Extensions;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using FrEee.Extensions;
+using FrEee.Objects.Civilization;
 
 namespace FrEee.UI.WinForms.Controls;
 

@@ -1,13 +1,9 @@
 @attribute [Route(PagePaths.MainGame)]
-@using FrEee.UI.Blazor.Components
-@using FrEee.Objects.Civilization
-@using FrEee.Objects.Space
 @using FrEee.UI.Blazor.Components.Reports
-@using FrEee.Vehicles.Types
 @inherits PageBase<MainGameViewModel>
 
 <div class="main-game-screen"
-     style="background-color: black; color: white; width: 100%; min-height: 100vh; display: flex; flex-direction: column; overflow: hidden;">
+     style="background-color: black; color: white; width: 100%; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden;">
     <!-- Top Resource & Navigation Bar -->
     <div
         style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 12px; background-color: #0b0b0b; border-bottom: 1px solid cornflowerblue;">
@@ -79,21 +75,16 @@
             </section>
         </div>
 
-        <div
-            style="border-left: 1px solid cornflowerblue; background-color: #0d0d0d; padding: 8px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto;">
+        <div style="border-left: 1px solid cornflowerblue; background-color: #0d0d0d; padding: 8px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; max-width: 100%">
             <section style="border: 1px solid #333; min-height: 150px; display: flex; flex-direction: column;">
-                <div
-                    style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 8px; border-bottom: 1px solid #333;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 8px; border-bottom: 1px solid #333;">
                     <strong style="color: cornflowerblue;">Galaxy Map</strong>
                     <select class="form-select form-select-sm bg-dark text-white border-secondary" disabled
                             style="width: auto;">
                         <option>View Mode</option>
                     </select>
                 </div>
-                <div
-                    style="flex: 1; min-height: 95px; display: flex; align-items: center; justify-content: center; color: #666; font-style: italic;">
-                    Galaxy map display is not connected in this view.
-                </div>
+                <GalaxyMap VM="VM.GalaxyMapVM" />
             </section>
 
             <section style="border: 1px solid #333; flex: 1; padding: 6px; overflow: auto;">

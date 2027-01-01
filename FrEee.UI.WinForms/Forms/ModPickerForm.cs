@@ -1,9 +1,4 @@
-﻿using FrEee.Modding;
-using FrEee.Modding.Loaders;
-using FrEee.Utility;
-using FrEee.Extensions;
-using FrEee.UI.WinForms.Utility.Extensions;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
@@ -12,6 +7,13 @@ using System.Linq;
 using System.Reflection;
 using System.Threading;
 using System.Windows.Forms;
+using FrEee.Extensions;
+using FrEee.Modding;
+using FrEee.Modding.Loaders;
+using FrEee.UI.WinForms.Properties;
+using FrEee.UI.WinForms.Utility.Extensions;
+using FrEee.Utility;
+using SkiaSharp;
 
 namespace FrEee.UI.WinForms.Forms;
 
@@ -41,7 +43,7 @@ public partial class ModPickerForm : GameForm
 		lstMods.Initialize(32, 32);
 		foreach (var info in modinfos)
 		{
-			Image img;
+			SKBitmap img;
 			if (info.Folder == null)
 				img = Pictures.GetCachedImage("MODICON");
 			else
@@ -49,7 +51,7 @@ public partial class ModPickerForm : GameForm
 			lstMods.AddItemWithImage(null, info.Name, info, img);
 		}
 
-		try { this.Icon = new Icon(FrEee.UI.WinForms.Properties.Resources.FrEeeIcon); } catch { }
+		try { this.Icon = new Icon(Resources.FrEeeIcon); } catch { }
 	}
 
 	public string ModPath { get; private set; }

@@ -1,21 +1,20 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
-using System.IO;
 using System.Linq;
+using FrEee.Extensions;
+using FrEee.Modding;
+using FrEee.Modding.Abilities;
+using FrEee.Modding.Templates;
 using FrEee.Objects.Civilization;
+using FrEee.Objects.Civilization.Diplomacy;
+using FrEee.Objects.GameState;
 using FrEee.Objects.Space;
 using FrEee.Objects.Technology;
 using FrEee.Objects.VictoryConditions;
-using FrEee.Modding;
-using FrEee.Modding.Templates;
-using FrEee.Utility;
-using FrEee.Serialization;
-using FrEee.Extensions;
-using FrEee.Objects.GameState;
-using FrEee.Objects.Civilization.Diplomacy;
 using FrEee.Processes.Setup.WarpPointPlacementStrategies;
-using FrEee.Modding.Abilities;
+using FrEee.Serialization;
+using FrEee.Utility;
 
 namespace FrEee.Processes.Setup;
 

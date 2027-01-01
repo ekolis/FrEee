@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using FrEee.Extensions;
@@ -63,7 +64,7 @@ public class ReferenceList<TRef, T> : IList<T>, IReferenceEnumerable, IPromotabl
 		return list.Select(x => x.Value).GetEnumerator();
 	}
 
-	System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator()
+	IEnumerator IEnumerable.GetEnumerator()
 	{
 		return GetEnumerator();
 	}

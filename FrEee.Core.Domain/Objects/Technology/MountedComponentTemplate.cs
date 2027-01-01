@@ -1,18 +1,18 @@
-using FrEee.Objects.Civilization;
-using FrEee.Processes.Combat;
-using FrEee.Modding;
-using FrEee.Modding.Templates;
-using FrEee.Utility;
-using FrEee.Serialization;
-using FrEee.Extensions;
 using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Linq;
-using FrEee.Objects.GameState;
+using FrEee.Extensions;
+using FrEee.Modding;
 using FrEee.Modding.Abilities;
+using FrEee.Modding.Templates;
+using FrEee.Objects.Civilization;
+using FrEee.Objects.GameState;
 using FrEee.Objects.Space;
+using FrEee.Processes.Combat;
+using FrEee.Serialization;
+using FrEee.Utility;
 using FrEee.Vehicles;
+using SkiaSharp;
 
 namespace FrEee.Objects.Technology;
 
@@ -126,11 +126,13 @@ public class MountedComponentTemplate : ITemplate<Component>, INamed, IAbilityOb
 	}
 
 	[DoNotSerialize]
-	public Image Icon
+	public SKBitmap Icon
 	{
 		get
 		{
-			var icon = (Image)ComponentTemplate.Icon.Clone();
+			var icon = ComponentTemplate.Icon.Copy();
+			// TODO: draw mount abbreviation
+			/*
 			var g = Graphics.FromImage(icon);
 			var font = new Font(FontFamily.GenericSansSerif, 9, FontStyle.Regular);
 			var brush = Brushes.White;
@@ -139,11 +141,12 @@ public class MountedComponentTemplate : ITemplate<Component>, INamed, IAbilityOb
 			sf.LineAlignment = StringAlignment.Far;
 			if (Mount != null)
 				g.DrawString(Mount.Code, font, brush, new Point(0, 32), sf);
+			*/
 			return icon;
 		}
 	}
 
-	public Image Icon32 => Icon.Resize(32);
+	public SKBitmap Icon32 => Icon.Resize(32);
 
 	public IEnumerable<string> IconPaths
 	{
@@ -229,7 +232,7 @@ public class MountedComponentTemplate : ITemplate<Component>, INamed, IAbilityOb
 	}
 
 	[DoNotSerialize]
-	public Image Portrait
+	public SKBitmap Portrait
 	{
 		get
 		{

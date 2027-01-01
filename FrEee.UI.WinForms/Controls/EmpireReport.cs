@@ -1,6 +1,7 @@
-﻿using FrEee.Objects.Civilization;
+﻿using System.Windows.Forms;
+using FrEee.Objects.Civilization;
 using FrEee.UI.WinForms.Interfaces;
-using System.Windows.Forms;
+using SkiaSharp.Views.Desktop;
 
 namespace FrEee.UI.WinForms.Controls;
 
@@ -39,8 +40,8 @@ public partial class EmpireReport : UserControl, IBindable<Empire>
 		else
 		{
 			gameTabControl1.Visible = true;
-			picPortrait.Image = Empire.Portrait;
-			picInsignia.Image = Empire.Icon;
+			picPortrait.Image = Empire.Portrait.ToBitmap();
+			picInsignia.Image = Empire.Icon.ToBitmap();
 			txtName.Text = Empire.Name;
 			txtLeader.Text = Empire.LeaderName;
 			txtPortrait.Text = Empire.LeaderPortraitName;

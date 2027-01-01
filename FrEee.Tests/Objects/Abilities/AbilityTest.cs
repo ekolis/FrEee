@@ -1,6 +1,5 @@
 using System.Drawing;
 using FrEee.Extensions;
-using FrEee.Modding;
 using FrEee.Modding.Abilities;
 using FrEee.Modding.Templates;
 using FrEee.Objects.Civilization;

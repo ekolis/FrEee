@@ -1,22 +1,20 @@
-using FrEee.Objects.Civilization;
-using FrEee.Objects.Technology;
-using FrEee.Modding;
-using FrEee.Modding.Templates;
-using FrEee.Utility;
-using FrEee.Serialization;
-using FrEee.Extensions;
 using System;
 using System.Collections.Generic;
-using System.Drawing;
-using System.IO;
 using System.Linq;
+using FrEee.Extensions;
+using FrEee.Modding;
+using FrEee.Modding.Abilities;
+using FrEee.Objects.Civilization;
 using FrEee.Objects.Civilization.CargoStorage;
 using FrEee.Objects.Civilization.Orders;
 using FrEee.Objects.GameState;
+using FrEee.Objects.Technology;
 using FrEee.Processes.Combat;
-using FrEee.Modding.Abilities;
-using FrEee.Vehicles.Types;
 using FrEee.Processes.Construction;
+using FrEee.Serialization;
+using FrEee.Utility;
+using FrEee.Vehicles.Types;
+using SkiaSharp;
 
 namespace FrEee.Objects.Space;
 
@@ -245,11 +243,11 @@ public class Planet : StellarObject, ITemplate<Planet>, IOrderable, ICombatSpace
 		get { return Colony == null ? 0 : (Colony.Facilities.Sum(f => f.Hitpoints) + (int)(Colony.Population.Sum(kvp => kvp.Value) * Mod.Current.Settings.PopulationHitpoints) + Cargo.HullHitpoints); }
 	}
 
-	public override Image Icon
+	public override SKBitmap Icon
 	{
 		get
 		{
-			var icon = (Image)base.Icon.Clone();
+			var icon = base.Icon.Copy();
 			DrawPopulationBars(icon);
 			return icon;
 		}
@@ -704,8 +702,10 @@ public class Planet : StellarObject, ITemplate<Planet>, IOrderable, ICombatSpace
 	/// Make sure not to draw on an original; make a copy first!
 	/// </summary>
 	/// <param name="img"></param>
-	public void DrawPopulationBars(Image img, int? expectedSize = null)
+	public void DrawPopulationBars(SKBitmap img, int? expectedSize = null)
 	{
+		// TODO: draw bars using SkiaSharp
+		/*
 		if (Colony != null)
 		{
 			// draw population bar
@@ -733,6 +733,7 @@ public class Planet : StellarObject, ITemplate<Planet>, IOrderable, ICombatSpace
 			if (pop > MaxPopulation * 2 / 3)
 				g.FillRectangle(brush, rect);
 		}
+		*/
 	}
 
 	/// <summary>
@@ -744,8 +745,13 @@ public class Planet : StellarObject, ITemplate<Planet>, IOrderable, ICombatSpace
 	/// * Red for other colonizable planets.
 	/// </summary>
 	/// <param name="pic"></param>
-	public void DrawStatusIcons(Image pic)
+	/// <remarks>
+	/// TODO: move this to a view model
+	/// </remarks>
+	public void DrawStatusIcons(SKBitmap pic)
 	{
+		// TODO: draw status icons using SkiaSharp
+		/*
 		var g = Graphics.FromImage(pic);
 		var sizeFactor = 1f / 4f;
 		var leftovers = 1f - sizeFactor;
@@ -773,6 +779,7 @@ public class Planet : StellarObject, ITemplate<Planet>, IOrderable, ICombatSpace
 			g.DrawEllipse(new Pen(brush), pic.Width * leftovers - 1, 0, pic.Width * sizeFactor, pic.Height * sizeFactor);
 			g.FillEllipse(brush, pic.Width * (leftovers + sizeFactor / 4f) - 1, pic.Width * sizeFactor / 4f, pic.Width * sizeFactor / 2f, pic.Height * sizeFactor / 2f);
 		}
+		*/
 	}
 
 	public bool ExecuteOrders() => this.ExecuteMobileSpaceObjectOrders();

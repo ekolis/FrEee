@@ -1,10 +1,12 @@
-using FrEee.Objects.Space;
-using FrEee.Utility;
-using FrEee.Extensions;
-using FrEee.UI.WinForms.Interfaces;
+using System;
 using System.Drawing;
 using System.Windows.Forms;
+using FrEee.Extensions;
 using FrEee.Modding.Abilities;
+using FrEee.Objects.Space;
+using FrEee.UI.WinForms.Interfaces;
+using FrEee.Utility;
+using SkiaSharp.Views.Desktop;
 
 namespace FrEee.UI.WinForms.Controls;
 
@@ -50,7 +52,7 @@ public partial class AsteroidFieldReport : UserControl, IBindable<AsteroidField>
 		{
 			Visible = true;
 
-			picPortrait.Image = AsteroidField.Portrait;
+			picPortrait.Image = AsteroidField.Portrait.ToBitmap();
 			txtAge.Text = AsteroidField.Timestamp.GetMemoryAgeDescription();
 			txtAge.BackColor = txtAge.Text == "Current" ? Color.Transparent : Color.FromArgb(64, 64, 0);
 
@@ -71,7 +73,7 @@ public partial class AsteroidFieldReport : UserControl, IBindable<AsteroidField>
 		ResumeLayout();
 	}
 
-	private void picPortrait_Click(object sender, System.EventArgs e)
+	private void picPortrait_Click(object sender, EventArgs e)
 	{
 		picPortrait.ShowFullSize(AsteroidField.Name);
 	}

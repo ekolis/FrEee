@@ -1,11 +1,11 @@
-﻿using FrEee.Objects.Technology;
-using FrEee.Modding;
-using FrEee.Extensions;
-using System;
-using System.Data;
+﻿using System;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using FrEee.Extensions;
+using FrEee.Modding;
+using FrEee.Objects.Technology;
+using FrEee.UI.WinForms.Properties;
 using FrEee.Vehicles;
 
 namespace FrEee.UI.WinForms.Forms;
@@ -18,7 +18,7 @@ public partial class MountPickerForm : GameForm
 		this.hull = hull;
 		Bind();
 
-		try { this.Icon = new Icon(FrEee.UI.WinForms.Properties.Resources.FrEeeIcon); } catch { }
+		try { this.Icon = new Icon(Resources.FrEeeIcon); } catch { }
 	}
 
 	/// <summary>

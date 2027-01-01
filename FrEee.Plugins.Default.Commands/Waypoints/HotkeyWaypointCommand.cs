@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using FrEee.Extensions;
 using FrEee.Gameplay.Commands;
 using FrEee.Objects.Civilization;

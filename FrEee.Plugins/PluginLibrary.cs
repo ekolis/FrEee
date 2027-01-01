@@ -1,12 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel.Composition.Hosting;
 using System.ComponentModel.Composition;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Reflection;
+using System.ComponentModel.Composition.Hosting;
 using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.Loader;
+using SkiaSharp;
+// TODO: upgrade to MEF 2 (System.Composition)
 
 namespace FrEee.Plugins;
 
@@ -20,14 +21,26 @@ public class PluginLibrary
 	private PluginLibrary()
 	{
 		// load plugins from DLLs in Plugins folder
-		var catalog = new AggregateCatalog();
+		// we can't use DirectoryCatalog because that will call Assembly.LoadFrom
+		// instead of AssemblyLoadContext.Default.LoadFromAssemblyPath
+		// and that will prevent the plugins from finding their own dependencies
+		// which are already referenced by the main app
+		
+		// Force the host app to resolve and load the real runtime SkiaSharp assembly
+		_ = typeof(SKImageInfo).Assembly;
+		
+		var aggregateCatalog = new AggregateCatalog();
 		var pluginsDir = Path.Combine(Path.GetDirectoryName(Assembly.GetEntryAssembly()?.Location) ?? ".", "Plugins");
-		catalog.Catalogs.Add(new DirectoryCatalog(pluginsDir));
-		container = new CompositionContainer(catalog);
+		foreach (var dllName in Directory.GetFiles(pluginsDir, "*.dll"))
+		{
+			var assembly = AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.GetFullPath(dllName));
+			aggregateCatalog.Catalogs.Add(new AssemblyCatalog(assembly));
+		}
+		container = new CompositionContainer(aggregateCatalog);
 		container.ComposeParts(this);
 	}
 
-	public static PluginLibrary Instance { get; } = new PluginLibrary();
+	public static PluginLibrary Instance { get; } = new();
 
 	/// <summary>
 	/// All available plugins.
@@ -35,7 +48,7 @@ public class PluginLibrary
 	[ImportMany(typeof(IPlugin))]
 	public IEnumerable<IPlugin> All { get; private set; }
 
-	private IList<IPlugin> loaded = [];
+	private readonly IList<IPlugin> loaded = [];
 
 	/// <summary>
 	/// Any plugins that are loaded.
@@ -73,7 +86,7 @@ public class PluginLibrary
 			}
 		}
 
-		// addtional configuration for the GUI or whatever
+		// additional configuration for the GUI or whatever
 		GuiConfig = guiConfig;
 		GuiConfig?.Invoke();
 

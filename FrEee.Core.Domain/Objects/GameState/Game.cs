@@ -1,32 +1,32 @@
-using FrEee.Objects.Civilization;
-using FrEee.Objects.Civilization.Diplomacy.Clauses;
-using FrEee.Objects.Events;
-using FrEee.Objects.LogMessages;
-using FrEee.Modding;
-using FrEee.Utility;
-using FrEee.Serialization;
-using FrEee.Extensions;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using FrEee.Objects.Civilization.Orders;
-using FrEee.Objects.Space;
-using FrEee.Processes.Combat;
-using FrEee.Modding.Abilities;
-using FrEee.Processes.Setup;
-using FrEee.Modding.Scripts;
-using FrEee.Modding.Loaders;
+using FrEee.Extensions;
 using FrEee.Gameplay.Commands;
 using FrEee.Gameplay.Commands.Notes;
-using FrEee.Vehicles.Types;
-using FrEee.Processes.Construction;
-using FrEee.Persistence;
-using FrEee.Vehicles;
+using FrEee.Modding;
+using FrEee.Modding.Abilities;
+using FrEee.Modding.Loaders;
+using FrEee.Modding.Scripts;
+using FrEee.Objects.Civilization;
 using FrEee.Objects.Civilization.CargoStorage;
+using FrEee.Objects.Civilization.Diplomacy.Clauses;
 using FrEee.Objects.Civilization.Diplomacy.Messages;
+using FrEee.Objects.Civilization.Orders;
+using FrEee.Objects.Events;
+using FrEee.Objects.LogMessages;
+using FrEee.Objects.Space;
+using FrEee.Persistence;
+using FrEee.Processes.Combat;
+using FrEee.Processes.Construction;
+using FrEee.Processes.Setup;
+using FrEee.Serialization;
+using FrEee.Utility;
+using FrEee.Vehicles;
+using FrEee.Vehicles.Types;
 
 namespace FrEee.Objects.GameState;
 
@@ -376,8 +376,14 @@ public class Game
 	/// Loads a savegame from the Savegame folder.
 	/// Note that if it was renamed, it might have different game name, turn number, player number, etc. than the filename indicates.
 	/// </summary>
-	/// <param name="filename"></param>
+	/// <param name="gameID"></param>
 	/// <param name="includeGuiPlugins">Whether to load GUI plugins alongside the standard game plugins.</param>
+	public static void Load(GameID gameID, bool includeGuiPlugins = true)
+	{
+		Load(gameID.GameStateFilename, includeGuiPlugins);
+	}
+	
+	[Obsolete("Use Load(GameID, bool) instead.")]
 	public static void Load(string filename, bool includeGuiPlugins = true)
 	{
 		Current = Services.Persistence.Game.LoadFromFile(filename);
@@ -593,8 +599,8 @@ public class Game
 		}
 		r.ID = newid;
 
-		Game.Current.NewReferrables.Add(r);
-		Game.Current.RefreshReferrables();
+		Current.NewReferrables.Add(r);
+		Current.RefreshReferrables();
 
 		return newid;
 	}

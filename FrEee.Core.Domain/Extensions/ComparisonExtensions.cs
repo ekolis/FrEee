@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Globalization;
-using FrEee.Objects.GameState;
 using FrEee.Modding;
+using FrEee.Objects.GameState;
 
 namespace FrEee.Extensions;
 

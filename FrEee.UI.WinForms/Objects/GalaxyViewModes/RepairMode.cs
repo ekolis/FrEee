@@ -1,10 +1,9 @@
-﻿using FrEee.Objects.Civilization;
-using FrEee.Objects.Space;
-using FrEee.Extensions;
-using System.Drawing;
+﻿using System.Drawing;
 using System.Linq;
-using FrEee.Objects.GameState;
+using FrEee.Extensions;
 using FrEee.Modding.Abilities;
+using FrEee.Objects.Civilization;
+using FrEee.Objects.Space;
 
 namespace FrEee.UI.WinForms.Objects.GalaxyViewModes;
 

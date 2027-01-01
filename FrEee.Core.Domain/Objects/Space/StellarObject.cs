@@ -1,15 +1,15 @@
-using FrEee.Objects.Civilization;
-using FrEee.Modding;
-using FrEee.Utility;
-using FrEee.Serialization;
-using FrEee.Extensions;
 using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.IO;
-using FrEee.Objects.GameState;
+using FrEee.Extensions;
+using FrEee.Modding;
 using FrEee.Modding.Abilities;
+using FrEee.Objects.Civilization;
+using FrEee.Objects.GameState;
 using FrEee.Processes.Construction;
+using FrEee.Serialization;
+using FrEee.Utility;
+using SkiaSharp;
 
 namespace FrEee.Objects.Space;
 
@@ -111,12 +111,12 @@ public abstract class StellarObject : IStellarObject, IAbstractDataObject
 		get { return this.HasAbility("Quantum Reactor"); }
 	}
 
-	public virtual Image Icon
+	public virtual SKBitmap Icon
 	{
 		get { return Pictures.GetIcon(this); }
 	}
 
-	public Image Icon32 => Icon.Resize(32);
+	public SKBitmap Icon32 => Icon.Resize(32);
 
 	public IEnumerable<string> IconPaths
 	{
@@ -199,7 +199,7 @@ public abstract class StellarObject : IStellarObject, IAbstractDataObject
 	public string PictureName { get; set; }
 
 	[DoNotSerialize]
-	public Image Portrait
+	public SKBitmap Portrait
 	{
 		get { return Pictures.GetPortrait(this); }
 	}

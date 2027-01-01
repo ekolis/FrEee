@@ -1,10 +1,11 @@
-﻿using FrEee.Extensions;
-using FrEee.UI.WinForms.DataGridView;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
+using FrEee.Extensions;
 using FrEee.Objects.GameState;
+using FrEee.UI.WinForms.Controls;
+using FrEee.UI.WinForms.DataGridView;
 
 namespace FrEee.UI.WinForms.Forms;
 
@@ -32,7 +33,7 @@ public partial class ScoresForm : GameForm
 					s = emp.Scores[i].Value;
 				}
 			}
-			graph.Series.Add(new Controls.LineGraph.GraphSeries
+			graph.Series.Add(new LineGraph.GraphSeries
 			{
 				Name = emp.Name,
 				Color = emp.Color,
@@ -42,9 +43,10 @@ public partial class ScoresForm : GameForm
 
 		// show grid
 		grid.CurrentGridConfig = new GridConfig();
-		grid.CurrentGridConfig.Columns.Add(new GridColumnConfig("Icon", "Insignia", typeof(DataGridViewImageColumn), Color.White));
+		// TODO: restore image columns once we can convert an SKBitmap to WinForms bitmap before getting here
+		//grid.CurrentGridConfig.Columns.Add(new GridColumnConfig("Icon", "Insignia", typeof(DataGridViewImageColumn), Color.White));
 		grid.CurrentGridConfig.Columns.Add(new GridColumnConfig("Name", "Empire", typeof(DataGridViewTextBoxColumn), Color.White));
-		grid.CurrentGridConfig.Columns.Add(new GridColumnConfig("Score", "Score", typeof(DataGridViewTextBoxColumn), Color.White, DataGridView.Format.UnitsBForBillions, DataGridView.Sort.Descending));
+		grid.CurrentGridConfig.Columns.Add(new GridColumnConfig("Score", "Score", typeof(DataGridViewTextBoxColumn), Color.White, Format.UnitsBForBillions, Sort.Descending));
 		grid.Data = Game.Current.Empires;
 		grid.Initialize();
 	}

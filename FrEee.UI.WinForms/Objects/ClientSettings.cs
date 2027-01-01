@@ -1,14 +1,10 @@
-using FrEee.Objects.Civilization;
-using FrEee.Utility;
-using FrEee.Serialization;
-using FrEee.Extensions;
-using FrEee.UI.WinForms.DataGridView;
-using System;
 using System.Collections.Generic;
 using System.Drawing;
-using System.IO;
 using System.Windows.Forms;
-using FrEee.UI.WinForms.Persistence;
+using FrEee.Extensions;
+using FrEee.Objects.Civilization;
+using FrEee.UI.WinForms.DataGridView;
+using FrEee.Utility;
 
 namespace FrEee.UI.WinForms.Objects;
 
@@ -158,7 +154,8 @@ public class ClientSettings
 	{
 		var cfg = new GridConfig();
 		cfg.Name = "Alien Ships";
-		cfg.Columns.Add(colIcon.Copy());
+		// TODO: restore image columns once we can convert an SKBitmap to WinForms bitmap before getting here
+		//cfg.Columns.Add(colIcon.Copy());
 		cfg.Columns.Add(colOwner.Copy());
 		cfg.Columns.Add(colName.Copy());
 		cfg.Columns.Add(colDesign.Copy());
@@ -178,7 +175,8 @@ public class ClientSettings
 	{
 		var cfg = new GridConfig();
 		cfg.Name = "Colonies";
-		cfg.Columns.Add(colIcon.Copy());
+		// TODO: restore image columns once we can convert an SKBitmap to WinForms bitmap before getting here
+		//cfg.Columns.Add(colIcon.Copy());
 		cfg.Columns.Add(colName.Copy());
 		cfg.Columns.Add(colRole.Copy());
 		cfg.Columns.Add(colIsDomed.Copy());
@@ -201,7 +199,8 @@ public class ClientSettings
 	{
 		var cfg = new GridConfig();
 		cfg.Name = "Uncolonized";
-		cfg.Columns.Add(colIcon.Copy());
+		// TODO: restore image columns once we can convert an SKBitmap to WinForms bitmap before getting here
+		//cfg.Columns.Add(colIcon.Copy());
 		cfg.Columns.Add(colName.Copy());
 		cfg.Columns.Add(colStellarSize.Copy());
 		cfg.Columns.Add(colSurface.Copy());
@@ -218,7 +217,8 @@ public class ClientSettings
 	{
 		var cfg = new GridConfig();
 		cfg.Name = "Our Ships";
-		cfg.Columns.Add(colIcon.Copy());
+		// TODO: restore image columns once we can convert an SKBitmap to WinForms bitmap before getting here
+		//cfg.Columns.Add(colIcon.Copy());
 		cfg.Columns.Add(colName.Copy());
 		cfg.Columns.Add(colDesign.Copy());
 		cfg.Columns.Add(colRole.Copy());

@@ -1,19 +1,13 @@
-﻿using System;
-using System.Linq;
-using FrEee.Extensions;
+﻿using FrEee.Extensions;
 using FrEee.Modding;
 using FrEee.Modding.Abilities;
-using FrEee.Modding.Loaders;
 using FrEee.Modding.Templates;
 using FrEee.Objects.Civilization;
 using FrEee.Objects.Civilization.Orders;
-using FrEee.Objects.GameState;
 using FrEee.Objects.Space;
 using FrEee.Objects.Technology;
 using FrEee.Plugins.Default.Processes.Construction;
 using FrEee.Utility;
-using FrEee.Vehicles;
-using FrEee.Vehicles.Types;
 using NUnit.Framework;
 
 namespace FrEee.Processes.Construction;

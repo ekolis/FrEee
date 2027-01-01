@@ -1,9 +1,9 @@
-﻿using FrEee.Objects.Space;
-using FrEee.Modding.Templates;
-using FrEee.Utility;
-using System;
+﻿using System;
 using System.Drawing;
+using FrEee.Modding.Templates;
 using FrEee.Objects.GameState;
+using FrEee.Objects.Space;
+using FrEee.Utility;
 
 namespace FrEee.Modding.StellarObjectLocations;
 

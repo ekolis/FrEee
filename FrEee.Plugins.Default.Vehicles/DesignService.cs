@@ -2,8 +2,6 @@
 using System.Collections.Generic;
 using System.ComponentModel.Composition;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using FrEee.Extensions;
 using FrEee.Modding;
 using FrEee.Modding.Templates;
@@ -11,7 +9,6 @@ using FrEee.Objects.Civilization;
 using FrEee.Objects.GameState;
 using FrEee.Objects.Technology;
 using FrEee.Plugins.Default.Vehicles.Types;
-using FrEee.Processes.Combat;
 using FrEee.Utility;
 using FrEee.Vehicles;
 using FrEee.Vehicles.Types;

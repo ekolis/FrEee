@@ -1,15 +1,19 @@
-﻿using System.ComponentModel;
-using System.Drawing;
+﻿using FrEee.Objects.GameState;
 using FrEee.Objects.Space;
 using FrEee.UI.Blazor.Components.GalaxyMapModes;
 using FrEee.UI.Blazor.Models;
 using FrEee.Utility;
+using SkiaSharp;
 
 namespace FrEee.UI.Blazor.Components
 {
-	public class GalaxyMapViewModel : ViewModelBase
+	public class GalaxyMapViewModel(Galaxy galaxy)
+		: ViewModelBase
 	{
-		public event PropertyChangedEventHandler PropertyChanged;
+		public GalaxyMapViewModel()
+			: this(Game.Current.Galaxy)
+		{
+		}
 
 		/// <summary>
 		/// A star system has been clicked.
@@ -24,7 +28,7 @@ namespace FrEee.UI.Blazor.Components
 		/// <summary>
 		/// The current galaxy.
 		/// </summary>
-		private Galaxy Galaxy => Galaxy.Current;
+		public Galaxy Galaxy { get; } = galaxy;
 
 		/// <summary>
 		/// Any star systems in the galaxy, along with their locations.
@@ -34,7 +38,7 @@ namespace FrEee.UI.Blazor.Components
 		/// <summary>
 		/// The image to display as the background of the map.
 		/// </summary>
-		public Image? BackgroundImage { get; set; } = null;
+		public SKBitmap? BackgroundImage { get; set; } = null;
 
 		public ImageDisplayViewModel BackgroundImageVM => new() { Image = BackgroundImage };
 

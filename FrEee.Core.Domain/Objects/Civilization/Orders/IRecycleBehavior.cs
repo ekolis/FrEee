@@ -1,6 +1,6 @@
-﻿using FrEee.Objects.LogMessages;
+﻿using System.Collections.Generic;
+using FrEee.Objects.LogMessages;
 using FrEee.Objects.Space;
-using System.Collections.Generic;
 
 namespace FrEee.Objects.Civilization.Orders;
 

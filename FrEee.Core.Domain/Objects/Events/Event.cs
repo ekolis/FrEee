@@ -1,16 +1,17 @@
-﻿using FrEee.Objects.Civilization;
-using FrEee.Objects.Space;
-using FrEee.Modding;
-using FrEee.Utility;
-using FrEee.Extensions;
-using System.Collections.Generic;
-using System.Drawing;
+﻿using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
-using FrEee.Objects.GameState;
+using FrEee.Extensions;
+using FrEee.Modding;
 using FrEee.Modding.Abilities;
 using FrEee.Modding.Scripts;
+using FrEee.Objects.Civilization;
+using FrEee.Objects.GameState;
+using FrEee.Objects.LogMessages;
+using FrEee.Objects.Space;
+using FrEee.Utility;
+using SkiaSharp;
 
 namespace FrEee.Objects.Events;
 
@@ -38,13 +39,13 @@ public class Event : IPictorial
 		}
 	}
 
-	public Image Icon => Pictures.GetModImage(IconPaths.ToArray());
+	public SKBitmap Icon => Pictures.GetModImage(IconPaths.ToArray());
 
-	public Image Icon32 => Icon.Resize(32);
+	public SKBitmap Icon32 => Icon.Resize(32);
 
 	public IEnumerable<string> IconPaths => PortraitPaths;
 
-	public Image Portrait => Pictures.GetModImage(PortraitPaths.ToArray());
+	public SKBitmap Portrait => Pictures.GetModImage(PortraitPaths.ToArray());
 
 	public IEnumerable<string> PortraitPaths
 	{
@@ -80,7 +81,7 @@ public class Event : IPictorial
 			{
 				var context = new SafeDictionary<string, object>();
 				var text = m.Text.Evaluate(context);
-				emp.RecordLog(this, text, LogMessages.LogMessageType.Generic);
+				emp.RecordLog(this, text, LogMessageType.Generic);
 			}
 		}
 
@@ -148,7 +149,7 @@ public class Event : IPictorial
 			{
 				var context = new SafeDictionary<string, object>();
 				var text = m.Text.Evaluate(context);
-				emp.RecordLog(this, text, LogMessages.LogMessageType.Generic);
+				emp.RecordLog(this, text, LogMessageType.Generic);
 			}
 		}
 	}

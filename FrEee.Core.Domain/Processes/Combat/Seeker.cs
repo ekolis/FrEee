@@ -1,16 +1,16 @@
-﻿using FrEee.Objects.Civilization;
-using FrEee.Objects.Space;
-using FrEee.Objects.Technology;
-using FrEee.Modding;
-using FrEee.Utility;
-using FrEee.Serialization;
-using FrEee.Extensions;
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.IO;
 using System.Linq;
+using FrEee.Extensions;
+using FrEee.Modding;
+using FrEee.Objects.Civilization;
 using FrEee.Objects.GameState;
+using FrEee.Objects.Space;
+using FrEee.Objects.Technology;
+using FrEee.Serialization;
+using FrEee.Utility;
+using SkiaSharp;
 
 namespace FrEee.Processes.Combat;
 
@@ -97,12 +97,12 @@ public class Seeker : ICombatant
         get { return Hitpoints; }
     }
 
-    public Image Icon
+    public SKBitmap Icon
     {
         get { return Portrait; }
     }
 
-    public Image Icon32 => Icon.Resize(32);
+    public SKBitmap Icon32 => Icon.Resize(32);
 
     public IEnumerable<string> IconPaths
     {
@@ -223,7 +223,7 @@ public class Seeker : ICombatant
         }
     }
 
-    public Image Portrait
+    public SKBitmap Portrait
     {
         // TODO - custom seeker images per shipset
         get { return Pictures.GetGenericImage<Seeker>(1.0); }

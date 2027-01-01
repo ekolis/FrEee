@@ -4,7 +4,6 @@ using FrEee.Modding;
 using FrEee.Objects.Civilization;
 using FrEee.Objects.GameState;
 using FrEee.Plugins;
-using FrEee.Vehicles;
 using FrEee.Vehicles.Types;
 using NUnit.Framework;
 

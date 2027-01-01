@@ -1,9 +1,8 @@
-﻿using FrEee.Extensions;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using FrEee.Objects.Civilization.Diplomacy.Messages;
+using FrEee.Extensions;
 using FrEee.Objects.Civilization.Diplomacy.Actions;
-using FrEee.Gameplay.Commands;
+using FrEee.Objects.Civilization.Diplomacy.Messages;
 using FrEee.Utility;
 
 namespace FrEee.Objects.Civilization.Diplomacy.Clauses;

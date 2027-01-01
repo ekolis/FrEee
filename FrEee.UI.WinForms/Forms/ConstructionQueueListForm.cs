@@ -1,14 +1,16 @@
-﻿using FrEee.Objects.Civilization;
-using FrEee.Utility;
-using FrEee.Extensions;
-using FrEee.UI.WinForms.Utility.Extensions;
-using System;
+﻿using System;
 using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Windows.Forms;
+using FrEee.Extensions;
+using FrEee.Objects.Civilization;
 using FrEee.Processes.Construction;
+using FrEee.UI.WinForms.Properties;
+using FrEee.UI.WinForms.Utility.Extensions;
+using FrEee.Utility;
+using SkiaSharp.Views.Desktop;
 
 namespace FrEee.UI.WinForms.Forms;
 
@@ -18,14 +20,14 @@ public partial class ConstructionQueueListForm : GameForm
 	{
 		InitializeComponent();
 
-		try { this.Icon = new Icon(FrEee.UI.WinForms.Properties.Resources.FrEeeIcon); } catch { }
+		try { this.Icon = new Icon(Resources.FrEeeIcon); } catch { }
 
 		RateMinerals.DefaultCellStyle.ForeColor = Resource.Minerals.Color;
 		RateOrganics.DefaultCellStyle.ForeColor = Resource.Organics.Color;
 		RateRadioactives.DefaultCellStyle.ForeColor = Resource.Radioactives.Color;
 
 		// TODO - galaxy view background image can depend on galaxy template?
-		galaxyView.BackgroundImage = Pictures.GetModImage(Path.Combine(Path.GetDirectoryName(Assembly.GetEntryAssembly().Location), "Pictures", "UI", "Map", "quadrant"));
+		galaxyView.BackgroundImage = Pictures.GetModImage(Path.Combine(Path.GetDirectoryName(Assembly.GetEntryAssembly().Location), "Pictures", "UI", "Map", "quadrant")).ToBitmap();
 	}
 
 	private void BindQueueList()

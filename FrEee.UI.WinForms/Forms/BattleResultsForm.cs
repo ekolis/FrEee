@@ -1,17 +1,19 @@
-﻿using FrEee.Objects.Civilization;
-using FrEee.Objects.Space;
-using FrEee.Utility;
-using FrEee.Extensions;
-using FrEee.UI.WinForms.DataGridView;
-using FrEee.UI.WinForms.Interfaces;
-using FrEee.UI.WinForms.Utility.Extensions;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using FrEee.Extensions;
+using FrEee.Objects.Civilization;
+using FrEee.Objects.Space;
 using FrEee.Processes.Combat;
+using FrEee.UI.WinForms.DataGridView;
+using FrEee.UI.WinForms.Interfaces;
+using FrEee.UI.WinForms.Properties;
+using FrEee.UI.WinForms.Utility.Extensions;
+using FrEee.Utility;
 using FrEee.Vehicles;
+using SkiaSharp;
 
 namespace FrEee.UI.WinForms.Forms;
 
@@ -23,7 +25,7 @@ public partial class BattleResultsForm : GameForm, IBindable<IBattle>
 
 		try
 		{
-			this.Icon = new Icon(FrEee.UI.WinForms.Properties.Resources.FrEeeIcon);
+			this.Icon = new Icon(Resources.FrEeeIcon);
 		}
 		catch { }
 	}
@@ -50,9 +52,10 @@ public partial class BattleResultsForm : GameForm, IBindable<IBattle>
 		// create grid config
 		var cfg = new GridConfig();
 		cfg.Name = "Default";
-		cfg.Columns.Add(new GridColumnConfig("EmpireIcon", "Flag", typeof(DataGridViewImageColumn), Color.White, Format.Raw));
+		// TODO: restore image columns once we can convert an SKBitmap to WinForms bitmap before getting here
+		//cfg.Columns.Add(new GridColumnConfig("EmpireIcon", "Flag", typeof(DataGridViewImageColumn), Color.White, Format.Raw));
 		cfg.Columns.Add(new GridColumnConfig("EmpireName", "Empire", typeof(DataGridViewTextBoxColumn), Color.White, Format.Raw, Sort.Ascending, 1));
-		cfg.Columns.Add(new GridColumnConfig("HullIcon", "Icon", typeof(DataGridViewImageColumn), Color.White, Format.Raw));
+		//cfg.Columns.Add(new GridColumnConfig("HullIcon", "Icon", typeof(DataGridViewImageColumn), Color.White, Format.Raw));
 		cfg.Columns.Add(new GridColumnConfig("HullName", "Hull", typeof(DataGridViewTextBoxColumn), Color.White, Format.Raw));
 		cfg.Columns.Add(new GridColumnConfig("HullSize", "Size", typeof(DataGridViewTextBoxColumn), Color.White, Format.Kilotons, Sort.Descending, 2));
 		cfg.Columns.Add(new GridColumnConfig("StartCount", "Start #", typeof(DataGridViewTextBoxColumn), Color.White, Format.UnitsBForBillions));
@@ -101,7 +104,7 @@ public partial class BattleResultsForm : GameForm, IBindable<IBattle>
 	/// Gets the icon of a vehicle/design, or a generic icon if it's not a vehicle/design (e.g. if it's a planet).
 	/// </summary>
 	/// <param name="obj"></param>
-	private static Image GetHullIcon(IOwnable obj)
+	private static SKBitmap GetHullIcon(IOwnable obj)
 	{
 		if (obj is IVehicle)
 			return ((IVehicle)obj).Design.Hull.GetIcon(obj.Owner.ShipsetPath).Resize(32);
@@ -154,7 +157,7 @@ public partial class BattleResultsForm : GameForm, IBindable<IBattle>
 	private class CombatantInfo
 	{
 		public Empire Empire { get; set; }
-		public Image HullIcon { get; set; }
+		public SKBitmap HullIcon { get; set; }
 		public string HullName { get; set; }
 		public int HullSize { get; set; }
 

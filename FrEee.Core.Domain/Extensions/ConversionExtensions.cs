@@ -1,9 +1,9 @@
-using FrEee.Modding;
-using FrEee.Utility;
 using System;
 using System.Drawing;
 using System.Globalization;
 using System.Text;
+using FrEee.Modding;
+using FrEee.Utility;
 
 namespace FrEee.Extensions;
 

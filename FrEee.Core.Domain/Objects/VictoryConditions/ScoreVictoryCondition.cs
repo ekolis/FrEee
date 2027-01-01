@@ -1,6 +1,6 @@
-﻿using FrEee.Objects.Civilization;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
+using FrEee.Objects.Civilization;
 
 namespace FrEee.Objects.VictoryConditions;
 

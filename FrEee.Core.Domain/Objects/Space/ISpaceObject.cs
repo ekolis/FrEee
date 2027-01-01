@@ -2,6 +2,7 @@ using FrEee.Modding.Abilities;
 using FrEee.Objects.Civilization;
 using FrEee.Objects.GameState;
 using FrEee.Utility;
+
 namespace FrEee.Objects.Space;
 
 public interface ISpaceObject : IOwnableAbilityObject, IPictorial, IReferrable, IFoggable, INameable, ILocated

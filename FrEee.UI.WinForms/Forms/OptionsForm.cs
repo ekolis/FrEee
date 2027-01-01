@@ -1,11 +1,13 @@
-using FrEee.Objects.Civilization;
-using FrEee.UI.WinForms.Objects;
-using FrEee.UI.WinForms.Utility.Extensions;
-using FrEee.Utility;
 using System;
+using System.ComponentModel;
+using System.Drawing;
 using System.IO;
 using System.Reflection;
 using System.Windows.Forms;
+using FrEee.Objects.Civilization;
+using FrEee.UI.WinForms.Controls;
+using FrEee.UI.WinForms.Objects;
+using FrEee.Utility;
 
 namespace FrEee.UI.WinForms.Forms;
 
@@ -16,9 +18,9 @@ public partial class OptionsForm : GameForm
 		InitializeComponent();
 	}
 
-	private Controls.GameButton btnCancel;
-	private Controls.GameButton btnSave;
-	private Controls.GameButton btnSE4;
+	private GameButton btnCancel;
+	private GameButton btnSave;
+	private GameButton btnSE4;
 	private GroupBox groupBox1;
 	private Label label1;
 	private Label label2;
@@ -165,9 +167,9 @@ public partial class OptionsForm : GameForm
 		sldEffects = new TrackBar();
 		label1 = new Label();
 		sldMusic = new TrackBar();
-		btnCancel = new Controls.GameButton();
-		btnSave = new Controls.GameButton();
-		btnSE4 = new Controls.GameButton();
+		btnCancel = new GameButton();
+		btnSave = new GameButton();
+		btnSE4 = new GameButton();
 		grpPlayerInfo = new GroupBox();
 		txtWebsite = new TextBox();
 		label10 = new Label();
@@ -186,10 +188,10 @@ public partial class OptionsForm : GameForm
 		groupBox2 = new GroupBox();
 		chkQuitToMainMenu = new CheckBox();
 		btnBlazorTest = new Button();
-		((System.ComponentModel.ISupportInitialize)sldMaster).BeginInit();
+		((ISupportInitialize)sldMaster).BeginInit();
 		groupBox1.SuspendLayout();
-		((System.ComponentModel.ISupportInitialize)sldEffects).BeginInit();
-		((System.ComponentModel.ISupportInitialize)sldMusic).BeginInit();
+		((ISupportInitialize)sldEffects).BeginInit();
+		((ISupportInitialize)sldMusic).BeginInit();
 		grpPlayerInfo.SuspendLayout();
 		groupBox2.SuspendLayout();
 		SuspendLayout();
@@ -197,21 +199,21 @@ public partial class OptionsForm : GameForm
 		// sldMaster
 		// 
 		sldMaster.LargeChange = 10;
-		sldMaster.Location = new System.Drawing.Point(140, 19);
+		sldMaster.Location = new Point(140, 19);
 		sldMaster.Maximum = 100;
 		sldMaster.Name = "sldMaster";
-		sldMaster.Size = new System.Drawing.Size(213, 45);
+		sldMaster.Size = new Size(213, 45);
 		sldMaster.TabIndex = 0;
 		sldMaster.TickFrequency = 10;
 		// 
 		// label7
 		// 
 		label7.AutoSize = true;
-		label7.ForeColor = System.Drawing.Color.CornflowerBlue;
-		label7.Location = new System.Drawing.Point(6, 19);
+		label7.ForeColor = Color.CornflowerBlue;
+		label7.Location = new Point(6, 19);
 		label7.Margin = new Padding(3);
 		label7.Name = "label7";
-		label7.Size = new System.Drawing.Size(43, 15);
+		label7.Size = new Size(43, 15);
 		label7.TabIndex = 17;
 		label7.Text = "Master";
 		// 
@@ -223,10 +225,10 @@ public partial class OptionsForm : GameForm
 		groupBox1.Controls.Add(sldMusic);
 		groupBox1.Controls.Add(label7);
 		groupBox1.Controls.Add(sldMaster);
-		groupBox1.ForeColor = System.Drawing.Color.CornflowerBlue;
-		groupBox1.Location = new System.Drawing.Point(12, 319);
+		groupBox1.ForeColor = Color.CornflowerBlue;
+		groupBox1.Location = new Point(12, 319);
 		groupBox1.Name = "groupBox1";
-		groupBox1.Size = new System.Drawing.Size(359, 176);
+		groupBox1.Size = new Size(359, 176);
 		groupBox1.TabIndex = 2;
 		groupBox1.TabStop = false;
 		groupBox1.Text = "Volume";
@@ -234,11 +236,11 @@ public partial class OptionsForm : GameForm
 		// label2
 		// 
 		label2.AutoSize = true;
-		label2.ForeColor = System.Drawing.Color.CornflowerBlue;
-		label2.Location = new System.Drawing.Point(6, 121);
+		label2.ForeColor = Color.CornflowerBlue;
+		label2.Location = new Point(6, 121);
 		label2.Margin = new Padding(3);
 		label2.Name = "label2";
-		label2.Size = new System.Drawing.Size(42, 15);
+		label2.Size = new Size(42, 15);
 		label2.TabIndex = 21;
 		label2.Text = "Effects";
 		// 
@@ -246,42 +248,42 @@ public partial class OptionsForm : GameForm
 		// 
 		sldEffects.Enabled = false;
 		sldEffects.LargeChange = 10;
-		sldEffects.Location = new System.Drawing.Point(140, 121);
+		sldEffects.Location = new Point(140, 121);
 		sldEffects.Maximum = 100;
 		sldEffects.Name = "sldEffects";
-		sldEffects.Size = new System.Drawing.Size(213, 45);
+		sldEffects.Size = new Size(213, 45);
 		sldEffects.TabIndex = 2;
 		sldEffects.TickFrequency = 10;
 		// 
 		// label1
 		// 
 		label1.AutoSize = true;
-		label1.ForeColor = System.Drawing.Color.CornflowerBlue;
-		label1.Location = new System.Drawing.Point(6, 70);
+		label1.ForeColor = Color.CornflowerBlue;
+		label1.Location = new Point(6, 70);
 		label1.Margin = new Padding(3);
 		label1.Name = "label1";
-		label1.Size = new System.Drawing.Size(39, 15);
+		label1.Size = new Size(39, 15);
 		label1.TabIndex = 19;
 		label1.Text = "Music";
 		// 
 		// sldMusic
 		// 
 		sldMusic.LargeChange = 10;
-		sldMusic.Location = new System.Drawing.Point(140, 70);
+		sldMusic.Location = new Point(140, 70);
 		sldMusic.Maximum = 100;
 		sldMusic.Name = "sldMusic";
-		sldMusic.Size = new System.Drawing.Size(213, 45);
+		sldMusic.Size = new Size(213, 45);
 		sldMusic.TabIndex = 1;
 		sldMusic.TickFrequency = 10;
 		// 
 		// btnCancel
 		// 
 		btnCancel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-		btnCancel.BackColor = System.Drawing.Color.Black;
-		btnCancel.ForeColor = System.Drawing.Color.CornflowerBlue;
-		btnCancel.Location = new System.Drawing.Point(295, 585);
+		btnCancel.BackColor = Color.Black;
+		btnCancel.ForeColor = Color.CornflowerBlue;
+		btnCancel.Location = new Point(295, 585);
 		btnCancel.Name = "btnCancel";
-		btnCancel.Size = new System.Drawing.Size(75, 23);
+		btnCancel.Size = new Size(75, 23);
 		btnCancel.TabIndex = 5;
 		btnCancel.Text = "Cancel";
 		btnCancel.UseVisualStyleBackColor = false;
@@ -290,11 +292,11 @@ public partial class OptionsForm : GameForm
 		// btnSave
 		// 
 		btnSave.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-		btnSave.BackColor = System.Drawing.Color.Black;
-		btnSave.ForeColor = System.Drawing.Color.CornflowerBlue;
-		btnSave.Location = new System.Drawing.Point(214, 585);
+		btnSave.BackColor = Color.Black;
+		btnSave.ForeColor = Color.CornflowerBlue;
+		btnSave.Location = new Point(214, 585);
 		btnSave.Name = "btnSave";
-		btnSave.Size = new System.Drawing.Size(75, 23);
+		btnSave.Size = new Size(75, 23);
 		btnSave.TabIndex = 4;
 		btnSave.Text = "Save";
 		btnSave.UseVisualStyleBackColor = false;
@@ -303,11 +305,11 @@ public partial class OptionsForm : GameForm
 		// btnSE4
 		// 
 		btnSE4.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-		btnSE4.BackColor = System.Drawing.Color.Black;
-		btnSE4.ForeColor = System.Drawing.Color.CornflowerBlue;
-		btnSE4.Location = new System.Drawing.Point(12, 578);
+		btnSE4.BackColor = Color.Black;
+		btnSE4.ForeColor = Color.CornflowerBlue;
+		btnSE4.Location = new Point(12, 578);
 		btnSE4.Name = "btnSE4";
-		btnSE4.Size = new System.Drawing.Size(104, 30);
+		btnSE4.Size = new Size(104, 30);
 		btnSE4.TabIndex = 3;
 		btnSE4.Text = "Copy SE4 Assets";
 		btnSE4.UseVisualStyleBackColor = false;
@@ -330,148 +332,148 @@ public partial class OptionsForm : GameForm
 		grpPlayerInfo.Controls.Add(label5);
 		grpPlayerInfo.Controls.Add(label4);
 		grpPlayerInfo.Controls.Add(label3);
-		grpPlayerInfo.ForeColor = System.Drawing.Color.CornflowerBlue;
-		grpPlayerInfo.Location = new System.Drawing.Point(12, 12);
+		grpPlayerInfo.ForeColor = Color.CornflowerBlue;
+		grpPlayerInfo.Location = new Point(12, 12);
 		grpPlayerInfo.Name = "grpPlayerInfo";
-		grpPlayerInfo.Size = new System.Drawing.Size(359, 301);
+		grpPlayerInfo.Size = new Size(359, 301);
 		grpPlayerInfo.TabIndex = 1;
 		grpPlayerInfo.TabStop = false;
 		grpPlayerInfo.Text = "Player Info";
 		// 
 		// txtWebsite
 		// 
-		txtWebsite.Location = new System.Drawing.Point(57, 146);
+		txtWebsite.Location = new Point(57, 146);
 		txtWebsite.Name = "txtWebsite";
-		txtWebsite.Size = new System.Drawing.Size(190, 23);
+		txtWebsite.Size = new Size(190, 23);
 		txtWebsite.TabIndex = 5;
 		// 
 		// label10
 		// 
 		label10.AutoSize = true;
-		label10.ForeColor = System.Drawing.Color.CornflowerBlue;
-		label10.Location = new System.Drawing.Point(7, 149);
+		label10.ForeColor = Color.CornflowerBlue;
+		label10.Location = new Point(7, 149);
 		label10.Margin = new Padding(3);
 		label10.Name = "label10";
-		label10.Size = new System.Drawing.Size(49, 15);
+		label10.Size = new Size(49, 15);
 		label10.TabIndex = 30;
 		label10.Text = "Website";
 		// 
 		// txtNotes
 		// 
-		txtNotes.Location = new System.Drawing.Point(57, 174);
+		txtNotes.Location = new Point(57, 174);
 		txtNotes.Multiline = true;
 		txtNotes.Name = "txtNotes";
-		txtNotes.Size = new System.Drawing.Size(296, 98);
+		txtNotes.Size = new Size(296, 98);
 		txtNotes.TabIndex = 6;
 		// 
 		// txtDiscord
 		// 
-		txtDiscord.Location = new System.Drawing.Point(57, 120);
+		txtDiscord.Location = new Point(57, 120);
 		txtDiscord.Name = "txtDiscord";
-		txtDiscord.Size = new System.Drawing.Size(190, 23);
+		txtDiscord.Size = new Size(190, 23);
 		txtDiscord.TabIndex = 4;
 		// 
 		// txtIrc
 		// 
-		txtIrc.Location = new System.Drawing.Point(57, 94);
+		txtIrc.Location = new Point(57, 94);
 		txtIrc.Name = "txtIrc";
-		txtIrc.Size = new System.Drawing.Size(190, 23);
+		txtIrc.Size = new Size(190, 23);
 		txtIrc.TabIndex = 3;
 		// 
 		// txtEmail
 		// 
-		txtEmail.Location = new System.Drawing.Point(57, 68);
+		txtEmail.Location = new Point(57, 68);
 		txtEmail.Name = "txtEmail";
-		txtEmail.Size = new System.Drawing.Size(190, 23);
+		txtEmail.Size = new Size(190, 23);
 		txtEmail.TabIndex = 2;
 		// 
 		// txtPbw
 		// 
-		txtPbw.Location = new System.Drawing.Point(57, 42);
+		txtPbw.Location = new Point(57, 42);
 		txtPbw.Name = "txtPbw";
-		txtPbw.Size = new System.Drawing.Size(190, 23);
+		txtPbw.Size = new Size(190, 23);
 		txtPbw.TabIndex = 1;
 		// 
 		// txtName
 		// 
-		txtName.Location = new System.Drawing.Point(57, 16);
+		txtName.Location = new Point(57, 16);
 		txtName.Name = "txtName";
-		txtName.Size = new System.Drawing.Size(190, 23);
+		txtName.Size = new Size(190, 23);
 		txtName.TabIndex = 0;
 		// 
 		// label9
 		// 
 		label9.AutoSize = true;
-		label9.ForeColor = System.Drawing.Color.CornflowerBlue;
-		label9.Location = new System.Drawing.Point(7, 174);
+		label9.ForeColor = Color.CornflowerBlue;
+		label9.Location = new Point(7, 174);
 		label9.Margin = new Padding(3);
 		label9.Name = "label9";
-		label9.Size = new System.Drawing.Size(38, 15);
+		label9.Size = new Size(38, 15);
 		label9.TabIndex = 23;
 		label9.Text = "Notes";
 		// 
 		// label8
 		// 
 		label8.AutoSize = true;
-		label8.ForeColor = System.Drawing.Color.CornflowerBlue;
-		label8.Location = new System.Drawing.Point(6, 123);
+		label8.ForeColor = Color.CornflowerBlue;
+		label8.Location = new Point(6, 123);
 		label8.Margin = new Padding(3);
 		label8.Name = "label8";
-		label8.Size = new System.Drawing.Size(47, 15);
+		label8.Size = new Size(47, 15);
 		label8.TabIndex = 22;
 		label8.Text = "Discord";
 		// 
 		// label6
 		// 
 		label6.AutoSize = true;
-		label6.ForeColor = System.Drawing.Color.CornflowerBlue;
-		label6.Location = new System.Drawing.Point(7, 97);
+		label6.ForeColor = Color.CornflowerBlue;
+		label6.Location = new Point(7, 97);
 		label6.Margin = new Padding(3);
 		label6.Name = "label6";
-		label6.Size = new System.Drawing.Size(25, 15);
+		label6.Size = new Size(25, 15);
 		label6.TabIndex = 21;
 		label6.Text = "IRC";
 		// 
 		// label5
 		// 
 		label5.AutoSize = true;
-		label5.ForeColor = System.Drawing.Color.CornflowerBlue;
-		label5.Location = new System.Drawing.Point(6, 71);
+		label5.ForeColor = Color.CornflowerBlue;
+		label5.Location = new Point(6, 71);
 		label5.Margin = new Padding(3);
 		label5.Name = "label5";
-		label5.Size = new System.Drawing.Size(36, 15);
+		label5.Size = new Size(36, 15);
 		label5.TabIndex = 20;
 		label5.Text = "Email";
 		// 
 		// label4
 		// 
 		label4.AutoSize = true;
-		label4.ForeColor = System.Drawing.Color.CornflowerBlue;
-		label4.Location = new System.Drawing.Point(7, 45);
+		label4.ForeColor = Color.CornflowerBlue;
+		label4.Location = new Point(7, 45);
 		label4.Margin = new Padding(3);
 		label4.Name = "label4";
-		label4.Size = new System.Drawing.Size(32, 15);
+		label4.Size = new Size(32, 15);
 		label4.TabIndex = 19;
 		label4.Text = "PBW";
 		// 
 		// label3
 		// 
 		label3.AutoSize = true;
-		label3.ForeColor = System.Drawing.Color.CornflowerBlue;
-		label3.Location = new System.Drawing.Point(7, 19);
+		label3.ForeColor = Color.CornflowerBlue;
+		label3.Location = new Point(7, 19);
 		label3.Margin = new Padding(3);
 		label3.Name = "label3";
-		label3.Size = new System.Drawing.Size(39, 15);
+		label3.Size = new Size(39, 15);
 		label3.TabIndex = 18;
 		label3.Text = "Name";
 		// 
 		// groupBox2
 		// 
 		groupBox2.Controls.Add(chkQuitToMainMenu);
-		groupBox2.ForeColor = System.Drawing.Color.CornflowerBlue;
-		groupBox2.Location = new System.Drawing.Point(12, 501);
+		groupBox2.ForeColor = Color.CornflowerBlue;
+		groupBox2.Location = new Point(12, 501);
 		groupBox2.Name = "groupBox2";
-		groupBox2.Size = new System.Drawing.Size(359, 57);
+		groupBox2.Size = new Size(359, 57);
 		groupBox2.TabIndex = 22;
 		groupBox2.TabStop = false;
 		groupBox2.Text = "UI";
@@ -480,18 +482,18 @@ public partial class OptionsForm : GameForm
 		// chkQuitToMainMenu
 		// 
 		chkQuitToMainMenu.AutoSize = true;
-		chkQuitToMainMenu.Location = new System.Drawing.Point(15, 24);
+		chkQuitToMainMenu.Location = new Point(15, 24);
 		chkQuitToMainMenu.Name = "chkQuitToMainMenu";
-		chkQuitToMainMenu.Size = new System.Drawing.Size(127, 19);
+		chkQuitToMainMenu.Size = new Size(127, 19);
 		chkQuitToMainMenu.TabIndex = 0;
 		chkQuitToMainMenu.Text = "Quit to Main Menu";
 		chkQuitToMainMenu.UseVisualStyleBackColor = true;
 		// 
 		// btnBlazorTest
 		// 
-		btnBlazorTest.Location = new System.Drawing.Point(268, 67);
+		btnBlazorTest.Location = new Point(268, 67);
 		btnBlazorTest.Name = "btnBlazorTest";
-		btnBlazorTest.Size = new System.Drawing.Size(75, 23);
+		btnBlazorTest.Size = new Size(75, 23);
 		btnBlazorTest.TabIndex = 31;
 		btnBlazorTest.Text = "blazor test";
 		btnBlazorTest.UseVisualStyleBackColor = true;
@@ -499,8 +501,8 @@ public partial class OptionsForm : GameForm
 		// 
 		// OptionsForm
 		// 
-		BackColor = System.Drawing.Color.Black;
-		ClientSize = new System.Drawing.Size(382, 620);
+		BackColor = Color.Black;
+		ClientSize = new Size(382, 620);
 		Controls.Add(groupBox2);
 		Controls.Add(grpPlayerInfo);
 		Controls.Add(btnSE4);
@@ -511,11 +513,11 @@ public partial class OptionsForm : GameForm
 		Name = "OptionsForm";
 		Text = "Options";
 		Load += OptionsForm_Load;
-		((System.ComponentModel.ISupportInitialize)sldMaster).EndInit();
+		((ISupportInitialize)sldMaster).EndInit();
 		groupBox1.ResumeLayout(false);
 		groupBox1.PerformLayout();
-		((System.ComponentModel.ISupportInitialize)sldEffects).EndInit();
-		((System.ComponentModel.ISupportInitialize)sldMusic).EndInit();
+		((ISupportInitialize)sldEffects).EndInit();
+		((ISupportInitialize)sldMusic).EndInit();
 		grpPlayerInfo.ResumeLayout(false);
 		grpPlayerInfo.PerformLayout();
 		groupBox2.ResumeLayout(false);

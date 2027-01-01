@@ -1,5 +1,4 @@
-﻿using FrEee.Objects.Civilization;
-using FrEee.Vehicles;
+﻿using FrEee.Vehicles;
 
 namespace FrEee.Gameplay.Commands.Designs;
 

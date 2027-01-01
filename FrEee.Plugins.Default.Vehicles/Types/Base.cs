@@ -1,6 +1,6 @@
-﻿using FrEee.Modding.Abilities;
+﻿using System;
+using FrEee.Modding.Abilities;
 using FrEee.Objects.Space;
-using System;
 
 namespace FrEee.Plugins.Default.Vehicles.Types;
 

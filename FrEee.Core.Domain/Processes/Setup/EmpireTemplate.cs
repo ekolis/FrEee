@@ -1,13 +1,13 @@
-using FrEee.Objects.Civilization;
-using FrEee.Modding;
-using FrEee.Utility;
-using FrEee.Serialization;
-using FrEee.Extensions;
 using System.Collections.Generic;
 using System.Drawing;
-using System.IO;
 using System.Linq;
+using FrEee.Extensions;
+using FrEee.Modding;
+using FrEee.Objects.Civilization;
 using FrEee.Objects.GameState;
+using FrEee.Serialization;
+using FrEee.Utility;
+using SkiaSharp;
 
 namespace FrEee.Processes.Setup;
 
@@ -50,7 +50,7 @@ public class EmpireTemplate : ITemplate<Empire>
     /// <summary>
     /// The insignia of the empire.
     /// </summary>
-    public Image Insignia
+    public SKBitmap Insignia
     {
         get
         {

@@ -1,6 +1,6 @@
+using FrEee.Modding;
 using FrEee.Objects.Civilization;
 using FrEee.Objects.Technology;
-using FrEee.Modding;
 
 namespace FrEee.UI.Blazor.Components.Pages;
 

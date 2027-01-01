@@ -1,5 +1,5 @@
-﻿using FrEee.Utility;
-using System;
+﻿using System;
+using FrEee.Utility;
 
 namespace FrEee.Processes.Combat.Events;
 

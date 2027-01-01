@@ -1,17 +1,17 @@
-﻿using FrEee.Objects.Civilization;
-using FrEee.Objects.Space;
-using FrEee.Modding;
-using FrEee.Utility;
-using FrEee.Serialization;
-using FrEee.Extensions;
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Linq;
-using FrEee.Objects.GameState;
-using FrEee.Processes.Combat;
+using FrEee.Extensions;
+using FrEee.Modding;
 using FrEee.Modding.Abilities;
+using FrEee.Objects.Civilization;
+using FrEee.Objects.GameState;
+using FrEee.Objects.Space;
+using FrEee.Processes.Combat;
+using FrEee.Serialization;
+using FrEee.Utility;
 using FrEee.Vehicles;
+using SkiaSharp;
 
 namespace FrEee.Objects.Technology;
 
@@ -89,12 +89,12 @@ public class Component : IAbilityObject, INamed, IPictorial, IDamageable, IConta
 		}
 	}
 
-	public Image Icon
+	public SKBitmap Icon
 	{
 		get { return Template.Icon; }
 	}
 
-	public Image Icon32 => Icon.Resize(32);
+	public SKBitmap Icon32 => Icon.Resize(32);
 
 	public IEnumerable<string> IconPaths
 	{
@@ -240,7 +240,7 @@ public class Component : IAbilityObject, INamed, IPictorial, IDamageable, IConta
 		}
 	}
 
-	public System.Drawing.Image Portrait
+	public SKBitmap Portrait
 	{
 		get { return Template.Portrait; }
 	}

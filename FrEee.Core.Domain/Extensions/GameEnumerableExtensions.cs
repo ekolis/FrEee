@@ -2,13 +2,14 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
-using FrEee.Objects.Civilization;
-using FrEee.Objects.Space;
-using FrEee.Utility;
-using FrEee.Objects.Civilization.CargoStorage;
-using FrEee.Objects.GameState;
 using FrEee.Modding;
 using FrEee.Modding.Abilities;
+using FrEee.Objects.Civilization;
+using FrEee.Objects.Civilization.CargoStorage;
+using FrEee.Objects.GameState;
+using FrEee.Objects.Space;
+using FrEee.Utility;
+
 namespace FrEee.Extensions;
 
 /// <summary>

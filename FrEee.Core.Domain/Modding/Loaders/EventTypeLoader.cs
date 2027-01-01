@@ -1,7 +1,7 @@
-﻿using FrEee.Modding.Scripts;
-using FrEee.Objects.GameState;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
+using FrEee.Modding.Scripts;
+using FrEee.Objects.GameState;
 
 namespace FrEee.Modding.Loaders;
 

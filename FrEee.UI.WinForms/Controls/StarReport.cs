@@ -1,9 +1,11 @@
-using FrEee.Objects.Space;
-using FrEee.Extensions;
-using FrEee.UI.WinForms.Interfaces;
+using System;
 using System.Drawing;
 using System.Windows.Forms;
+using FrEee.Extensions;
 using FrEee.Modding.Abilities;
+using FrEee.Objects.Space;
+using FrEee.UI.WinForms.Interfaces;
+using SkiaSharp.Views.Desktop;
 
 namespace FrEee.UI.WinForms.Controls;
 
@@ -53,7 +55,7 @@ public partial class StarReport : UserControl, IBindable<Star>
 			txtName.Text = Star.Name;
 			txtSizeColor.Text = Star.StellarSize + " " + Star.Color + " Star";
 			txtDescription.Text = Star.Description;
-			picPortrait.Image = Star.Portrait;
+			picPortrait.Image = Star.Portrait.ToBitmap();
 			lstAbilities.Items.Clear();
 			foreach (var abil in Star.Abilities())
 				lstAbilities.Items.Add(abil.Description);
@@ -67,7 +69,7 @@ public partial class StarReport : UserControl, IBindable<Star>
 		Bind();
 	}
 
-	private void picPortrait_Click(object sender, System.EventArgs e)
+	private void picPortrait_Click(object sender, EventArgs e)
 	{
 		picPortrait.ShowFullSize(Star.Name);
 	}

@@ -19,6 +19,12 @@
         <ProjectReference Include="..\FrEee.Plugins\FrEee.Plugins.csproj" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <Reference Include="SkiaSharp">
+	    <HintPath>..\..\..\..\..\..\home\ed\.nuget\packages\skiasharp\4.159.0\lib\net10.0\SkiaSharp.dll</HintPath>
+	  </Reference>
+	</ItemGroup>
+
 	<PropertyGroup>
 		<EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
 		<RootNamespace>FrEee.Plugins.Default.Vehicles</RootNamespace>

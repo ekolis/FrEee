@@ -1,5 +1,6 @@
 ﻿using System;
 using FrEee.Utility;
+
 namespace FrEee.Vehicles.Types;
 
 /// <summary>

@@ -1,4 +1,5 @@
 ﻿using FrEee.Utility;
+
 namespace FrEee.Processes.Combat.Events;
 
 public class CombatantDestroyedEvent : BattleEvent

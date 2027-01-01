@@ -1,5 +1,5 @@
-using FrEee.Modding;
 using System.ComponentModel.Composition;
+using FrEee.Modding;
 
 namespace FrEee.Serialization.Stringifiers;
 

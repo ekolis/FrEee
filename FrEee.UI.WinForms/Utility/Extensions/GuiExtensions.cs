@@ -1,16 +1,15 @@
-﻿using FrEee.Utility;
-using FrEee.UI.WinForms.Forms;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using FrEee.UI.WinForms.Forms;
+using FrEee.Utility;
 using Microsoft.AspNetCore.Components.WebView.WindowsForms;
 using Microsoft.Extensions.DependencyInjection;
+using SkiaSharp;
+using SkiaSharp.Views.Desktop;
 using WFScreen = System.Windows.Forms.Screen;
-
-using FrEee.Gameplay;
-using FrEee.Gameplay.Commands.Fleets;
 
 namespace FrEee.UI.WinForms.Utility.Extensions;
 
@@ -26,13 +25,14 @@ public static class GuiExtensions
 	/// <param name="group"></param>
 	/// <param name="text"></param>
 	/// <param name="image"></param>
-	public static ListViewItem AddItemWithImage(this ListView lv, string groupName, string text, object tag, Image image, Color? color = null, params string[] subitems)
+	public static ListViewItem AddItemWithImage(this ListView lv, string groupName, string text, object tag, SKBitmap? image, Color? color = null, params string[] subitems)
 	{
+		image ??= new(lv.LargeImageList.ImageSize.Width, lv.LargeImageList.ImageSize.Height);
 		int imageNum = lv.Items.Count;
 		if (lv.LargeImageList != null)
-			lv.LargeImageList.Images.Add(image ?? new Bitmap(lv.LargeImageList.ImageSize.Width, lv.LargeImageList.ImageSize.Height));
+			lv.LargeImageList.Images.Add(image.ToBitmap());
 		if (lv.SmallImageList != null)
-			lv.SmallImageList.Images.Add(image ?? new Bitmap(lv.SmallImageList.ImageSize.Width, lv.SmallImageList.ImageSize.Height));
+			lv.SmallImageList.Images.Add(image.ToBitmap());
 		ListViewItem item;
 		if (groupName != null)
 		{
@@ -62,11 +62,16 @@ public static class GuiExtensions
 	/// <summary>
 	/// Adds an item with an image to a tree view.
 	/// </summary>
-	public static TreeNode AddItemWithImage(this TreeView tv, string text, object tag, Image image)
+	public static TreeNode AddItemWithImage(this TreeView tv, string text, object tag, SKBitmap? image)
 	{
 		int imageNum = tv.GetNodeCount(true);
 		if (tv.ImageList != null)
-			tv.ImageList.Images.Add(image ?? Pictures.GetSolidColorImage(Color.Transparent, Math.Min(tv.ImageList.ImageSize.Width, tv.ImageList.ImageSize.Height)));
+		{
+			image ??= Pictures.GetSolidColorImage(
+				Color.Transparent,
+				Math.Min(tv.ImageList.ImageSize.Width, tv.ImageList.ImageSize.Height));
+			tv.ImageList.Images.Add(image.ToBitmap());
+		}
 		var node = new TreeNode(text, imageNum, imageNum);
 		node.Tag = tag;
 		tv.Nodes.Add(node);
@@ -76,11 +81,17 @@ public static class GuiExtensions
 	/// <summary>
 	/// Adds an item with an image to a tree view as a child of another node.
 	/// </summary>
-	public static TreeNode AddItemWithImage(this TreeNode n, string text, object tag, Image image)
+	public static TreeNode AddItemWithImage(this TreeNode n, string text, object tag, SKBitmap? image)
 	{
 		int imageNum = n.TreeView.GetNodeCount(true);
 		if (n.TreeView.ImageList != null)
-			n.TreeView.ImageList.Images.Add(image ?? Pictures.GetSolidColorImage(Color.Transparent, Math.Min(n.TreeView.ImageList.ImageSize.Width, n.TreeView.ImageList.ImageSize.Height)));
+		{
+			image ??= Pictures.GetSolidColorImage(
+				Color.Transparent,
+				Math.Min(n.TreeView.ImageList.ImageSize.Width, n.TreeView.ImageList.ImageSize.Height));
+			n.TreeView.ImageList.Images.Add(image.ToBitmap());
+		}
+
 		var node = new TreeNode(text, imageNum, imageNum);
 		node.Tag = tag;
 		n.Nodes.Add(node);

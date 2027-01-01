@@ -1,7 +1,7 @@
-using FrEee.Utility;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using FrEee.Utility;
 
 namespace FrEee.Modding;
 

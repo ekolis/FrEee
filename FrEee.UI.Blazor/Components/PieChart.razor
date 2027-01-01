@@ -1,7 +1,5 @@
-﻿@using System.Numerics
-
-@namespace FrEee.UI.Blazor.Components
-@typeparam T where T : INumber<T>, IMultiplyOperators<T, int, T>, IDivisionOperators<T, int, T>
+﻿@namespace FrEee.UI.Blazor.Components
+@typeparam T where T : System.Numerics.INumber<T>, System.Numerics.IMultiplyOperators<T, int, T>, System.Numerics.IDivisionOperators<T, int, T>
 @inherits ViewBase<PieChartViewModel<T>>
 
 <!--TODO: split into multiple divs, one for each pie slice, and add onclick handlers for each-->

@@ -1,6 +1,6 @@
-﻿using FrEee.Objects.GameState;
+﻿using System.Collections.Generic;
+using FrEee.Objects.GameState;
 using FrEee.Objects.LogMessages;
-using System.Collections.Generic;
 
 namespace FrEee.Objects.Civilization.Orders;
 

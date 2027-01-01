@@ -1,4 +1,5 @@
 ﻿using FrEee.Utility;
+
 namespace FrEee.Objects.Civilization.Diplomacy;
 
 /// <summary>

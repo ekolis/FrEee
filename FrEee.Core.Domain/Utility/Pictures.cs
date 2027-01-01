@@ -1,52 +1,56 @@
-using FrEee.Objects.Civilization;
-using FrEee.Objects.Space;
-using FrEee.Objects.Technology;
-using FrEee.Modding;
-using FrEee.Modding.Templates;
-using FrEee.Extensions;
-using Svg;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using FrEee.Processes.Combat;
+using FrEee.Extensions;
+using FrEee.Modding;
+using FrEee.Modding.Templates;
+using FrEee.Objects.Civilization;
+using FrEee.Objects.Space;
+using FrEee.Objects.Technology;
 using FrEee.Processes.Setup;
 using FrEee.Vehicles;
 using FrEee.Vehicles.Types;
+using SkiaSharp;
 
 namespace FrEee.Utility;
 
 /// <summary>
 /// Utility methods for handling pictures.
 /// </summary>
+/// <remarks>
+/// TODO: move this to FrEee.UI since it's completely irrelevant to the backend
+/// </remarks>
 public static class Pictures
 {
 	static Pictures()
 	{
 		// Set up the generic images
-		Image img;
+		SKBitmap img;
 		Graphics g;
 
 		// TODO - moddable generic pics
 
+		// TODO: draw generic pics using SkiaSharp
+		/*
 		// star
-		img = new Bitmap(128, 128);
+		img = new SKBitmap(128, 128);
 		g = Graphics.FromImage(img);
 		g.FillEllipse(new SolidBrush(Color.Yellow), 10, 10, 108, 108);
 		g.DrawEllipse(new Pen(Color.White, 3), 10, 10, 108, 108);
 		genericPictures.Add(typeof(Star), img);
 
 		// planet
-		img = new Bitmap(128, 128);
+		img = new SKBitmap(128, 128);
 		g = Graphics.FromImage(img);
 		g.FillEllipse(new SolidBrush(Color.Blue), 10, 10, 108, 108);
 		g.DrawEllipse(new Pen(Color.White, 3), 10, 10, 108, 108);
 		genericPictures.Add(typeof(Planet), img);
 
 		// asteroid field
-		img = new Bitmap(128, 128);
+		img = new SKBitmap(128, 128);
 		g = Graphics.FromImage(img);
 		g.FillEllipse(new SolidBrush(Color.Gray), 10, 10, 25, 25);
 		g.FillEllipse(new SolidBrush(Color.Gray), 45, 15, 25, 25);
@@ -56,13 +60,13 @@ public static class Pictures
 		genericPictures.Add(typeof(AsteroidField), img);
 
 		// storm
-		img = new Bitmap(128, 128);
+		img = new SKBitmap(128, 128);
 		g = Graphics.FromImage(img);
 		g.Clear(Color.Purple);
 		genericPictures.Add(typeof(Storm), img);
 
 		// warp point
-		img = new Bitmap(128, 128);
+		img = new SKBitmap(128, 128);
 		g = Graphics.FromImage(img);
 		g.DrawEllipse(new Pen(Color.Blue, 3), 10, 10, 108, 108);
 		g.DrawEllipse(new Pen(Color.Blue, 3), 20, 20, 88, 88);
@@ -70,19 +74,19 @@ public static class Pictures
 		genericPictures.Add(typeof(WarpPoint), img);
 
 		// facility
-		img = new Bitmap(128, 128);
+		img = new SKBitmap(128, 128);
 		g = Graphics.FromImage(img);
 		g.FillRectangle(new SolidBrush(Color.Silver), 10, 10, 108, 108);
 		genericPictures.Add(typeof(FacilityTemplate), img);
 
 		// component
-		img = new Bitmap(128, 128);
+		img = new SKBitmap(128, 128);
 		g = Graphics.FromImage(img);
 		g.FillEllipse(new SolidBrush(Color.Silver), 10, 10, 108, 108);
 		genericPictures.Add(typeof(ComponentTemplate), img);
 
 		// hull/design/vehicle
-		img = new Bitmap(128, 128);
+		img = new SKBitmap(128, 128);
 		g = Graphics.FromImage(img);
 		var top = new Point(64, 0);
 		var bottomLeft = new Point(0, 128);
@@ -95,7 +99,7 @@ public static class Pictures
 		genericPictures.Add(typeof(Seeker), img);
 
 		// fleet
-		img = new Bitmap(128, 128);
+		img = new SKBitmap(128, 128);
 		g = Graphics.FromImage(img);
 		top = new Point(64, 0);
 		bottomLeft = new Point(32, 64);
@@ -113,6 +117,7 @@ public static class Pictures
 		pts = new Point[] { top, bottomLeft, bottomRight };
 		g.FillPolygon(Brushes.Gray, pts);
 		genericPictures.Add(typeof(Fleet), img);
+		*/
 
 		// TODO - mount, race, empire, seeker generic pics
 	}
@@ -120,17 +125,17 @@ public static class Pictures
 	/// <summary>
 	/// Picture cache for raw images on disk.
 	/// </summary>
-	private static IDictionary<string, Image> fileCache = new Dictionary<string, Image>();
+	private static readonly IDictionary<string, SKBitmap?> fileCache = new Dictionary<string, SKBitmap?>();
 
 	/// <summary>
 	/// Generic pictures to use for space objects with missing pictures.
 	/// </summary>
-	private static IDictionary<Type, Image> genericPictures = new Dictionary<Type, Image>();
+	private static readonly Dictionary<Type, SKBitmap?> genericPictures = new Dictionary<Type, SKBitmap?>();
 
 	/// <summary>
 	/// Picture cache for objects.
 	/// </summary>
-	private static IDictionary<object, Image> objectPortraits = new Dictionary<object, Image>();
+	private static readonly IDictionary<object, SKBitmap?> objectPortraits = new Dictionary<object, SKBitmap?>();
 
 	/// <summary>
 	/// Crops an image to a specific size at a specific position.
@@ -139,14 +144,18 @@ public static class Pictures
 	/// <param name="upperLeft">The upper left corner of the crop rectangle.</param>
 	/// <param name="size">The size of the crop rectangle.</param>
 	/// <returns>The cropped image.</returns>
-	public static Image Crop(this Image src, Point upperLeft, Size size)
+	public static SKBitmap Crop(this SKBitmap src, Point upperLeft, Size size)
 	{
+		// TODO: crop image using SkiaSharp
+		return src;
+		/*
 		// http://stackoverflow.com/questions/734930/how-to-crop-an-image-using-c
 		var rect = new Rectangle(upperLeft, size);
-		var bmp = new Bitmap(size.Width, size.Height);
+		var bmp = new SKBitmap(size.Width, size.Height);
 		var g = Graphics.FromImage(bmp);
 		g.DrawImage(src, new Rectangle(0, 0, size.Width, size.Height), rect, GraphicsUnit.Pixel);
 		return bmp;
+		*/
 	}
 
 	/// <summary>
@@ -156,27 +165,15 @@ public static class Pictures
 	/// <param name="upperLeft"></param>
 	/// <param name="size"></param>
 	/// <returns></returns>
-	public static Image CropRelative(this Image src, PointF upperLeft, SizeF size)
+	public static SKBitmap CropRelative(this SKBitmap src, PointF upperLeft, SizeF size)
 	{
+		// TODO: crop image using SkiaSharp
+		return src;
+		/*
 		var ul = new Point((int)(upperLeft.X * src.Width), (int)(upperLeft.Y * src.Height));
 		var sz = new Size((int)(size.Width * src.Width), (int)(size.Height * src.Height));
 		return src.Crop(ul, sz);
-	}
-
-	/// <summary>
-	/// Draws a red X across an image.
-	/// </summary>
-	/// <param name="img"></param>
-	/// <returns></returns>
-	public static Image CrossOut(Image img)
-	{
-		var img2 = (Image)img.Clone();
-		var thickness = (img2.Width + img2.Height) / 16f;
-		var g = Graphics.FromImage(img2);
-		var pen = new Pen(Color.Red, thickness);
-		g.DrawLine(pen, 0, 0, img2.Width, img2.Height);
-		g.DrawLine(pen, 0, img2.Height, img2.Width, 0);
-		return img2;
+		*/
 	}
 
 	/// <summary>
@@ -186,20 +183,25 @@ public static class Pictures
 	/// <param name="src">The source image.</param>
 	/// <param name="scale">The scale factor.</param>
 	/// <returns></returns>
-	public static Image Frame(this Image src, double scale)
+	public static SKBitmap Frame(this SKBitmap src, double scale)
 	{
-		if (src == null)
+		// TODO: frame image using SkiaSharp
+		return src;
+		
+		/*
+		if (src is null)
 			return null;
 		if (scale == 1d)
-			return (Image)src.Clone();
+			return src.Copy();
 		var scaled = src.Resize((int)Math.Ceiling(Math.Max(src.Width, src.Height) * scale));
-		var result = new Bitmap(src.Width, src.Height);
+		var result = new SKBitmap(src.Width, src.Height);
 		var g = Graphics.FromImage(result);
 		g.DrawImage(scaled, (result.Width - scaled.Width) / 2, (result.Height - scaled.Height) / 2);
 		return result;
+		*/
 	}
 
-	public static Image GetCachedImage(IEnumerable<string> paths, double scale = 1d)
+	public static SKBitmap GetCachedImage(IEnumerable<string> paths, double scale = 1d)
 	{
 		foreach (var path in paths)
 		{
@@ -210,20 +212,23 @@ public static class Pictures
 		return null;
 	}
 
-	public static Image GetCachedImage(string path, double scale = 1d)
+	public static SKBitmap? GetCachedImage(string path, double scale = 1d)
 	{
 		if (string.IsNullOrEmpty(Path.GetExtension(path)))
 		{
 			// check SVG, then PNG, then BMP, if no extension specified
 			// don't scale BMP files (unless they're specifically requested as BMP with a scale factor)
-			return GetCachedImage(path + ".svg", scale) ?? GetCachedImage(path + ".png", scale) ?? GetCachedImage(path + ".bmp");
+			// disable SVG until we can figure out how to load them into SkiaSharp
+			return /*GetCachedImage(path + ".svg", scale)
+			       ??*/ GetCachedImage(path + ".png", scale)
+			       ?? GetCachedImage(path + ".bmp");
 		}
 
 		if (!fileCache.ContainsKey(path))
 		{
 			// make sure relative paths are relative to the executable, not some random working directory we might have started in (e.g. AutoPBW)
 			if (path != Path.GetFullPath(path))
-				path = Path.Combine(Path.GetFullPath(Path.GetDirectoryName(System.Reflection.Assembly.GetEntryAssembly().Location)), path);
+				path = Path.Combine(Path.GetFullPath(Path.GetDirectoryName(Assembly.GetEntryAssembly().Location)), path);
 
 			if (File.Exists(path))
 			{
@@ -231,14 +236,21 @@ public static class Pictures
 				{
 					if (path.ToLower().EndsWith(".svg"))
 					{
+						// TODO: draw SVG using SkiaSharp
+						/*
 						var svg = SvgDocument.Open(path);
+						fileCache[path] = new SKBitmap(1, 1);
 						fileCache[path] = svg.Draw(512, 512);
+						*/
 					}
 					else
 					{
-						var bmp = new Bitmap(path);
-						if (Path.GetExtension(path).ToLower() == ".bmp")
-							bmp.MakeTransparent(Color.Black);
+						var bmp = SKBitmap.Decode(path);
+						if (Path.GetExtension(path).ToLowerInvariant() == ".bmp")
+						{
+							// TODO: make bitmap transparent using SkiaSharp
+							//bmp.MakeTransparent(Color.Black);
+						}
 						fileCache[path] = bmp;
 					}
 				}
@@ -257,24 +269,24 @@ public static class Pictures
 		return fileCache[path].Frame(scale);
 	}
 
-	public static Image GetGenericImage<T>(double scale = 1.0)
+	public static SKBitmap GetGenericImage<T>(double scale = 1.0)
 	{
 		return GetGenericImage(typeof(T), scale);
 	}
 
-	public static Image GetGenericImage(VehicleTypes vt, double scale = 1.0)
+	public static SKBitmap GetGenericImage(VehicleTypes vt, double scale = 1.0)
 	{
 		// TODO: generic images per vehicle type
 		return GetGenericImage<IVehicle>(scale);
 	}
 
 	/// <summary>
-	/// Gets a generic image for a type of object.
+	/// Gets a generic SKBitmap for a type of object.
 	/// </summary>
 	/// <param name="type">The type of object.</param>
-	/// <param name="scale">The scale factor. If less than 1, the image will be shrunk and "framed" with blank space.</param>
+	/// <param name="scale">The scale factor. If less than 1, The image will be shrunk and "framed" with blank space.</param>
 	/// <returns></returns>
-	public static Image GetGenericImage(Type type, double scale = 1d)
+	public static SKBitmap GetGenericImage(Type type, double scale = 1d)
 	{
 		if (genericPictures.ContainsKey(type))
 			return genericPictures[type].Frame(scale);
@@ -291,7 +303,7 @@ public static class Pictures
 			}
 
 			// yay recursion
-			Image img = null;
+			SKBitmap img = null;
 			if (type.BaseType != null)
 				img = GetGenericImage(type.BaseType, scale);
 			if (img != null)
@@ -307,16 +319,16 @@ public static class Pictures
 	}
 
 	/// <summary>
-	/// Gets the icon image for a stellar object.
+	/// Gets the icon SKBitmap for a stellar object.
 	/// </summary>
 	/// <param name="sobj"></param>
 	/// <returns></returns>
-	public static Image GetIcon(StellarObject sobj)
+	public static SKBitmap GetIcon(StellarObject sobj)
 	{
 		var portrait = GetPortrait(sobj);
 		if (portrait == null)
 			return null;
-		var img = portrait.GetThumbnailImage(32, 32, () => false, IntPtr.Zero);
+		var img = portrait.Resize(32);
 
 		if (sobj is Planet)
 		{
@@ -335,12 +347,14 @@ public static class Pictures
 	/// </summary>
 	/// <param name="sobj"></param>
 	/// <returns></returns>
-	public static Image GetIcon(FacilityTemplate f)
+	public static SKBitmap GetIcon(FacilityTemplate f)
 	{
 		var portrait = GetPortrait(f);
 		if (portrait == null)
 			return null;
-		var thumb = portrait.GetThumbnailImage(32, 32, () => false, IntPtr.Zero);
+		var thumb = portrait.Resize(32);
+		// TODO: draw Roman numeral using SkiaSharp
+		/*
 		var g = Graphics.FromImage(thumb);
 		var font = new Font(FontFamily.GenericSansSerif, 9, FontStyle.Regular);
 		var brush = Brushes.White;
@@ -349,18 +363,21 @@ public static class Pictures
 		sf.LineAlignment = StringAlignment.Far;
 		if (f.RomanNumeral != null && f.RomanNumeral != 0)
 			g.DrawString(f.RomanNumeral.Value.ToRomanNumeral(), font, brush, new Point(32, 32), sf);
+		*/
 		return thumb;
 	}
 
 	/// <summary>
-	/// Gets the icon image for a component.
+	/// Gets the icon SKBitmap for a component.
 	/// </summary>
-	public static Image GetIcon(ComponentTemplate c)
+	public static SKBitmap GetIcon(ComponentTemplate c)
 	{
 		var portrait = GetPortrait(c);
 		if (portrait == null)
 			return null;
-		var thumb = portrait.GetThumbnailImage(32, 32, () => false, IntPtr.Zero);
+		var thumb = portrait.Resize(32);
+		// TODO: draw Roman numeral using SkiaSharp
+		/*
 		var g = Graphics.FromImage(thumb);
 		var font = new Font(FontFamily.GenericSansSerif, 9, FontStyle.Regular);
 		var brush = Brushes.White;
@@ -369,23 +386,22 @@ public static class Pictures
 		sf.LineAlignment = StringAlignment.Far;
 		if (c.RomanNumeral != 0)
 			g.DrawString(c.RomanNumeral.Value.ToRomanNumeral(), font, brush, new Point(32, 32), sf);
+		*/
 		return thumb;
 	}
 
 	/// <summary>
-	/// Gets the icon image for a mount.
+	/// Gets the icon SKBitmap for a mount.
 	/// </summary>
-	public static Image GetIcon(Mount m)
+	public static SKBitmap GetIcon(Mount m)
 	{
 		var portrait = GetPortrait(m);
-		if (portrait == null)
-			return null;
-		return portrait.GetThumbnailImage(32, 32, () => false, IntPtr.Zero);
+		return portrait?.Resize(32);
 	}
 
-	public static Image GetIcon(IHull hull, string shipsetPath)
+	public static SKBitmap GetIcon(IHull hull, string shipsetPath)
 	{
-		// allow for practically infinite variation in hull sizes within a confined range of image sizes using a log function
+		// allow for practically infinite variation in hull sizes within a confined range of SKBitmap sizes using a log function
 		var maxSize = (double)Mod.Current.Hulls.Max(h => h.Size);
 		var ratio = maxSize / hull.Size;
 		var scale = 1d / (1d + Math.Log10(ratio));
@@ -411,12 +427,12 @@ public static class Pictures
 	}
 
 	/// <summary>
-	/// Gets the icon image for a fleet.
+	/// Gets the icon SKBitmap for a fleet.
 	/// </summary>
 	/// <param name="fleet"></param>
 	/// <param name="shipsetPath"></param>
 	/// <returns></returns>
-	public static Image GetIcon(Fleet fleet, string shipsetPath, int size = 32)
+	public static SKBitmap GetIcon(Fleet fleet, string shipsetPath, int size = 32)
 	{
 		if (shipsetPath == null)
 			return GetGenericImage(fleet.GetType());
@@ -444,11 +460,11 @@ public static class Pictures
 	}
 
 	/// <summary>
-	/// Gets the icon image for a resource.
+	/// Gets the icon SKBitmap for a resource.
 	/// </summary>
 	/// <param name="sobj"></param>
 	/// <returns></returns>
-	public static Image GetIcon(Resource res)
+	public static SKBitmap GetIcon(Resource res)
 	{
 		if (Mod.Current.RootPath != null)
 		{
@@ -467,11 +483,11 @@ public static class Pictures
 	}
 
 	/// <summary>
-	/// Gets the population icon image for a race.
+	/// Gets the population icon SKBitmap for a race.
 	/// </summary>
 	/// <param name="sobj"></param>
 	/// <returns></returns>
-	public static Image GetIcon(this Race race)
+	public static SKBitmap GetIcon(this Race race)
 	{
 		if (race is null)
 			return null;
@@ -510,7 +526,7 @@ public static class Pictures
 	/// </summary>
 	/// <param name="sobj"></param>
 	/// <returns></returns>
-	public static Image GetIcon(Empire emp)
+	public static SKBitmap GetIcon(Empire emp)
 	{
 		if (Mod.Current.RootPath != null)
 		{
@@ -539,7 +555,7 @@ public static class Pictures
 	/// </summary>
 	/// <param name="sobj"></param>
 	/// <returns></returns>
-	public static Image GetIcon(EmpireTemplate emp)
+	public static SKBitmap GetIcon(EmpireTemplate emp)
 	{
 		var insigniaName = emp.InsigniaName;
 		if (insigniaName == null)
@@ -566,7 +582,7 @@ public static class Pictures
 		}
 	}
 
-	public static Image GetModImage(string path)
+	public static SKBitmap? GetModImage(string path)
 	{
 		if (Mod.Current.RootPath == null)
 			return GetCachedImage(path);
@@ -577,7 +593,7 @@ public static class Pictures
 		});
 	}
 
-	public static Image GetModImage(params string[] paths)
+	public static SKBitmap GetModImage(params string[] paths)
 	{
 		if (Mod.Current.RootPath == null)
 			return GetCachedImage(paths);
@@ -591,15 +607,15 @@ public static class Pictures
 	}
 
 	/// <summary>
-	/// Gets the portrait image for a stellar object.
+	/// Gets the portrait SKBitmap for a stellar object.
 	/// </summary>
 	/// <param name="sobj"></param>
 	/// <returns></returns>
-	public static Image GetPortrait(StellarObject sobj)
+	public static SKBitmap GetPortrait(StellarObject sobj)
 	{
 		if (!objectPortraits.ContainsKey(sobj))
 		{
-			Image portrait;
+			SKBitmap portrait;
 			double scale = 1d;
 			if (sobj.StellarSize == StellarSize.Huge)
 				scale = 1d;
@@ -633,7 +649,7 @@ public static class Pictures
 			}
 
 			// clone the image so we don't mess up the original cached version
-			portrait = (Image)portrait.Clone();
+			portrait = portrait.Copy();
 
 			objectPortraits.Add(sobj, portrait);
 		}
@@ -641,7 +657,7 @@ public static class Pictures
 		return objectPortraits[sobj];
 	}
 
-	public static Image GetFallbackImage(StellarObject sobj, double scale = 1.0)
+	public static SKBitmap GetFallbackImage(StellarObject sobj, double scale = 1.0)
 	{
 		var path = Path.Combine("Pictures", "Planets");
 		if (sobj is Planet p)
@@ -672,11 +688,11 @@ public static class Pictures
 	}
 
 	/// <summary>
-	/// Gets the portrait image for a facility.
+	/// Gets the portrait SKBitmap for a facility.
 	/// </summary>
 	/// <param name="sobj"></param>
 	/// <returns></returns>
-	public static Image GetPortrait(FacilityTemplate f)
+	public static SKBitmap GetPortrait(FacilityTemplate f)
 	{
 		if (f.PictureName == null)
 			return GetGenericImage(f.GetType());
@@ -697,9 +713,9 @@ public static class Pictures
 	}
 
 	/// <summary>
-	/// Gets the portrait image for a component.
+	/// Gets the portrait SKBitmap for a component.
 	/// </summary>
-	public static Image GetPortrait(ComponentTemplate c)
+	public static SKBitmap GetPortrait(ComponentTemplate c)
 	{
 		if (c.PictureName == null)
 			return GetGenericImage(c.GetType());
@@ -720,9 +736,9 @@ public static class Pictures
 	}
 
 	/// <summary>
-	/// Gets the portrait image for a mount.
+	/// Gets the portrait SKBitmap for a mount.
 	/// </summary>
-	public static Image GetPortrait(Mount m)
+	public static SKBitmap GetPortrait(Mount m)
 	{
 		if (m.PictureName == null)
 			return GetGenericImage(m.GetType());
@@ -742,7 +758,7 @@ public static class Pictures
 		}
 	}
 
-	public static Image GetPortrait(IHull hull, string shipsetPath)
+	public static SKBitmap GetPortrait(IHull hull, string shipsetPath)
 	{
 		if (shipsetPath == null)
 			return GetGenericImage(hull.GetType());
@@ -750,7 +766,7 @@ public static class Pictures
 			return GetGenericImage(hull.GetType());
 		var paths = new List<string>();
 
-		// allow for practically infinite variation in hull sizes within a confined range of image sizes using a log function
+		// allow for practically infinite variation in hull sizes within a confined range of SKBitmap sizes using a log function
 		var maxSize = (double)Mod.Current.Hulls.Max(h => h.Size);
 		var ratio = maxSize / hull.Size;
 		var scale = 1d / (1d + Math.Log10(ratio));
@@ -771,12 +787,12 @@ public static class Pictures
 	}
 
 	/// <summary>
-	/// Gets the portrait image for a fleet.
+	/// Gets the portrait SKBitmap for a fleet.
 	/// </summary>
 	/// <param name="fleet"></param>
 	/// <param name="shipsetPath"></param>
 	/// <returns></returns>
-	public static Image GetPortrait(Fleet fleet, string shipsetPath)
+	public static SKBitmap GetPortrait(Fleet fleet, string shipsetPath)
 	{
 		if (shipsetPath == null)
 			return GetGenericImage(fleet.GetType());
@@ -806,11 +822,11 @@ public static class Pictures
 	}
 
 	/// <summary>
-	/// Gets the population portrait image for a race.
+	/// Gets the population portrait SKBitmap for a race.
 	/// </summary>
 	/// <param name="sobj"></param>
 	/// <returns></returns>
-	public static Image GetPortrait(Race race)
+	public static SKBitmap GetPortrait(Race race)
 	{
 		return GetIcon(race);
 	}
@@ -820,7 +836,7 @@ public static class Pictures
 	/// </summary>
 	/// <param name="sobj"></param>
 	/// <returns></returns>
-	public static Image GetPortrait(Empire emp)
+	public static SKBitmap GetPortrait(Empire emp)
 	{
 		if (Mod.Current.RootPath != null)
 		{
@@ -849,20 +865,23 @@ public static class Pictures
 		}
 	}
 
-	public static Image GetSolidColorImage(Color color, int size = 32)
+	public static SKBitmap GetSolidColorImage(Color color, int size = 32)
 	{
-		var img = new Bitmap(size, size);
+		var img = new SKBitmap(size, size);
+		// TODO: draw solid color image using SkiaSharp
+		/*
 		var g = Graphics.FromImage(img);
 		g.Clear(color);
+		*/
 		return img;
 	}
 
 	/// <summary>
-	/// Gets a generic vehicle type image for a shipset.
+	/// Gets a generic vehicle type SKBitmap for a shipset.
 	/// </summary>
 	/// <param name="shipsetPath"></param>
 	/// <returns></returns>
-	public static Image GetVehicleTypeImage(string shipsetPath, VehicleTypes vt = VehicleTypes.Fighter)
+	public static SKBitmap GetVehicleTypeImage(string shipsetPath, VehicleTypes vt = VehicleTypes.Fighter)
 	{
 		if (shipsetPath == null)
 			return GetGenericImage(typeof(IUnit));
@@ -1036,16 +1055,20 @@ public static class Pictures
 	/// <param name="img">The image.</param>
 	/// <param name="cropArea">The crop area.</param>
 	/// <returns>The cropped image.</returns>
-	private static Image Crop(Image img, Rectangle cropArea)
+	private static SKBitmap Crop(SKBitmap img, Rectangle cropArea)
 	{
-		if (img == null)
-			return null;
-		Bitmap bmpImage = new Bitmap(img);
+		// TODO: crop image using SkiaSharp
+		return img;
+		/*
+		 if (img == null)
+		    return null;
+		Bitmap bmpImage = new SKBitmap(img);
 		Bitmap bmpCrop = bmpImage.Clone(cropArea, bmpImage.PixelFormat);
 		return (bmpCrop);
+		*/
 	}
 
-	/*public static Image GetIcon(Seeker seeker)
+	/*public static SKBitmap GetIcon(Seeker seeker)
 	{
 		if (Mod.Current.RootPath != null)
 		{

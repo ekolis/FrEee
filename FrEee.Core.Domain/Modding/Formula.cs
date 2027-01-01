@@ -1,8 +1,8 @@
-using FrEee.Extensions;
-using FrEee.Modding.Scripts;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using FrEee.Extensions;
+using FrEee.Modding.Scripts;
 
 namespace FrEee.Modding;
 

@@ -1,12 +1,12 @@
-﻿using FrEee.Objects.LogMessages;
-using FrEee.Objects.Space;
-using FrEee.Serialization;
-using FrEee.Extensions;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using FrEee.Extensions;
 using FrEee.Objects.GameState;
+using FrEee.Objects.LogMessages;
+using FrEee.Objects.Space;
 using FrEee.Processes.Combat;
+using FrEee.Serialization;
 using FrEee.Vehicles.Types;
 
 namespace FrEee.Objects.Civilization.Orders;

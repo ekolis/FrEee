@@ -1,18 +1,18 @@
-﻿using FrEee.Objects.Civilization;
-using FrEee.Modding;
-using FrEee.Utility;
-using FrEee.Serialization;
-using FrEee.Extensions;
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.IO;
-using FrEee.Objects.GameState;
+using FrEee.Extensions;
+using FrEee.Modding;
 using FrEee.Modding.Abilities;
-using FrEee.Vehicles.Types;
+using FrEee.Objects.Civilization;
+using FrEee.Objects.GameState;
 using FrEee.Objects.Technology;
 using FrEee.Plugins.Default.Vehicles.Types;
+using FrEee.Serialization;
+using FrEee.Utility;
 using FrEee.Vehicles;
+using FrEee.Vehicles.Types;
+using SkiaSharp;
 
 namespace FrEee.Plugins.Default.Vehicles;
 
@@ -83,7 +83,7 @@ public class Hull<T> : IHull<T> where T : IVehicle
 	public string Description { get; set; }
 
 	[DoNotSerialize]
-	public Image Icon
+	public SKBitmap Icon
 	{
 		get
 		{
@@ -93,7 +93,7 @@ public class Hull<T> : IHull<T> where T : IVehicle
 		}
 	}
 
-	public Image Icon32 => Icon.Resize(32);
+	public SKBitmap Icon32 => Icon.Resize(32);
 
 	public IEnumerable<string> IconPaths
 	{
@@ -236,7 +236,7 @@ public class Hull<T> : IHull<T> where T : IVehicle
 	public IList<string> PictureNames { get; private set; }
 
 	[DoNotSerialize]
-	public Image Portrait
+	public SKBitmap Portrait
 	{
 		get
 		{
@@ -369,7 +369,7 @@ public class Hull<T> : IHull<T> where T : IVehicle
 	/// <summary>
 	/// The icon for this hull.
 	/// </summary>
-	public Image GetIcon(string shipsetPath)
+	public SKBitmap GetIcon(string shipsetPath)
 	{
 		if (shipsetPath == null)
 			return null;
@@ -379,7 +379,7 @@ public class Hull<T> : IHull<T> where T : IVehicle
 	/// <summary>
 	/// The portrait for this hull.
 	/// </summary>
-	public Image GetPortrait(string shipsetPath)
+	public SKBitmap GetPortrait(string shipsetPath)
 	{
 		if (shipsetPath == null)
 			return null;

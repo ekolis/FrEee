@@ -1,5 +1,4 @@
 ﻿using System.Linq;
-using FrEee.Extensions;
 using FrEee.Gameplay.Commands;
 using FrEee.Gameplay.Commands.Projects;
 using FrEee.Modding;

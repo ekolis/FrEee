@@ -1,6 +1,6 @@
-﻿using FrEee.Objects.GameState;
-using System.Drawing;
-using System.IO;
+﻿using System.IO;
+using FrEee.Objects.GameState;
+using SkiaSharp;
 
 namespace FrEee.Objects.Civilization;
 
@@ -16,7 +16,7 @@ public class EmpireStatus
 
 	public Empire Empire { get; set; }
 
-	public Image Insignia { get { return Empire.Icon; } }
+	public SKBitmap Insignia { get { return Empire.Icon; } }
 	public bool IsDefeated { get { return Empire.IsDefeated; } }
 	public bool IsPlayerEmpire { get { return Empire.IsPlayerEmpire; } }
 	public string Name { get { return Empire.Name; } }

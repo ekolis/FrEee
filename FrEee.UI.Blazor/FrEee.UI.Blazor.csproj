@@ -17,6 +17,8 @@
     <ItemGroup>
         <PackageReference Include="Excubo.Blazor.Canvas" Version="3.2.96"/>
         <PackageReference Include="PropertyChanged.Fody" Version="4.1.0"/>
+        <PackageReference Include="SkiaSharp" Version="4.159.0" />
+        <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0" />
     </ItemGroup>
 
     <ItemGroup>
@@ -24,6 +26,7 @@
         <ProjectReference Include="..\FrEee.Core.Domain\FrEee.Core.Domain.csproj"/>
         <ProjectReference Include="..\FrEee.Core.Utility\FrEee.Core.Utility.csproj"/>
         <ProjectReference Include="..\FrEee.Plugins\FrEee.Plugins.csproj"/>
+        <ProjectReference Include="..\FrEee.UI\FrEee.UI.csproj" />
     </ItemGroup>
 
     <ItemGroup>

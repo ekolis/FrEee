@@ -1,6 +1,3 @@
-using FrEee.Extensions;
-using FrEee.Serialization;
-using FrEee.Utility;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -8,6 +5,9 @@ using System.Drawing;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
+using FrEee.Extensions;
+using FrEee.Serialization;
+using FrEee.Utility;
 
 namespace FrEee.Persistence;
 

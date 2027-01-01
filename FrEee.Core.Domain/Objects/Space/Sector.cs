@@ -1,17 +1,17 @@
-using FrEee.Objects.Civilization;
-using FrEee.Utility;
-using FrEee.Serialization;
-using FrEee.Extensions;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Text.RegularExpressions;
+using FrEee.Extensions;
+using FrEee.Modding.Abilities;
+using FrEee.Objects.Civilization;
 using FrEee.Objects.Civilization.CargoStorage;
 using FrEee.Objects.GameState;
-using FrEee.Modding.Abilities;
+using FrEee.Serialization;
+using FrEee.Utility;
 using FrEee.Vehicles.Types;
-using System.Diagnostics;
+using SkiaSharp;
 
 namespace FrEee.Objects.Space;
 
@@ -69,7 +69,7 @@ public class Sector : IPromotable, ICargoContainer, ICommonAbilityObject, IOwnab
 
 	public Point Coordinates { get; set; }
 
-	public Image Icon
+	public SKBitmap Icon
 	{
 		get
 		{
@@ -77,7 +77,7 @@ public class Sector : IPromotable, ICargoContainer, ICommonAbilityObject, IOwnab
 		}
 	}
 
-	public Image Icon32 => Icon.Resize(32);
+	public SKBitmap Icon32 => Icon.Resize(32);
 
 	public IEnumerable<string> IconPaths
 	{
@@ -134,7 +134,7 @@ public class Sector : IPromotable, ICargoContainer, ICommonAbilityObject, IOwnab
 		get { return 0; }
 	}
 
-	public Image Portrait
+	public SKBitmap Portrait
 	{
 		get
 		{

@@ -1,21 +1,20 @@
-using FrEee.Objects.Civilization;
-using FrEee.Objects.Technology;
-using FrEee.Utility;
-using FrEee.Extensions;
-using FrEee.UI.WinForms.Utility.Extensions;
 using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using FrEee.Extensions;
+using FrEee.Gameplay.Commands.Designs;
+using FrEee.Objects.Civilization;
 using FrEee.Objects.GameState;
 using FrEee.Objects.Space;
-using FrEee.Gameplay.Commands.Orders;
-using FrEee.Gameplay.Commands.Designs;
+using FrEee.Objects.Technology;
+using FrEee.Processes.Construction;
+using FrEee.UI.WinForms.Properties;
+using FrEee.UI.WinForms.Utility.Extensions;
+using FrEee.Utility;
 using FrEee.Vehicles;
 using FrEee.Vehicles.Types;
-using FrEee.Processes.Construction;
 
 namespace FrEee.UI.WinForms.Forms;
 
@@ -27,7 +26,7 @@ public partial class DesignListForm : GameForm
 		BindVehicleTypeList();
 		BindDesignList();
 
-		try { this.Icon = new Icon(FrEee.UI.WinForms.Properties.Resources.FrEeeIcon); } catch { }
+		try { this.Icon = new Icon(Resources.FrEeeIcon); } catch { }
 	}
 
 	private void BindDesignList()

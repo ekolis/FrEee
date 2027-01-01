@@ -48,6 +48,11 @@
 	    <LastGenOutput>Settings.Designer.cs</LastGenOutput>
 	  </None>
 	</ItemGroup>
+	<ItemGroup>
+	  <Reference Include="SkiaSharp">
+	    <HintPath>..\..\..\..\..\..\home\ed\.nuget\packages\skiasharp\4.159.0\ref\net10.0\SkiaSharp.dll</HintPath>
+	  </Reference>
+	</ItemGroup>
 	<PropertyGroup>
 		<EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
 		<RootNamespace>FrEee</RootNamespace>

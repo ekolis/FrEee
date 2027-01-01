@@ -1,15 +1,15 @@
-using FrEee.Extensions;
-using NAudio.Vorbis;
-using NAudio.Wave;
-using NAudio.Wave.SampleProviders;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using FrEee.Extensions;
+using NAudio.Vorbis;
+using NAudio.Wave;
+using NAudio.Wave.SampleProviders;
 
 namespace FrEee.UI.WinForms.Objects;
 
-using Console = System.Console;
+using Console = Console;
 
 /// <summary>
 /// Music support for the game.

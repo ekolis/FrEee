@@ -2,8 +2,6 @@
 using System.Linq;
 using FrEee.Extensions;
 using FrEee.Modding;
-using FrEee.Modding.Loaders;
-using FrEee.Objects.GameState;
 using FrEee.Utility;
 using FrEee.Vehicles;
 using FrEee.Vehicles.Types;

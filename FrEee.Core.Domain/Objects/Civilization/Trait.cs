@@ -1,10 +1,10 @@
-﻿using FrEee.Modding;
-using FrEee.Extensions;
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Drawing;
-using FrEee.Objects.GameState;
+using FrEee.Extensions;
+using FrEee.Modding;
 using FrEee.Modding.Abilities;
+using FrEee.Objects.GameState;
+using SkiaSharp;
 
 namespace FrEee.Objects.Civilization;
 
@@ -46,9 +46,9 @@ public class Trait : IModObject, IAbilityObject, IUnlockable
 	/// <summary>
 	/// TODO - trait pictures
 	/// </summary>
-	public Image Icon { get { return null; } }
+	public SKBitmap Icon { get { return null; } }
 
-	public Image Icon32 => Icon.Resize(32);
+	public SKBitmap Icon32 => Icon.Resize(32);
 
 	public IEnumerable<string> IconPaths
 	{
@@ -93,7 +93,7 @@ public class Trait : IModObject, IAbilityObject, IUnlockable
 	/// <summary>
 	/// TODO - trait pictures
 	/// </summary>
-	public Image Portrait { get { return null; } }
+	public SKBitmap Portrait { get { return null; } }
 
 	public IEnumerable<string> PortraitPaths
 	{

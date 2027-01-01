@@ -1,12 +1,13 @@
-﻿using FrEee.Modding;
-using FrEee.Extensions;
-using FrEee.UI.WinForms.Interfaces;
-using FrEee.UI.WinForms.Utility.Extensions;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using FrEee.Extensions;
+using FrEee.Modding;
+using FrEee.UI.WinForms.Interfaces;
+using FrEee.UI.WinForms.Properties;
+using FrEee.UI.WinForms.Utility.Extensions;
 
 namespace FrEee.UI.WinForms.Forms;
 
@@ -19,7 +20,7 @@ public partial class ModErrorsForm : GameForm, IBindable<IEnumerable<DataParsing
 	{
 		InitializeComponent();
 		Bind(Mod.Errors);
-		try { this.Icon = new Icon(FrEee.UI.WinForms.Properties.Resources.FrEeeIcon); }
+		try { this.Icon = new Icon(Resources.FrEeeIcon); }
 		catch { }
 	}
 

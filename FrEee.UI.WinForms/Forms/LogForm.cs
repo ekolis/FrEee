@@ -1,18 +1,18 @@
-﻿using FrEee.Objects.LogMessages;
-using FrEee.Objects.Space;
-using FrEee.Objects.Technology;
-using FrEee.Modding.Templates;
-using FrEee.Extensions;
-using FrEee.UI.WinForms.Utility.Extensions;
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using FrEee.Extensions;
+using FrEee.Modding.Templates;
 using FrEee.Objects.Civilization.Diplomacy.Messages;
 using FrEee.Objects.GameState;
+using FrEee.Objects.LogMessages;
+using FrEee.Objects.Space;
+using FrEee.Objects.Technology;
 using FrEee.Processes.Combat;
+using FrEee.UI.WinForms.Properties;
+using FrEee.UI.WinForms.Utility.Extensions;
 using FrEee.Vehicles;
 using FrEee.Vehicles.Types;
 
@@ -31,7 +31,7 @@ public partial class LogForm : GameForm
 		this.mainGameForm = mainGameForm;
 		messages = log.OrderByDescending(m => m.TurnNumber).ToArray();
 
-		try { this.Icon = new Icon(FrEee.UI.WinForms.Properties.Resources.FrEeeIcon); } catch { }
+		try { this.Icon = new Icon(Resources.FrEeeIcon); } catch { }
 
 		ShowInTaskbar = !mainGameForm.HasLogBeenShown;
 	}

@@ -1,7 +1,7 @@
-﻿using FrEee.Objects.Events;
-using FrEee.Extensions;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
+using FrEee.Extensions;
+using FrEee.Objects.Events;
 
 namespace FrEee.Modding.Loaders;
 

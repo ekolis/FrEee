@@ -1,11 +1,11 @@
-using FrEee.Processes.AI;
-using FrEee.Objects.Civilization;
-using FrEee.Utility;
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
-using FrEee.Objects.GameState;
 using FrEee.Modding.Scripts;
+using FrEee.Objects.Civilization;
+using FrEee.Objects.GameState;
+using FrEee.Processes.AI;
+using FrEee.Utility;
 
 namespace FrEee.Modding.Loaders;
 

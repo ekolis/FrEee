@@ -1,7 +1,8 @@
-﻿using FrEee.Serialization;
+﻿using System.Collections.Generic;
 using FrEee.Extensions;
-using System.Collections.Generic;
 using FrEee.Objects.GameState;
+using FrEee.Objects.LogMessages;
+using FrEee.Serialization;
 
 namespace FrEee.Objects.Civilization.Diplomacy.Actions;
 
@@ -33,10 +34,10 @@ public class AcceptProposalAction : DiplomaticAction
     public override void Execute()
     {
         if (Proposal.IsResolved)
-            Executor.Log.Add(Target.CreateLogMessage("The proposal \"" + Proposal + "\" has already been resolved and cannot be accepted now.", LogMessages.LogMessageType.Error));
+            Executor.Log.Add(Target.CreateLogMessage("The proposal \"" + Proposal + "\" has already been resolved and cannot be accepted now.", LogMessageType.Error));
         else
         {
-            Target.Log.Add(Executor.CreateLogMessage("The " + Executor + " has accepted our proposal (" + Proposal + ").", LogMessages.LogMessageType.Generic));
+            Target.Log.Add(Executor.CreateLogMessage("The " + Executor + " has accepted our proposal (" + Proposal + ").", LogMessageType.Generic));
             Proposal.Execute();
         }
     }

@@ -1,16 +1,14 @@
-﻿using FrEee.Modding;
-using FrEee.Serialization;
-using FrEee.Extensions;
-using FrEee.UI.WinForms.Controls;
-using FrEee.UI.WinForms.Interfaces;
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Data;
 using System.Linq;
 using System.Windows.Forms;
+using FrEee.Extensions;
+using FrEee.Modding;
 using FrEee.Objects.GameState;
 using FrEee.Persistence;
+using FrEee.UI.WinForms.Controls;
+using FrEee.UI.WinForms.Interfaces;
 
 namespace FrEee.UI.WinForms;
 

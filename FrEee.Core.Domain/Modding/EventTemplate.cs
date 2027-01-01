@@ -1,5 +1,5 @@
-﻿using FrEee.Objects.Events;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using FrEee.Objects.Events;
 using FrEee.Objects.GameState;
 
 namespace FrEee.Modding;

@@ -11,6 +11,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using FrEee.Extensions;
+using FrEee.Objects.Civilization;
 using FrEee.Persistence;
 using FrEee.Serialization;
 using FrEee.Serialization.Stringifiers;
@@ -659,7 +660,7 @@ internal static class LegacySerializer
         for (int i = 0; i < count; i++)
         {
             var pname = r.ReadTo(':', log).Trim();
-            if (type == typeof(Objects.Civilization.Empire) && pname == "StoredResources")
+            if (type == typeof(Empire) && pname == "StoredResources")
             {
 
             }

@@ -1,6 +1,6 @@
-﻿using FrEee.Modding;
+﻿using System;
+using FrEee.Modding;
 using FrEee.Processes.Combat;
-using System;
 
 namespace FrEee.Objects.Technology;
 

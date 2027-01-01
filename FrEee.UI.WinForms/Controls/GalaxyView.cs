@@ -1,11 +1,12 @@
-using FrEee.Objects.Space;
-using FrEee.Utility;
-using FrEee.Extensions;
-using FrEee.UI.WinForms.Objects.GalaxyViewModes;
 using System;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Windows.Forms;
+using FrEee.Extensions;
+using FrEee.Objects.Space;
+using FrEee.UI.WinForms.Objects.GalaxyViewModes;
+using FrEee.Utility;
 
 namespace FrEee.UI.WinForms.Controls;
 
@@ -27,7 +28,7 @@ public partial class GalaxyView : Control
 	/// <summary>
 	/// An image to display as the background for this galaxy view.
 	/// </summary>
-	public override Image? BackgroundImage
+	public override Image BackgroundImage
 	{
 		get
 		{
@@ -78,7 +79,7 @@ public partial class GalaxyView : Control
 		}
 	}
 
-	private Image? backgroundImage;
+	private Image backgroundImage;
 
 	private IGalaxyViewMode mode = GalaxyViewModes.All.First();
 
@@ -127,7 +128,7 @@ public partial class GalaxyView : Control
 	{
 		base.OnPaint(pe);
 
-		pe.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+		pe.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
 
 		pe.Graphics.Clear(BackColor);
 
@@ -187,7 +188,7 @@ public partial class GalaxyView : Control
 					}
 					break;
 			}
-			pe.Graphics.DrawImage(backgroundImage, x, y, w, h);
+			pe.Graphics.DrawImage(BackgroundImage, x, y, w, h);
 		}
 
 		if (Galaxy.Current != null)
